@@ -1,0 +1,17 @@
+{
+  "dataset": "day02_vitals_synthetic",
+  "note": "합성데이터(교육용) - 실제 환자 아님",
+  "created": "2026-12-01",
+  "patients": [
+    {
+      "patient_id": "SYN-001",
+      "sex": "M",
+      "birth_year": 1968,
+      "visits": [
+        {"date": "2026-11-02", "place": "진료실", "vitals": {"sbp": 140, "dbp": 90, "unit": "mmHg"}},
+        {"date": "2026-11-09", "place": "가정", "vitals": {"sbp": 138, "dbp": 88, "unit": "mmHg"}},
+        {"date": "2026-11-10", "place": "웨어러블", "vitals": {"sbp": 140, "dbp": 88, "unit": "mmHg"}}
+      ]
+    }
+  ]
+}

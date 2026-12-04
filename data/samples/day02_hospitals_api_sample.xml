@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 교육용 합성 예제: 공공데이터 OpenAPI 응답의 '모양'만 흉내 냄. 실제 HIRA 응답의 항목 이름은 Day 06·11에 활용가이드로 확인 -->
+<response>
+  <header>
+    <resultCode>00</resultCode>
+    <resultMsg>NORMAL SERVICE.</resultMsg>
+  </header>
+  <body>
+    <items>
+      <item>
+        <name>가상내과의원</name>
+        <kind>의원</kind>
+        <sido>서울</sido>
+        <sggu>영등포구</sggu>
+        <openDate>20150301</openDate>
+        <doctorCount>2</doctorCount>
+      </item>
+      <item>
+        <name>가상정형외과의원</name>
+        <kind>의원</kind>
+        <sido>서울</sido>
+        <sggu>영등포구</sggu>
+        <openDate>20180915</openDate>
+        <doctorCount>3</doctorCount>
+      </item>
+      <item>
+        <name>가상소아청소년과의원</name>
+        <kind>의원</kind>
+        <sido>서울</sido>
+        <sggu>영등포구</sggu>
+        <openDate>20210510</openDate>
+        <doctorCount>1</doctorCount>
+      </item>
+    </items>
+    <numOfRows>3</numOfRows>
+    <pageNo>1</pageNo>
+    <totalCount>57</totalCount>
+  </body>
+</response>

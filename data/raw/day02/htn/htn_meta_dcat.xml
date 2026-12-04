@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:dct="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcat="http://www.w3.org/ns/dcat#" xmlns:vcard="http://www.w3.org/2006/vcard/ns#">
+    <dcat:Catalog>
+        <dcat:dataset>
+            <dcat:Dataset>
+                <dct:description xml:lang="kr">이 데이터는 국민건강보험 가입자 및 의료급여수급권자를 대상으로 해당 연도에 고혈압 진료를 받은 환자의 비율을 산출한 것입니다. 고혈압 환자는 주상병 코드(I10~I15)를 보유하고 고혈압 약제를 처방받은 자로 정의되며, 고혈압 진료율은 전체 대상자 중 고혈압 환자의 비율(%)로 산출됩니다. <br/><br/>○ 내용: 해당년도 고혈압 환자의 비율<br/>○ 대상: 해당년도 국민 건강보험 가입자 또는 의료급여수급권자<br/>○ 산출식<br/>   - 분자: 고혈압 환자 수<br/>   - 분모: 건강보험 가입자 또는 의료급여수급권자 수<br/><br/>※ 고혈압 환자: 고혈압 주상병 코드(I10~I15)가 있고 고혈압 약제를 처방 받은 환자</dct:description>
+                <dct:description xml:lang="en">This data is the calculation of the proportion of patients who received hypertension treatment in the corresponding year among National Health Insurance subscribers and Medical Aid recipients. Hypertensive patients are defined as those with a primary disease code (I10~I15) and who were prescribed hypertension medication, and the hypertension treatment rate is calculated as the proportion (%) of hypertension patients among the entire target population. ○ Contents: Proportion of hypertension patients in the corresponding year ○ Target: National Health Insurance subscribers or Medical Aid recipients in the corresponding year ○ Calculation formula - Numerator: Number of hypertension patients - Denominator: Number of health insurance subscribers or Medical Aid recipients ※ Hypertensive patients: Patients with a primary disease code (I10~I15) of hypertension and who were prescribed hypertension medication</dct:description>
+                <dct:title xml:lang="kr">국민건강보험공단_고혈압의료이용률</dct:title>
+                <dct:title xml:lang="en">National Health Insurance Corporation_High blood pressure medical use rate</dct:title>
+                <dct:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-12-12</dct:issued>
+                <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-12-12</dct:modified>
+                <dct:publisher>
+                    <foaf:Organization>
+                        <foaf:name>국민건강보험공단</foaf:name>
+                        
+                    </foaf:Organization>
+                </dct:publisher>
+                <dcat:contactPoint>
+                    <vcard:Organization>
+                        <vcard:organization-unit>빅데이터운영실</vcard:organization-unit>
+                        <vcard:hasTelephone rdf:resource="033-736-3468"/>
+                    </vcard:Organization>
+                </dcat:contactPoint>
+                <dct:conformsTo ></dct:conformsTo>
+                <dcat:theme>보건 - 건강보험</dcat:theme>
+                <dcat:keyword xml:lang="kr">고혈압,의료이용,지역별,처방,의료급여,건강보험</dcat:keyword>
+                <dcat:keyword xml:lang="en">high blood pressure,Medical use,By region,prescription,Medical aid,health insurance</dcat:keyword>
+                <dct:rights>이용허락범위 제한 없음</dct:rights>
+                <dct:accrualPeriodicity>연간</dct:accrualPeriodicity>
+                
+                <dcat:landingPage rdf:resource="https://www.data.go.kr/data/15064607/fileData.do"/>
+                <dcat:distribution>
+                    <dcat:Distribution>
+                        <dct:accessURL ></dct:accessURL>
+                        <dcat:description></dcat:description>
+                        <dcat:format>CSV</dcat:format>
+                        <dct:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-12-12</dct:issued>
+                        <dcat:title>국민건강보험공단_고혈압의료이용률_20241231</dcat:title>
+                    </dcat:Distribution>
+                </dcat:distribution>
+                <dct:spatial></dct:spatial>
+                <dct:temporal></dct:temporal>
+            </dcat:Dataset>
+        </dcat:dataset>
+
+        <dcat:service>
+            <dcat:DataService>
+                <dcat:contactPoint>
+                    <vcard:Organization>
+                        <vcard:organization-unit>빅데이터운영실</vcard:organization-unit>
+                        <vcard:hasTelephone/>
+                    </vcard:Organization>
+                </dcat:contactPoint>
+                <dct:description>이 데이터는 국민건강보험 가입자 및 의료급여수급권자를 대상으로 해당 연도에 고혈압 진료를 받은 환자의 비율을 산출한 것입니다. 고혈압 환자는 주상병 코드(I10~I15)를 보유하고 고혈압 약제를 처방받은 자로 정의되며, 고혈압 진료율은 전체 대상자 중 고혈압 환자의 비율(%)로 산출됩니다. <br/><br/>○ 내용: 해당년도 고혈압 환자의 비율<br/>○ 대상: 해당년도 국민 건강보험 가입자 또는 의료급여수급권자<br/>○ 산출식<br/>   - 분자: 고혈압 환자 수<br/>   - 분모: 건강보험 가입자 또는 의료급여수급권자 수<br/><br/>※ 고혈압 환자: 고혈압 주상병 코드(I10~I15)가 있고 고혈압 약제를 처방 받은 환자</dct:description>
+                <dct:title>국민건강보험공단_고혈압의료이용률</dct:title>
+                <dct:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-12-12</dct:issued>
+                <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-12-12</dct:modified>
+                <dct:publisher>
+                    <foaf:Organization>
+                        <foaf:name>국민건강보험공단</foaf:name>
+                    </foaf:Organization>
+                </dct:publisher>
+                <dcat:format></dcat:format>
+                <dcat:theme>보건 - 건강보험</dcat:theme>
+                <dcat:keyword>고혈압,의료이용,지역별,처방,의료급여,건강보험</dcat:keyword>
+                <dcat:keyword>high blood pressure,Medical use,By region,prescription,Medical aid,health insurance</dcat:keyword>
+                <dct:rights >이용허락범위 제한 없음</dct:rights>
+                <dcat:landingPage rdf:resource="https://www.data.go.kr/data/15064607/openapi.do"/>
+                <dcat:endpointURL/>
+                <dcat:accessURL/>
+                <dct:spatial></dct:spatial>
+                <dct:temporal></dct:temporal>
+            </dcat:DataService>
+        </dcat:service>
+    </dcat:Catalog>
+</rdf:RDF>

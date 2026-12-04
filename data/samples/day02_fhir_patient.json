@@ -1,0 +1,17 @@
+{
+  "resourceType": "Patient",
+  "id": "syn-001",
+  "meta": {
+    "tag": [
+      {"system": "http://terminology.hl7.org/CodeSystem/v3-ActReason", "code": "HTEST", "display": "test health data"}
+    ]
+  },
+  "identifier": [
+    {"system": "urn:example:sesac:synthetic", "value": "SYN-001"}
+  ],
+  "name": [
+    {"text": "합성환자 001"}
+  ],
+  "gender": "male",
+  "birthDate": "1968"
+}

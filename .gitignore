@@ -2,3 +2,8 @@
 **/.omc/*
 # 프로젝트 스킬은 공유 대상이므로 예외
 !**/.omc/skills/
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.hand_start

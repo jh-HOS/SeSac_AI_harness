@@ -1,0 +1,3 @@
+﻿id,dong,sex,age,height_cm,weight_kg,sbp,dbp,fpg,bmi,bp_stage,bp_stage_new
+VIS-0001,마루동,F,72,147.1,49.6,,86.0,100,22.9,고혈압 전단계,측정누락
+VIS-0002,라온동,F,79,160.9,78.4,130.0,,111,30.3,고혈압 전단계,측정누락

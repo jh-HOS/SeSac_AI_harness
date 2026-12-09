@@ -9,7 +9,8 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "ipykernel==7.4.0",
-    "pandas>=3.1.2",
+    "pandas==3.1.2",
+    "pyarrow==26.0.1",
     "pytest==9.2.0",
 ]
 

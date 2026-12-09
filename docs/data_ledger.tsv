@@ -3,3 +3,6 @@
 2026-12-08 16:14	Day07 6교시 D07-24B	data/synthetic/day07_visits_2000.csv	2001줄	81388182dc68
 2026-12-08 17:10	Day07 7교시 D07-28A·29A	src/hc/vitals.py	70줄	76f624145462
 2026-12-08 17:10	Day07 7교시 D07-28A·29A	tests/test_vitals.py	51줄	50132f9b89b2
+2026-12-09 14:49	Day08 1교시 D08-02B	data/synthetic/day08_hospitals_synth_cp949.csv	30013줄	a2ecc4022d54
+2026-12-09 14:49	Day08 1교시 D08-02B	data/synthetic/day08_population_synth.csv	251줄	472d02a1ca43
+2026-12-09 15:05	Day08 4교시 D08-24	data/processed/day08_hospitals_clean.csv	30001줄	7c7f7fa67017

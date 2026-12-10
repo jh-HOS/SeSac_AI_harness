@@ -8,3 +8,6 @@
 2026-12-09 15:05	Day08 4교시 D08-24	data/processed/day08_hospitals_clean.csv	30001줄	7c7f7fa67017
 2026-12-09 15:34	Day08 7교시 D08-38A·39A	src/hc/regions.py	101줄	1eda7bf39e39
 2026-12-09 15:34	Day08 7교시 D08-38A·39A	tests/test_regions.py	99줄	f635f1b13355
+2026-12-10 10:12	Day09 1교시 D09-02B	data/synthetic/day09_hospitals_synth.csv	30001줄	7c7f7fa67017
+2026-12-10 10:12	Day09 1교시 D09-02B	data/synthetic/day09_population_synth.csv	233줄	e6905ee7b63d
+2026-12-10 10:12	Day09 1교시 D09-02B	data/synthetic/day09_kind_codes.csv	11줄	ad01b68b143c

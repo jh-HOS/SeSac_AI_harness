@@ -1,0 +1,24 @@
+dx_code,dx_name,source
+E11.9,합병증을 동반하지 않은 2형 당뇨병,medigate
+E14.9,합병증을 동반하지 않은 상세불명의 당뇨병,medigate
+E78.0,순수 고콜레스테롤혈증,medigate
+E78.2,혼합성 고지질혈증,medigate
+E78.5,상세불명의 고지질혈증,medigate
+F41.0,공황장애,who
+I10.9,기타 및 상세불명의 원발성 고혈압,medigate
+I50.0,울혈성 심부전,who
+I50.1,좌심실부전,who
+I50.9,상세불명의 심부전,who
+J00,급성 비인두염[감기],medigate
+J20.9,상세불명의 급성 기관지염,medigate
+J30.3,기타 앨러지비염,medigate
+J30.4,상세불명의 앨러지비염,medigate
+J45.09,상세불명의 주로 앨러지성 천식,medigate
+K21.0,식도염을 동반한 위-식도역류병,medigate
+K21.9,식도염을 동반하지 않은 위-식도역류병,medigate
+K29.5,상세불명의 만성 위염,medigate
+K29.7,상세불명의 위염,medigate
+K30,기능성 소화불량,medigate
+M54.2,경추통,medigate
+M54.4,좌골신경통을 동반한 요통,medigate
+M54.5,요통,medigate

@@ -1,0 +1,3 @@
+old_code,new_code,relation,note
+I50.1,I50.10,1:N 분할,수업용 가상
+I50.1,I50.11,1:N 분할,수업용 가상

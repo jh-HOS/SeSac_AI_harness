@@ -11,3 +11,10 @@
 2026-12-10 10:12	Day09 1교시 D09-02B	data/synthetic/day09_hospitals_synth.csv	30001줄	7c7f7fa67017
 2026-12-10 10:12	Day09 1교시 D09-02B	data/synthetic/day09_population_synth.csv	233줄	e6905ee7b63d
 2026-12-10 10:12	Day09 1교시 D09-02B	data/synthetic/day09_kind_codes.csv	11줄	ad01b68b143c
+2026-12-11 10:23	Day10 1교시 D10-02B	data/synthetic/day10_visits.csv	6001줄	e5bd650e0d2e
+2026-12-11 15:22	Day10 D10-23 인계	data/processed/day10_visits_coded.csv	6001줄	b28ff88fda47
+2026-12-11 15:22	Day10 D10-23 인계	docs/data_dictionary/day10_visits_coded.csv	12줄	59b58097a239
+2026-12-11 15:22	Day10 D10-23 인계	data/reference/codes_dept.csv	9줄	6b1c50f4835c
+2026-12-11 15:22	Day10 D10-23 인계	data/reference/codes_kcd8_sample.csv	24줄	adfda2cca17e
+2026-12-11 15:22	Day10 D10-23 인계	data/reference/codes_kcd_versions.csv	6줄	37ce5352afaf
+2026-12-11 15:22	Day10 D10-23 인계	src/hc/codes.py	39줄	407209352d01

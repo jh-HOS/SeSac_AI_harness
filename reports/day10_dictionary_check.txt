@@ -1,0 +1,1 @@
+검사: data/processed/day10_visits_coded.csv · 6,000행 · 사전 11열

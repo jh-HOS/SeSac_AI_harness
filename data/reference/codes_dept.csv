@@ -1,0 +1,9 @@
+dept_code,dept_name,source
+00,일반의,KR Core CodeSystem hira-medical-department
+01,내과,KR Core CodeSystem hira-medical-department
+03,정신건강의학과,KR Core CodeSystem hira-medical-department
+05,정형외과,KR Core CodeSystem hira-medical-department
+11,소아청소년과,KR Core CodeSystem hira-medical-department
+13,이비인후과,KR Core CodeSystem hira-medical-department
+21,재활의학과,KR Core CodeSystem hira-medical-department
+23,가정의학과,KR Core CodeSystem hira-medical-department

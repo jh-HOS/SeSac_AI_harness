@@ -1,0 +1,12 @@
+column,name_ko,unit,dtype,min,max,format,allowed,code_system,note
+visit_id,진료 번호,-,str,,,^VST-[0-9]{6}$,,,수업용 합성 번호 · 한 행에 하나(중복 없음)
+visit_date,진료일,-,date,,,^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$,,,YYYY-MM-DD · 2026-01-01부터 KCD-9
+patient_id,환자 번호,-,str,,,^SYN-[0-9]{4}$,,,Day07과 같은 SYN- 체계(수업용 합성)
+sex,성별,-,str,,,,M|F,,
+age,나이,세,int,0,120,^[0-9]+$,,,만 나이
+dept_code,진료과목 코드,-,str,,,^[0-9][0-9]$,ref:data/reference/codes_dept.csv:dept_code,HIRA 진료과목(KR Core),두 자리 글자 — 숫자로 읽으면 01이 1이 됨
+dx_code,주진단 코드,-,str,,,^[A-Z][0-9][0-9](\.[0-9][0-9]?)?$,,KCD-8 또는 KCD-9(code_version 열),대문자·점 표기로 통일한 값
+dx3,주진단 앞 3자리,-,str,,,^[A-Z][0-9][0-9]$,,KCD 소분류,개정을 넘어 이어 셀 때 쓰는 단위
+fee_code,수가 코드,-,str,,,^V[A-E][0-9]{3}$,,수업용 가상 코드,실제 건강보험 수가 코드가 아님
+code_version,진단 코드표 버전,-,str,,,,KCD-8|KCD-9,,진료일로 정함
+map_status,코드표 매칭 결과,-,str,,,,매칭|미매칭|옛 코드,,미매칭·옛 코드는 reports/day10_unmatched.csv 로 확인

@@ -1,7 +1,4 @@
-"""SQL 파일 하나를 DuckDB로 실행해 결과 표를 출력한다.
-
-사용 예)  uv run python -m hc.sql sql/day11_hosp.sql
-"""
+"""SQL 파일 하나를 DuckDB로 실행해 결과 표를 출력한다.  사용 예) uv run python -m hc.sql sql/day12_check.sql"""
 import sys
 from pathlib import Path
 
@@ -15,8 +12,7 @@ def main(argv=None) -> int:
     if not args:
         print("사용법: uv run python -m hc.sql 파일.sql", file=sys.stderr)
         return 2
-    query = Path(args[0]).read_text(encoding="utf-8")
-    duckdb.sql(query).show(max_rows=40)
+    duckdb.sql(Path(args[0]).read_text(encoding="utf-8")).show(max_rows=40)
     return 0
 
 

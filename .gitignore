@@ -13,3 +13,8 @@ data/processed/day08_hospitals_clean.parquet
 db/*.duckdb
 db/*.wal
 data/synthetic/day09_hospitals_synth.csv
+
+# 환경변수/비밀값 파일 — 커밋 금지
+.env
+.env.*
+!.env.example

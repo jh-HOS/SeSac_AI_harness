@@ -43,3 +43,37 @@ def gu_of(address) -> str | None:
         return None
     parts = address.split()
     return parts[1] if len(parts) > 1 and parts[1].endswith("구") else None
+
+def to_hhmm(value) -> int | None:
+    """'0930' → 930, 비어 있으면 None"""
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return None
+    text = str(value).strip()
+    return int(text) if text.isdigit() else None
+
+
+def is_open(start, close, hhmm: int) -> bool:
+    """여는 시각 <= 지금 < 닫는 시각 이면 영업 중. 자정을 넘기는 영업(예: 1800~0200)도 처리."""
+    s, c = to_hhmm(start), to_hhmm(close)
+    if s is None or c is None:
+        return False
+    if s < c:
+        return s <= hhmm < c
+    return hhmm >= s or hhmm < c
+
+
+def tidy_places(df: pd.DataFrame, day: int, hhmm: int) -> pd.DataFrame:
+    """약국·병의원 공통: 구·좌표·오늘 영업·지금 영업 칸을 만든다."""
+    out = pd.DataFrame({
+        "이름": df["DUTYNAME"],
+        "구": df["DUTYADDR"].map(gu_of),
+        "주소": df["DUTYADDR"],
+        "전화": df["DUTYTEL1"],
+        "위도": pd.to_numeric(df["WGS84LAT"], errors="coerce"),
+        "경도": pd.to_numeric(df["WGS84LON"], errors="coerce"),
+    })
+    start, close = df[f"DUTYTIME{day}S"], df[f"DUTYTIME{day}C"]
+    out["오늘영업"] = start.notna() & close.notna()
+    out["지금영업"] = [is_open(s, c, hhmm) for s, c in zip(start, close)]
+    out["영업시간"] = [f"{s}~{c}" if pd.notna(s) and pd.notna(c) else "" for s, c in zip(start, close)]
+    return out

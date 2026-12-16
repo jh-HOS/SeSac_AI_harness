@@ -18,3 +18,9 @@
 2026-12-11 15:22	Day10 D10-23 인계	data/reference/codes_kcd8_sample.csv	24줄	adfda2cca17e
 2026-12-11 15:22	Day10 D10-23 인계	data/reference/codes_kcd_versions.csv	6줄	37ce5352afaf
 2026-12-11 15:22	Day10 D10-23 인계	src/hc/codes.py	39줄	407209352d01
+2026-12-16 10:23	Day13 1교시 D13-02B	data/synthetic/day13_visits_raw.csv	3183줄	d7472c67cac8
+2026-12-16 10:23	Day13 1교시 D13-02B	data/synthetic/day13_sent_counts.csv	6줄	d6d4d42eb693
+2026-12-16 11:46	Day13 5교시 D13-13B	data/processed/day13_visits_clean.csv	3141줄	f0dea1855457
+2026-12-16 11:46	Day13 5교시 D13-13B	reports/day13_check_list.csv	33줄	2f551d91f8c9
+2026-12-16 12:13	Day13 4·6교시 D13-09A·15A	src/hc/clean.py	134줄	c0e43beba3ce
+2026-12-16 12:13	Day13 4·6교시 D13-09A·15A	tests/test_clean.py	106줄	091ba6dcfd71

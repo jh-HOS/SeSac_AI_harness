@@ -24,3 +24,5 @@
 2026-12-16 11:46	Day13 5교시 D13-13B	reports/day13_check_list.csv	33줄	2f551d91f8c9
 2026-12-16 12:13	Day13 4·6교시 D13-09A·15A	src/hc/clean.py	134줄	c0e43beba3ce
 2026-12-16 12:13	Day13 4·6교시 D13-09A·15A	tests/test_clean.py	106줄	091ba6dcfd71
+2026-12-17 10:15	Day14 1교시 D14-02B	data/synthetic/day14/inbox/manifest.csv	8개 파일	aee66eab2b8d
+2026-12-21	ili_season.csv	d8db303e9904

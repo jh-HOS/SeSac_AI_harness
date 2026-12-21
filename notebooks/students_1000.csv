@@ -1,0 +1,1001 @@
+,id,name,department,score,grade
+0,1,David King,Mechanical Engineering,51.02590495599592,1
+1,2,Sarah Lee,Psychology,51.07094529426915,2
+2,3,Charles Robinson,Biomedical Engineering,52.403542306357295,1
+3,4,Karen Garcia,Radiology,45.20458634528441,3
+4,5,David Robinson,Computer Science,45.55400503827872,2
+5,6,Nancy Rodriguez,Biomedical Engineering,52.039530478594735,3
+6,7,Nancy Miller,Psychology,57.84943294429155,3
+7,8,Karen Thompson,Biomedical Engineering,49.28496991199252,1
+8,9,Jessica Thomas,Mechanical Engineering,47.78175081131827,2
+9,10,William Jones,Computer Science,49.11287460234873,1
+10,11,Lisa Lewis,Mechanical Engineering,47.50674762220626,2
+11,12,Elizabeth Miller,Radiology,70.70995603390594,1
+12,13,David Thomas,Biomedical Engineering,58.645606286297415,3
+13,14,William Taylor,Psychology,48.49022156181173,1
+14,15,Linda Williams,Biomedical Engineering,47.5646822279091,2
+15,16,Joseph Allen,Radiology,55.17894765815453,1
+16,17,Matthew Lee,Biomedical Engineering,44.18565419225408,2
+17,18,Joseph Hall,Psychology,47.952918767441524,2
+18,19,Joseph Moore,Psychology,44.59549774100654,2
+19,20,Robert Martin,Computer Science,44.05205597488655,2
+20,21,Margaret Brown,Computer Science,50.431734772861404,3
+21,22,Anthony Wilson,Biomedical Engineering,60.14497649672407,1
+22,23,Lisa Martin,Mechanical Engineering,58.80728999153018,1
+23,24,John Jones,Mechanical Engineering,29.92160902086155,3
+24,25,Anthony Thomas,Computer Science,44.38702618757445,1
+25,26,Sandra Brown,Biomedical Engineering,63.821143331461485,2
+26,27,Mark Lewis,Mechanical Engineering,50.3799178341913,1
+27,28,Thomas Miller,Computer Science,46.96247418570459,2
+28,29,Patricia Jackson,Mechanical Engineering,44.09643228936062,1
+29,30,Betty Martinez,Radiology,35.126560358682255,1
+30,31,Lisa Jackson,Biomedical Engineering,32.31219677287993,1
+31,32,Sandra Harris,Biomedical Engineering,31.81980914184796,1
+32,33,Daniel Young,Computer Science,43.03107005857338,2
+33,34,John Walker,Psychology,47.119026744461685,2
+34,35,Barbara Williams,Radiology,56.66515389965771,1
+35,36,David Martin,Radiology,43.6736412545075,1
+36,37,Christopher Jackson,Psychology,64.51155936818645,2
+37,38,Betty Harris,Mechanical Engineering,43.11431548578513,1
+38,39,Sarah Lewis,Radiology,52.27050852043018,3
+39,40,John Clark,Radiology,60.22721402201184,2
+40,41,Mark White,Radiology,48.899470575058366,2
+41,42,John Walker,Biomedical Engineering,53.388881895924,3
+42,43,Patricia Thomas,Computer Science,58.91733335021776,1
+43,44,Jennifer Hall,Computer Science,50.55417886010096,3
+44,45,Charles Allen,Mechanical Engineering,50.12662354252622,2
+45,46,Elizabeth Lee,Computer Science,51.34694663978349,3
+46,47,Michael King,Computer Science,39.00422485453001,2
+47,48,David Martinez,Biomedical Engineering,45.97352388827194,3
+48,49,Betty Walker,Mechanical Engineering,34.585658832851834,3
+49,50,Anthony Smith,Psychology,61.28518533681493,1
+50,51,Linda Martinez,Mechanical Engineering,43.15814517504148,3
+51,52,Nancy Thompson,Biomedical Engineering,71.30898116475657,3
+52,53,Patricia Robinson,Mechanical Engineering,54.09718049917817,2
+53,54,Karen Hernandez,Psychology,53.49412954187174,3
+54,55,Mark Wilson,Mechanical Engineering,44.853357635189354,3
+55,56,Lisa Young,Computer Science,69.84299695196758,3
+56,57,Richard Thomas,Mechanical Engineering,67.44635917725026,2
+57,58,Daniel Allen,Psychology,64.18806308456912,2
+58,59,Michael King,Computer Science,32.12600234065181,2
+59,60,Karen Martin,Radiology,52.980315053342345,2
+60,61,Linda Rodriguez,Biomedical Engineering,42.94284568135177,2
+61,62,Nancy Martin,Radiology,58.84297380602448,2
+62,63,Matthew Lee,Radiology,62.99666255297551,3
+63,64,Charles Miller,Computer Science,52.26560286403694,1
+64,65,James Thompson,Biomedical Engineering,60.27848017857698,2
+65,66,Lisa Wilson,Biomedical Engineering,60.09034210998106,3
+66,67,William Jackson,Radiology,52.48333014878195,3
+67,68,Matthew King,Computer Science,50.728527525782745,3
+68,69,Patricia Thompson,Radiology,50.041242152611346,1
+69,70,Linda Martin,Computer Science,37.809538181216894,2
+70,71,Jennifer Allen,Biomedical Engineering,42.775544454310165,2
+71,72,Patricia Taylor,Mechanical Engineering,50.33944473240834,2
+72,73,Mark Clark,Computer Science,38.07658148956812,1
+73,74,Richard Lee,Biomedical Engineering,53.75104575700776,2
+74,75,John Hernandez,Biomedical Engineering,69.87201767398687,1
+75,76,Karen White,Radiology,55.68957001928541,2
+76,77,Barbara White,Mechanical Engineering,56.80306725746607,2
+77,78,Charles Brown,Computer Science,50.37334671095284,2
+78,79,Elizabeth Martinez,Biomedical Engineering,45.426407358679505,1
+79,80,Linda Wilson,Mechanical Engineering,67.50810233553497,1
+80,81,Anthony Hall,Radiology,31.787455033057334,3
+81,82,Elizabeth White,Mechanical Engineering,41.00258174123532,1
+82,83,Linda Robinson,Psychology,38.47620594975966,2
+83,84,Sandra Moore,Radiology,53.20217717696395,3
+84,85,Joseph Harris,Biomedical Engineering,58.078621473205274,2
+85,86,David Hernandez,Radiology,56.2902090388636,3
+86,87,Nancy Hernandez,Biomedical Engineering,40.71662284260381,1
+87,88,Nancy Williams,Biomedical Engineering,39.420709342876606,2
+88,89,Daniel Smith,Psychology,45.05999051570753,1
+89,90,Jennifer King,Psychology,59.98650875770167,1
+90,91,Karen Williams,Radiology,43.56326785739534,2
+91,92,Nancy Davis,Mechanical Engineering,46.11551806127064,3
+92,93,Lisa Taylor,Computer Science,45.461611634932844,2
+93,94,Patricia Thomas,Biomedical Engineering,50.20156593428129,1
+94,95,Sarah King,Computer Science,34.719455919210844,1
+95,96,Elizabeth Robinson,Biomedical Engineering,65.53788898095915,2
+96,97,Jessica Young,Biomedical Engineering,58.161899980750285,1
+97,98,David Robinson,Mechanical Engineering,16.38602412253701,2
+98,99,Mary Martin,Biomedical Engineering,44.381295446429164,2
+99,100,Robert Walker,Radiology,45.89578643704287,1
+100,101,Elizabeth Johnson,Biomedical Engineering,49.22975074967269,1
+101,102,Robert Anderson,Mechanical Engineering,59.153883066447705,3
+102,103,Thomas Jackson,Psychology,39.823386494645696,1
+103,104,Anthony Young,Biomedical Engineering,49.12184910561418,2
+104,105,Anthony Taylor,Mechanical Engineering,59.607894172881444,1
+105,106,Margaret Lewis,Mechanical Engineering,46.67805555411916,1
+106,107,James Thompson,Computer Science,38.508539627130645,2
+107,108,Anthony Martinez,Mechanical Engineering,36.24400184847693,3
+108,109,Christopher Anderson,Mechanical Engineering,59.149954208251806,1
+109,110,Patricia Rodriguez,Mechanical Engineering,48.57782138854451,3
+110,111,Charles Robinson,Biomedical Engineering,63.69034467395202,3
+111,112,Sandra White,Biomedical Engineering,30.046955775963056,3
+112,113,Karen Taylor,Biomedical Engineering,23.61411839127433,1
+113,114,Elizabeth Rodriguez,Mechanical Engineering,46.334988666346014,3
+114,115,Susan Wilson,Mechanical Engineering,45.96978887794549,3
+115,116,Charles Thomas,Biomedical Engineering,44.36374764479453,1
+116,117,Charles Robinson,Psychology,44.64335011953437,3
+117,118,Karen Davis,Mechanical Engineering,36.792804784900355,1
+118,119,Anthony Davis,Computer Science,57.704493487555936,2
+119,120,Betty Jones,Computer Science,46.76918797452779,2
+120,121,Elizabeth White,Mechanical Engineering,36.072438753271356,2
+121,122,Charles Young,Computer Science,43.857519820205965,1
+122,123,Jessica White,Mechanical Engineering,62.22374228265915,3
+123,124,Susan Hall,Psychology,34.38935969077411,2
+124,125,Susan Clark,Mechanical Engineering,63.828253427895156,2
+125,126,Thomas Harris,Mechanical Engineering,58.28955544934959,2
+126,127,Christopher Lewis,Radiology,52.27311760265468,3
+127,128,Sandra Young,Mechanical Engineering,46.41251122561892,3
+128,129,Linda Williams,Psychology,44.30677783520753,2
+129,130,John Hall,Mechanical Engineering,47.024973434721204,1
+130,131,Matthew Allen,Psychology,51.347528396122364,3
+131,132,Karen Clark,Computer Science,57.39593198117266,1
+132,133,Patricia Martinez,Radiology,41.55741154965743,1
+133,134,Betty Harris,Radiology,37.43070942982204,3
+134,135,Michael Harris,Computer Science,40.64986237825245,2
+135,136,Charles Hernandez,Radiology,53.91735991016564,2
+136,137,Sarah Allen,Psychology,35.990929533375635,1
+137,138,Karen Lee,Mechanical Engineering,48.19981742782623,1
+138,139,Michael Lewis,Psychology,49.66823964081683,1
+139,140,James Lee,Mechanical Engineering,54.71211454697936,2
+140,141,Michael Harris,Radiology,67.7072680774954,1
+141,142,Robert Harris,Radiology,51.13308992254467,2
+142,143,Thomas Harris,Biomedical Engineering,45.0927972109843,2
+143,144,Anthony Hall,Radiology,39.920229551008916,1
+144,145,Jennifer White,Radiology,53.15836010703366,3
+145,146,Charles Robinson,Radiology,48.870272153365086,2
+146,147,Linda Hall,Psychology,41.437753895706145,2
+147,148,Betty Robinson,Radiology,61.94405054373979,2
+148,149,Linda Lee,Radiology,73.89905638769397,1
+149,150,Thomas Thomas,Biomedical Engineering,55.68079416890643,1
+150,151,Lisa Harris,Biomedical Engineering,34.965603708795925,1
+151,152,Anthony Harris,Psychology,22.28933823606684,3
+152,153,Nancy Garcia,Radiology,45.39838109757398,2
+153,154,Karen Hall,Psychology,40.358467354777986,1
+154,155,Nancy Harris,Psychology,47.88061007337216,3
+155,156,William Garcia,Computer Science,64.13621524204693,3
+156,157,Sandra Martinez,Psychology,52.99696208000424,1
+157,158,Susan Walker,Radiology,47.43801824524692,2
+158,159,Mary Rodriguez,Computer Science,73.01183167830447,3
+159,160,Barbara King,Mechanical Engineering,27.290100377831465,3
+160,161,James Jones,Biomedical Engineering,48.02428684348576,1
+161,162,Charles Thomas,Biomedical Engineering,57.9030198035255,2
+162,163,Karen Thompson,Computer Science,44.50713297882787,3
+163,164,Margaret King,Mechanical Engineering,59.834859943402606,1
+164,165,Charles Lewis,Radiology,54.25542259829358,3
+165,166,Sandra Allen,Mechanical Engineering,57.312617536390114,2
+166,167,Richard Martinez,Mechanical Engineering,44.075535926218755,3
+167,168,William Allen,Mechanical Engineering,38.88510464972198,2
+168,169,Mary Martin,Psychology,58.00936267907527,3
+169,170,Karen Miller,Psychology,70.26215571597365,3
+170,171,Lisa Brown,Biomedical Engineering,38.44333207103362,2
+171,172,Margaret White,Computer Science,45.70762516007967,2
+172,173,Joseph Davis,Radiology,42.816718935520626,1
+173,174,Sandra Jackson,Psychology,62.734166932669126,1
+174,175,Betty Lewis,Psychology,62.610988021071,1
+175,176,Margaret Williams,Psychology,28.786485105466625,3
+176,177,Robert Lee,Psychology,50.64804019519696,3
+177,178,Barbara Walker,Radiology,64.87949035371891,3
+178,179,Jessica Moore,Psychology,60.45776237501319,1
+179,180,William Lewis,Radiology,31.522084234166705,2
+180,181,Christopher Martinez,Computer Science,41.65875424549112,1
+181,182,Jennifer Johnson,Biomedical Engineering,47.442962540908425,2
+182,183,Christopher Hernandez,Radiology,44.469558196230444,2
+183,184,Anthony Jones,Computer Science,49.018975428638214,3
+184,185,Nancy Walker,Mechanical Engineering,53.12796682482544,1
+185,186,Robert Robinson,Psychology,65.18004883967541,3
+186,187,Margaret Jones,Radiology,43.403034593455345,1
+187,188,Susan Young,Psychology,49.440372472724036,1
+188,189,Mark Martinez,Radiology,56.17932494142804,2
+189,190,Christopher King,Psychology,71.89381882902146,3
+190,191,David Martinez,Radiology,36.8397038846412,2
+191,192,William Jones,Radiology,68.65722089738335,3
+192,193,David Young,Radiology,61.9504158640477,2
+193,194,Karen Robinson,Psychology,47.8261060881282,1
+194,195,Karen Thomas,Psychology,41.90207942007439,2
+195,196,John Anderson,Psychology,51.25970670832676,1
+196,197,Robert Williams,Biomedical Engineering,41.36927412827727,3
+197,198,Richard Garcia,Biomedical Engineering,48.326158973378874,2
+198,199,Betty Garcia,Radiology,49.014582227276144,1
+199,200,Barbara Jackson,Mechanical Engineering,56.89610284019774,3
+200,201,Michael Miller,Psychology,33.657290809535915,2
+201,202,Mary Brown,Mechanical Engineering,46.04346443392485,2
+202,203,Charles Young,Computer Science,49.1115076487537,2
+203,204,Linda Brown,Radiology,46.039152165200434,1
+204,205,Linda King,Radiology,49.834958091976915,3
+205,206,James Harris,Psychology,66.85868335379112,2
+206,207,Lisa Allen,Psychology,85.46392585321342,2
+207,208,Patricia Thompson,Mechanical Engineering,43.21659296187289,3
+208,209,Thomas Jones,Psychology,48.60932119875283,3
+209,210,Robert Jackson,Psychology,50.8805645184822,1
+210,211,Karen Brown,Mechanical Engineering,66.39181655812399,3
+211,212,Matthew Jones,Psychology,44.073587838245274,2
+212,213,Elizabeth Thomas,Mechanical Engineering,38.41190574396575,2
+213,214,Charles Hall,Mechanical Engineering,48.54389320048649,2
+214,215,Mark Rodriguez,Psychology,52.84378122391332,3
+215,216,Richard Taylor,Psychology,44.9665620136768,1
+216,217,John Martin,Computer Science,41.79531964321878,3
+217,218,Michael White,Biomedical Engineering,43.430001431501644,3
+218,219,William Davis,Mechanical Engineering,46.46264177045802,3
+219,220,Robert King,Computer Science,40.86424913444912,1
+220,221,Patricia Brown,Computer Science,54.892942038425694,2
+221,222,Jennifer Martin,Psychology,37.03967303291163,3
+222,223,Charles Lewis,Biomedical Engineering,39.31973461262217,1
+223,224,Sarah Robinson,Biomedical Engineering,60.93407525423899,3
+224,225,Anthony Davis,Mechanical Engineering,31.443709906040883,3
+225,226,Karen Martin,Computer Science,53.600640798972094,3
+226,227,William Jones,Psychology,53.592320959358986,1
+227,228,Sandra Wilson,Psychology,71.5450911799534,1
+228,229,John Taylor,Computer Science,54.930796906268725,2
+229,230,Elizabeth Clark,Biomedical Engineering,45.015981846131645,1
+230,231,Patricia Davis,Computer Science,52.52070654876768,1
+231,232,Susan Jones,Psychology,48.07391230597512,2
+232,233,Margaret Rodriguez,Biomedical Engineering,33.44020742079643,3
+233,234,Betty Miller,Mechanical Engineering,29.095439015949154,2
+234,235,Jessica Thomas,Psychology,47.077219476776875,3
+235,236,Michael King,Mechanical Engineering,50.43746435573977,3
+236,237,Lisa Johnson,Psychology,53.00465568739508,3
+237,238,Lisa Wilson,Psychology,47.91650553048472,3
+238,239,Karen Martinez,Computer Science,34.7338635347565,2
+239,240,Michael Robinson,Radiology,52.467122577149944,1
+240,241,Jennifer Taylor,Biomedical Engineering,69.3111814497535,2
+241,242,Jennifer King,Mechanical Engineering,57.41646821806299,2
+242,243,Lisa King,Psychology,44.655545062883306,1
+243,244,Betty Anderson,Biomedical Engineering,44.73553404229686,3
+244,245,Linda Jackson,Biomedical Engineering,57.2775666025219,1
+245,246,Lisa Walker,Biomedical Engineering,48.2468526977755,3
+246,247,Thomas Harris,Psychology,53.84808622850762,3
+247,248,Anthony Lee,Computer Science,46.569129644757304,2
+248,249,John Martinez,Psychology,69.89975339171721,3
+249,250,William Rodriguez,Mechanical Engineering,38.19032991736166,2
+250,251,Elizabeth Harris,Mechanical Engineering,62.480575884674366,3
+251,252,Mark Brown,Radiology,32.91604082722972,1
+252,253,Sarah Hernandez,Mechanical Engineering,41.57552450626824,3
+253,254,Susan Brown,Psychology,53.92122227557916,2
+254,255,Richard Harris,Computer Science,54.971240416372844,3
+255,256,Patricia Smith,Biomedical Engineering,67.21203039732485,1
+256,257,Joseph Clark,Computer Science,69.76671756716328,3
+257,258,Michael Thompson,Mechanical Engineering,50.55745306268882,2
+258,259,Matthew Jones,Computer Science,45.195796133434044,2
+259,260,Jessica Miller,Mechanical Engineering,38.420575244696565,3
+260,261,Patricia Johnson,Radiology,37.374197859340576,1
+261,262,Margaret Martin,Radiology,53.249457713968376,3
+262,263,Mary Lewis,Mechanical Engineering,55.37940403266956,1
+263,264,Patricia Allen,Mechanical Engineering,43.32048086048989,1
+264,265,Lisa Miller,Psychology,61.77896940419912,1
+265,266,Patricia White,Mechanical Engineering,46.535473248376874,3
+266,267,Margaret Thompson,Biomedical Engineering,44.88927101787142,2
+267,268,Betty Walker,Radiology,54.01070735943088,3
+268,269,Elizabeth Johnson,Computer Science,43.98587999251561,1
+269,270,Susan Thompson,Biomedical Engineering,60.96163202343163,3
+270,271,Richard Jones,Biomedical Engineering,39.357863293770585,3
+271,272,Daniel Robinson,Psychology,53.849312426287966,1
+272,273,Sandra Smith,Mechanical Engineering,49.79996379729638,3
+273,274,Matthew Robinson,Mechanical Engineering,51.537675364148015,2
+274,275,Joseph Young,Mechanical Engineering,52.64279222245759,2
+275,276,Jennifer Anderson,Psychology,35.641328028221565,1
+276,277,Patricia Lewis,Mechanical Engineering,64.01491291265525,3
+277,278,Charles Williams,Mechanical Engineering,57.659543606318636,2
+278,279,Mark Lee,Radiology,47.32823642895741,3
+279,280,Patricia Martin,Psychology,44.31447867533207,2
+280,281,Joseph King,Biomedical Engineering,44.31702157954055,3
+281,282,Elizabeth Martin,Biomedical Engineering,46.79429124263615,2
+282,283,Charles Allen,Radiology,63.51216477808436,3
+283,284,Mark Young,Computer Science,54.14636938874449,3
+284,285,Daniel Martin,Mechanical Engineering,58.592283370613984,1
+285,286,Barbara Robinson,Radiology,40.383885324437856,1
+286,287,Patricia Harris,Mechanical Engineering,64.41551085425873,1
+287,288,Richard Miller,Psychology,52.62492323156559,2
+288,289,Linda Brown,Psychology,75.59760707962887,2
+289,290,Betty Smith,Computer Science,65.82097218232599,2
+290,291,Elizabeth Young,Computer Science,60.90759873913982,1
+291,292,Charles Hernandez,Radiology,46.45383856224376,1
+292,293,Lisa Lee,Computer Science,56.40812115418721,1
+293,294,Betty White,Biomedical Engineering,49.06361686595097,2
+294,295,Joseph Martinez,Computer Science,56.574153398770676,2
+295,296,Robert Martinez,Psychology,57.12059297136812,2
+296,297,Anthony White,Radiology,40.23480771120492,3
+297,298,Robert Thomas,Biomedical Engineering,49.70069585506221,2
+298,299,Michael Rodriguez,Radiology,52.43116887978628,1
+299,300,Lisa Clark,Biomedical Engineering,57.9188796168261,2
+300,301,John Martin,Computer Science,47.53453736059424,3
+301,302,Elizabeth Garcia,Radiology,33.458240470096555,1
+302,303,Nancy Martinez,Computer Science,61.329046945332195,1
+303,304,Karen Harris,Psychology,61.89713319172916,1
+304,305,Robert Williams,Radiology,54.08649138891678,1
+305,306,Elizabeth Walker,Psychology,50.70983391215933,2
+306,307,Daniel Robinson,Mechanical Engineering,65.27652584630911,1
+307,308,Mary Martin,Radiology,32.82664104235619,1
+308,309,Nancy Miller,Computer Science,53.86070936291669,3
+309,310,Susan Martin,Radiology,58.37447975309864,1
+310,311,Lisa Walker,Biomedical Engineering,53.69947872477726,2
+311,312,Betty Robinson,Psychology,45.1587743342783,1
+312,313,Robert Anderson,Mechanical Engineering,51.90379999348659,1
+313,314,Sandra Wilson,Biomedical Engineering,48.14426153438843,1
+314,315,Lisa Hernandez,Computer Science,41.34176963423653,2
+315,316,Michael Walker,Computer Science,43.60688637501704,3
+316,317,John Taylor,Computer Science,48.57890999828619,1
+317,318,Anthony Moore,Psychology,58.548422144528104,2
+318,319,Patricia Rodriguez,Mechanical Engineering,54.49498132506724,2
+319,320,Matthew Young,Mechanical Engineering,52.82236314878397,1
+320,321,Lisa Lee,Biomedical Engineering,47.348192505590504,1
+321,322,James Jackson,Biomedical Engineering,60.56686451878466,2
+322,323,Margaret Garcia,Mechanical Engineering,55.55923019514935,3
+323,324,Richard Williams,Computer Science,57.71156255206954,1
+324,325,Matthew White,Psychology,48.744842538680544,2
+325,326,Nancy Jones,Biomedical Engineering,43.364316026980134,2
+326,327,Susan Martinez,Psychology,52.17741771640943,3
+327,328,Jessica Anderson,Biomedical Engineering,50.47555075451532,1
+328,329,Nancy Taylor,Mechanical Engineering,29.889537728859338,3
+329,330,Patricia Martinez,Radiology,46.64725439890748,1
+330,331,Christopher Clark,Psychology,52.98471416222306,2
+331,332,Nancy Jones,Mechanical Engineering,49.787839079967604,3
+332,333,Susan Moore,Computer Science,40.70403462572764,2
+333,334,James Anderson,Mechanical Engineering,38.27154893794467,2
+334,335,Matthew Jackson,Computer Science,57.14226723428706,1
+335,336,Richard Rodriguez,Computer Science,36.63210347746134,3
+336,337,Robert Hall,Mechanical Engineering,62.89396764362478,3
+337,338,Elizabeth Anderson,Radiology,32.927065693351096,3
+338,339,Sandra Miller,Radiology,53.9163561705871,1
+339,340,Lisa Jones,Computer Science,55.672673624399735,2
+340,341,Mark Hernandez,Computer Science,36.09019549814913,2
+341,342,Lisa Taylor,Psychology,53.53760238417785,1
+342,343,Charles Jackson,Mechanical Engineering,60.19404640040394,1
+343,344,James Lewis,Computer Science,55.11712594198622,1
+344,345,Patricia Martin,Mechanical Engineering,54.736889738483356,3
+345,346,Thomas Davis,Psychology,45.95101105580561,2
+346,347,Mary Lewis,Radiology,30.510463846594387,3
+347,348,Mary Williams,Radiology,56.684495090156496,1
+348,349,David Anderson,Biomedical Engineering,59.2922380043815,3
+349,350,Christopher Lee,Psychology,51.636027651256704,2
+350,351,Betty Rodriguez,Psychology,43.67015367064987,2
+351,352,Jessica Walker,Mechanical Engineering,27.370763911430696,1
+352,353,Elizabeth Williams,Computer Science,52.50720953971068,1
+353,354,Christopher Young,Biomedical Engineering,55.58103532488435,2
+354,355,Anthony Thompson,Mechanical Engineering,64.84338359385006,1
+355,356,Christopher Anderson,Computer Science,39.003935175721395,3
+356,357,Daniel Clark,Biomedical Engineering,34.447903870256894,3
+357,358,Barbara Martinez,Computer Science,70.97589835776324,2
+358,359,Susan Jones,Biomedical Engineering,47.85015979447452,1
+359,360,Joseph Moore,Mechanical Engineering,45.32514485153714,1
+360,361,Elizabeth Rodriguez,Computer Science,43.697200248165764,1
+361,362,Robert Johnson,Psychology,31.799898593117717,3
+362,363,Karen Taylor,Psychology,45.61433239899099,2
+363,364,James Robinson,Radiology,55.211377337645104,1
+364,365,Nancy Walker,Computer Science,63.11291764889391,2
+365,366,Christopher Martin,Biomedical Engineering,19.278903023634122,1
+366,367,Christopher Harris,Mechanical Engineering,47.602310278056144,2
+367,368,Anthony Rodriguez,Biomedical Engineering,65.26833058253874,3
+368,369,Karen Davis,Biomedical Engineering,52.32179312344653,1
+369,370,John Williams,Biomedical Engineering,46.31158415193507,3
+370,371,Nancy Walker,Psychology,46.136219094030565,3
+371,372,Lisa Smith,Radiology,33.338616133597256,1
+372,373,Patricia Davis,Radiology,37.979709388392706,2
+373,374,Karen Harris,Psychology,53.31610846837046,3
+374,375,Anthony King,Computer Science,55.21820819440769,1
+375,376,James Thomas,Biomedical Engineering,55.50465507844034,2
+376,377,Nancy White,Computer Science,70.22226179932602,2
+377,378,Joseph Smith,Mechanical Engineering,43.58788124844725,3
+378,379,Mark Brown,Biomedical Engineering,60.050022856888404,2
+379,380,Linda Hall,Psychology,37.51356970244534,1
+380,381,Mary Moore,Mechanical Engineering,62.00311926083186,1
+381,382,Margaret Martinez,Biomedical Engineering,66.05599395907102,3
+382,383,Anthony Jones,Mechanical Engineering,46.57447252030315,2
+383,384,Lisa Martinez,Mechanical Engineering,53.35130317650774,2
+384,385,Jennifer Moore,Mechanical Engineering,43.04195376161381,3
+385,386,Susan Thomas,Computer Science,36.19247312329464,3
+386,387,Elizabeth Johnson,Biomedical Engineering,58.993071333664375,1
+387,388,Elizabeth Brown,Mechanical Engineering,70.28885479574177,2
+388,389,Sandra Davis,Biomedical Engineering,17.715552768507592,2
+389,390,Jennifer Miller,Biomedical Engineering,40.004434999659445,2
+390,391,Margaret White,Psychology,70.73795067859524,3
+391,392,Thomas Walker,Psychology,52.25496049687683,1
+392,393,Richard Williams,Radiology,60.998904668869116,3
+393,394,Betty Davis,Psychology,48.42780097723331,3
+394,395,Lisa Hall,Biomedical Engineering,56.6451967840534,1
+395,396,John Lewis,Psychology,56.44351930862506,3
+396,397,Michael Wilson,Psychology,43.01229330069972,3
+397,398,Sarah King,Psychology,45.975607107494305,2
+398,399,Betty Wilson,Mechanical Engineering,61.98663988392882,3
+399,400,Joseph Davis,Mechanical Engineering,39.113201748157,2
+400,401,Mary Robinson,Computer Science,60.58990969061424,3
+401,402,Robert Lee,Mechanical Engineering,55.191893425415785,1
+402,403,Matthew Anderson,Biomedical Engineering,56.298052489119975,3
+403,404,Linda Jackson,Psychology,61.094439829287744,3
+404,405,James Jones,Radiology,51.72980994978386,1
+405,406,Joseph Taylor,Mechanical Engineering,53.55259231562016,1
+406,407,Karen Thompson,Mechanical Engineering,48.591137929851264,3
+407,408,William Rodriguez,Mechanical Engineering,49.7979211215774,1
+408,409,Charles Wilson,Psychology,60.26897750811963,2
+409,410,James Jones,Computer Science,61.206461548774456,2
+410,411,Sarah Miller,Biomedical Engineering,56.20178346792795,2
+411,412,Michael Harris,Computer Science,32.09977678614234,2
+412,413,Thomas Hall,Psychology,57.977901906988784,2
+413,414,Joseph Thompson,Computer Science,51.13354625987148,1
+414,415,Betty Williams,Computer Science,42.73302968859646,1
+415,416,Margaret Anderson,Psychology,80.44639474904848,2
+416,417,Jennifer Allen,Psychology,46.85447074788166,2
+417,418,William Martinez,Radiology,48.06343287193268,1
+418,419,Mark Martin,Radiology,46.33970114996705,1
+419,420,Jessica King,Psychology,48.83088128127065,3
+420,421,Daniel Thomas,Radiology,42.17285751676781,3
+421,422,Barbara King,Computer Science,60.99052184301513,1
+422,423,Susan Davis,Biomedical Engineering,50.09922719621799,1
+423,424,Susan Garcia,Radiology,58.20410754477513,2
+424,425,Elizabeth Jackson,Biomedical Engineering,46.28338110570593,3
+425,426,Joseph Jones,Computer Science,57.156118697610026,2
+426,427,Matthew King,Radiology,62.42791359792794,3
+427,428,Jennifer Smith,Radiology,57.00181166161892,2
+428,429,Sarah Davis,Biomedical Engineering,46.329525141661705,1
+429,430,Richard Lewis,Mechanical Engineering,64.09034935500154,3
+430,431,Daniel Martin,Biomedical Engineering,42.714376480352165,2
+431,432,Christopher Anderson,Computer Science,58.85705576431758,1
+432,433,John Allen,Computer Science,59.33235690529944,2
+433,434,Jennifer Jones,Radiology,52.17214486835245,3
+434,435,John Taylor,Radiology,40.911861129417176,1
+435,436,Anthony Thomas,Radiology,44.266888669830976,2
+436,437,Linda Rodriguez,Radiology,53.84788577740045,3
+437,438,Anthony Brown,Computer Science,49.05484376554603,3
+438,439,David White,Biomedical Engineering,69.6846555164818,3
+439,440,Nancy Allen,Mechanical Engineering,47.72419090498023,3
+440,441,Lisa Taylor,Mechanical Engineering,55.29983644013879,1
+441,442,Richard Jackson,Mechanical Engineering,45.41153710963937,2
+442,443,Joseph Walker,Computer Science,52.290954234153006,2
+443,444,Karen Young,Mechanical Engineering,38.36193219526631,2
+444,445,James Young,Biomedical Engineering,45.82112664710483,1
+445,446,Sandra Allen,Computer Science,53.15901018673036,2
+446,447,Jennifer Moore,Psychology,54.772996726175414,3
+447,448,Joseph Thomas,Mechanical Engineering,47.542943180108864,2
+448,449,Christopher Jackson,Computer Science,58.51227039477495,2
+449,450,Daniel White,Psychology,58.28931499599441,1
+450,451,Matthew Jackson,Mechanical Engineering,71.43298857714922,1
+451,452,Mark Garcia,Radiology,53.14946170441596,1
+452,453,Elizabeth Jackson,Computer Science,54.02850503039381,2
+453,454,Patricia Brown,Radiology,46.627823599575194,3
+454,455,Robert Hall,Psychology,50.84866224026729,2
+455,456,Matthew Young,Computer Science,53.65239730434747,2
+456,457,Karen Thomas,Psychology,51.06251133551212,3
+457,458,Mary Smith,Psychology,52.60577838757967,1
+458,459,Elizabeth Clark,Radiology,38.830111901983486,3
+459,460,Betty Robinson,Psychology,53.61005932201878,2
+460,461,William Harris,Radiology,41.97004350670332,2
+461,462,Karen White,Radiology,55.65100767720746,3
+462,463,David Clark,Radiology,45.09202186383042,3
+463,464,Anthony Lee,Psychology,65.66833443673377,1
+464,465,Barbara Jackson,Computer Science,51.22045400749792,1
+465,466,Nancy Johnson,Mechanical Engineering,59.423865256204934,2
+466,467,Patricia Davis,Psychology,48.437414763300865,3
+467,468,Barbara Jones,Computer Science,67.68164094229945,1
+468,469,Jessica Thompson,Biomedical Engineering,72.40165592567473,2
+469,470,Patricia Johnson,Computer Science,56.9248532771996,2
+470,471,Karen King,Radiology,47.94446206537738,1
+471,472,Mark Wilson,Mechanical Engineering,53.54157056893946,3
+472,473,Margaret Clark,Radiology,45.183167805568615,3
+473,474,Sarah King,Psychology,48.593969734416156,1
+474,475,Sarah Brown,Radiology,50.96576807142644,1
+475,476,Jennifer Wilson,Mechanical Engineering,46.79975542599732,2
+476,477,Richard Harris,Biomedical Engineering,32.08531260864577,3
+477,478,Susan Martinez,Radiology,33.260986986309696,2
+478,479,Christopher Walker,Radiology,43.71081920243209,2
+479,480,Nancy Anderson,Mechanical Engineering,58.25137390378603,1
+480,481,Sarah Anderson,Computer Science,49.40828950207816,3
+481,482,Elizabeth Taylor,Psychology,46.24115222549873,3
+482,483,Jessica Thomas,Biomedical Engineering,45.03855913301865,1
+483,484,Mark Davis,Computer Science,29.297197202342595,3
+484,485,Joseph Thompson,Psychology,42.29292987178963,1
+485,486,Mary Garcia,Biomedical Engineering,47.69750066607456,3
+486,487,James Lee,Psychology,52.703648511473425,1
+487,488,John Jackson,Psychology,51.8051400732473,2
+488,489,Sarah Clark,Psychology,60.15900274028061,2
+489,490,Sarah Moore,Biomedical Engineering,28.511637855993225,3
+490,491,Michael Jackson,Radiology,39.53363101464242,1
+491,492,James Moore,Radiology,59.341914208805335,2
+492,493,Richard Wilson,Biomedical Engineering,43.46357631174117,2
+493,494,Elizabeth Harris,Biomedical Engineering,40.57246518677596,1
+494,495,Thomas Jones,Mechanical Engineering,54.06490251996205,2
+495,496,Matthew Wilson,Psychology,57.704052299838,1
+496,497,Susan Johnson,Radiology,30.496944715241817,2
+497,498,Karen Wilson,Computer Science,48.63287990469474,1
+498,499,Sandra Johnson,Biomedical Engineering,38.086950267799295,2
+499,500,Nancy Lewis,Computer Science,63.66118400705894,1
+500,501,Susan Allen,Psychology,48.625108763219025,2
+501,502,David Johnson,Radiology,45.712468662049744,3
+502,503,Anthony Williams,Mechanical Engineering,43.32883102305751,2
+503,504,Betty Johnson,Radiology,58.725613921829755,3
+504,505,Anthony White,Computer Science,42.182513184769256,2
+505,506,Patricia Smith,Computer Science,50.06091187879883,2
+506,507,Barbara Lewis,Biomedical Engineering,46.72732929196715,2
+507,508,Joseph Allen,Biomedical Engineering,22.978696087547597,1
+508,509,Susan White,Psychology,46.75046830233381,2
+509,510,Nancy Brown,Psychology,43.860858488529026,2
+510,511,Thomas Lewis,Radiology,51.65145851817005,2
+511,512,Karen Wilson,Biomedical Engineering,52.601053661030676,2
+512,513,Mark Martin,Mechanical Engineering,61.16542180121653,1
+513,514,Betty Miller,Psychology,66.1704715707857,1
+514,515,Mark White,Psychology,47.762909847911025,1
+515,516,Elizabeth Garcia,Psychology,49.13149413812069,1
+516,517,Joseph Lee,Biomedical Engineering,36.135544231945175,2
+517,518,Patricia Hall,Radiology,51.22830337749403,3
+518,519,Barbara Clark,Psychology,52.94280241508095,3
+519,520,Mary Davis,Radiology,54.90981541087949,2
+520,521,James Taylor,Biomedical Engineering,49.93139071039693,1
+521,522,Anthony Harris,Psychology,53.38634641987484,1
+522,523,Mary Garcia,Psychology,40.60419151635014,3
+523,524,Anthony Robinson,Mechanical Engineering,58.655633296303776,3
+524,525,Anthony Young,Mechanical Engineering,42.499103364541476,3
+525,526,Mary Jones,Radiology,57.602971163240284,1
+526,527,Patricia Moore,Radiology,47.19263806764121,2
+527,528,John Taylor,Psychology,42.28988694997167,1
+528,529,Thomas Rodriguez,Mechanical Engineering,50.85169439075222,3
+529,530,Robert Williams,Biomedical Engineering,54.9826900835991,1
+530,531,Betty Miller,Biomedical Engineering,69.04766439934502,2
+531,532,Jennifer Williams,Mechanical Engineering,50.13431761640379,1
+532,533,Linda Thomas,Biomedical Engineering,56.75617931011664,2
+533,534,Susan Allen,Radiology,55.73596053059078,1
+534,535,Nancy Miller,Biomedical Engineering,48.348733578616645,1
+535,536,Margaret Young,Computer Science,45.754165239170725,2
+536,537,Sarah Jones,Computer Science,53.84644561348382,3
+537,538,Daniel Moore,Mechanical Engineering,56.5853046328037,1
+538,539,Mary Jackson,Mechanical Engineering,41.494033835822606,1
+539,540,Elizabeth White,Biomedical Engineering,42.72535770348973,1
+540,541,Mark Hernandez,Computer Science,48.82310831271706,1
+541,542,William Jackson,Mechanical Engineering,53.06321121718515,2
+542,543,Nancy King,Biomedical Engineering,57.4060225859025,3
+543,544,Lisa Garcia,Biomedical Engineering,63.008855079801606,3
+544,545,Elizabeth Davis,Radiology,33.67129196588671,1
+545,546,Mark Jackson,Radiology,39.4853683836096,3
+546,547,Robert Hernandez,Mechanical Engineering,62.60681992631951,2
+547,548,Robert Allen,Computer Science,57.49764618771137,3
+548,549,Susan Clark,Biomedical Engineering,41.6130201172066,3
+549,550,Anthony Walker,Biomedical Engineering,38.2524459180859,1
+550,551,Robert White,Psychology,50.68327179112525,3
+551,552,Barbara White,Psychology,57.81962935688236,3
+552,553,Christopher Hall,Psychology,52.82539579390957,2
+553,554,Jennifer Williams,Radiology,34.713829294242444,2
+554,555,Joseph Walker,Computer Science,49.95053047795383,2
+555,556,Susan White,Biomedical Engineering,39.358797193465364,1
+556,557,Joseph White,Computer Science,76.43338757776995,2
+557,558,Sarah Miller,Psychology,55.97160521415976,1
+558,559,Mary Robinson,Mechanical Engineering,41.913043687479764,1
+559,560,Sandra Lee,Psychology,48.47293366689948,1
+560,561,Patricia King,Radiology,46.55094631386346,1
+561,562,Christopher Brown,Radiology,54.58749952981297,1
+562,563,Jessica Garcia,Mechanical Engineering,45.60356276125323,1
+563,564,Matthew Hall,Radiology,46.78073815246327,2
+564,565,Richard Thomas,Mechanical Engineering,65.47403958434893,3
+565,566,Richard Miller,Psychology,44.839721216584124,1
+566,567,Michael Smith,Biomedical Engineering,38.87035669311461,3
+567,568,Elizabeth Lewis,Biomedical Engineering,55.822135456923604,2
+568,569,Betty Thomas,Mechanical Engineering,53.95888381765303,1
+569,570,Linda Jackson,Psychology,59.04738219132183,1
+570,571,Daniel Thompson,Mechanical Engineering,48.39780181843101,3
+571,572,Christopher Jackson,Biomedical Engineering,61.71516400947337,1
+572,573,Linda Hall,Computer Science,52.70309732488599,1
+573,574,Nancy Hall,Psychology,55.474319974969234,2
+574,575,Charles Rodriguez,Mechanical Engineering,45.78467804431834,2
+575,576,David Garcia,Biomedical Engineering,59.324821633850576,3
+576,577,Thomas Miller,Mechanical Engineering,33.20543445368472,3
+577,578,Patricia Smith,Computer Science,53.29906964341675,1
+578,579,Thomas Taylor,Radiology,56.9645370147035,3
+579,580,John Martin,Mechanical Engineering,51.94005065248065,3
+580,581,John Allen,Computer Science,48.437590496373616,3
+581,582,Karen Clark,Radiology,52.755949554720885,1
+582,583,Mark Robinson,Biomedical Engineering,55.259455533169785,2
+583,584,Patricia Young,Radiology,47.958198709761696,3
+584,585,Charles Clark,Psychology,57.10367411114172,3
+585,586,John Rodriguez,Biomedical Engineering,66.8854000861977,2
+586,587,Joseph Jones,Mechanical Engineering,44.876797449825155,2
+587,588,Susan Lee,Psychology,59.40355299845877,2
+588,589,Daniel Garcia,Radiology,69.54331890015516,2
+589,590,David Davis,Biomedical Engineering,51.744810253092965,1
+590,591,William Garcia,Mechanical Engineering,46.60271829332817,2
+591,592,Linda Jackson,Psychology,37.812608716874124,3
+592,593,David Jackson,Mechanical Engineering,42.685452767350455,3
+593,594,Daniel Allen,Biomedical Engineering,45.19683829525043,2
+594,595,Richard Jones,Psychology,37.29166822400447,3
+595,596,John Hall,Psychology,42.53200883570031,2
+596,597,Daniel Thompson,Biomedical Engineering,60.199260987796094,1
+597,598,Anthony Williams,Psychology,43.59265357193725,2
+598,599,Margaret Lee,Mechanical Engineering,47.543502757973755,3
+599,600,Susan White,Computer Science,52.681912383997954,3
+600,601,Christopher Anderson,Computer Science,46.340351313505444,2
+601,602,Margaret Garcia,Mechanical Engineering,69.86174305238387,2
+602,603,John Lewis,Psychology,53.600382458478364,1
+603,604,Barbara Smith,Biomedical Engineering,57.011687512100366,3
+604,605,Linda Jones,Biomedical Engineering,45.89515269888956,3
+605,606,Elizabeth Jackson,Radiology,62.04149079950358,2
+606,607,James Thompson,Psychology,50.699193989180216,1
+607,608,Lisa Clark,Radiology,43.3367190032591,3
+608,609,Matthew Harris,Radiology,58.52190810511672,2
+609,610,Joseph Thompson,Biomedical Engineering,42.424996899684274,2
+610,611,Christopher Young,Radiology,54.463988159085766,3
+611,612,Linda White,Computer Science,54.132897672654714,3
+612,613,Susan Harris,Computer Science,48.996562092047725,2
+613,614,Linda Smith,Psychology,34.29286075063303,2
+614,615,Linda Walker,Biomedical Engineering,63.57730247554952,2
+615,616,Jennifer Thomas,Psychology,44.46563627554974,1
+616,617,Linda Brown,Mechanical Engineering,57.006149846235985,2
+617,618,William Clark,Mechanical Engineering,39.117918766469984,3
+618,619,Lisa Hernandez,Biomedical Engineering,57.61439673938608,1
+619,620,Betty Williams,Mechanical Engineering,52.22673324901659,3
+620,621,James Lee,Biomedical Engineering,55.307965447462436,2
+621,622,Jennifer Martinez,Psychology,53.19351490516972,1
+622,623,Robert Wilson,Radiology,42.93830132780609,2
+623,624,Jessica King,Biomedical Engineering,55.17463914208218,2
+624,625,John Lee,Computer Science,51.20366847634069,3
+625,626,David Garcia,Computer Science,67.7643124127996,3
+626,627,Nancy Taylor,Psychology,48.63326417232094,3
+627,628,Mary Rodriguez,Biomedical Engineering,38.606028252191514,2
+628,629,Richard Wilson,Radiology,46.580375726084725,2
+629,630,Elizabeth Johnson,Radiology,59.489038432046634,1
+630,631,Richard Harris,Mechanical Engineering,50.83353334328773,1
+631,632,Daniel King,Radiology,30.47680820241572,3
+632,633,Thomas Hernandez,Biomedical Engineering,49.33688849919968,1
+633,634,Thomas Robinson,Mechanical Engineering,55.371539452582645,3
+634,635,Sandra Martin,Radiology,67.53976815319339,3
+635,636,David Brown,Radiology,61.795885173651335,3
+636,637,Karen White,Mechanical Engineering,39.919738292125196,1
+637,638,Matthew Harris,Computer Science,59.783880740327795,1
+638,639,Anthony Davis,Psychology,41.043719087920515,3
+639,640,David King,Biomedical Engineering,29.638093671085528,1
+640,641,Matthew Clark,Computer Science,64.1607947439292,2
+641,642,Christopher King,Mechanical Engineering,38.87256792375091,3
+642,643,Margaret Young,Mechanical Engineering,53.86349638052055,3
+643,644,Barbara Williams,Computer Science,43.97721510606487,3
+644,645,Charles Harris,Mechanical Engineering,53.44913095473339,2
+645,646,Patricia Hall,Biomedical Engineering,38.43756247297925,2
+646,647,Joseph Thompson,Mechanical Engineering,60.2491251688113,2
+647,648,Linda Anderson,Mechanical Engineering,44.587851276058835,2
+648,649,Robert Martin,Radiology,41.34406791399783,1
+649,650,Betty Moore,Mechanical Engineering,59.56653534916631,1
+650,651,Richard White,Computer Science,40.507190765440136,1
+651,652,Barbara Moore,Mechanical Engineering,65.66708589034607,3
+652,653,Lisa Lee,Radiology,52.781713502334995,1
+653,654,Elizabeth Young,Mechanical Engineering,39.92763615407732,3
+654,655,Jennifer White,Psychology,62.668716293797964,1
+655,656,Sarah Johnson,Radiology,56.07305907356583,3
+656,657,John Williams,Computer Science,58.319222270716125,3
+657,658,Michael Taylor,Biomedical Engineering,49.52668308265615,3
+658,659,Sarah King,Mechanical Engineering,56.430066850176516,1
+659,660,Jennifer Johnson,Computer Science,56.29984637802678,2
+660,661,Christopher Garcia,Psychology,54.337288063671195,3
+661,662,Elizabeth Hernandez,Biomedical Engineering,43.821922276209065,3
+662,663,Susan White,Radiology,69.57877002443777,2
+663,664,Christopher Hernandez,Biomedical Engineering,41.866504978647335,1
+664,665,Richard Rodriguez,Radiology,52.033609908954055,1
+665,666,Margaret White,Mechanical Engineering,68.54356135677826,3
+666,667,Mary Jackson,Biomedical Engineering,48.529230362095895,1
+667,668,Barbara Lee,Psychology,53.525114314183796,2
+668,669,Mary Harris,Radiology,58.260432981919,3
+669,670,Betty Taylor,Radiology,41.05401840964187,3
+670,671,Betty Martin,Computer Science,55.163173029966465,3
+671,672,Nancy Johnson,Psychology,51.760008812637885,1
+672,673,Mark Thomas,Psychology,69.00210106612597,3
+673,674,Karen Lewis,Biomedical Engineering,47.47692234474673,1
+674,675,Nancy Robinson,Computer Science,53.662686371761815,3
+675,676,Sarah Harris,Biomedical Engineering,50.32848020386226,2
+676,677,Nancy Thompson,Radiology,35.33516527987045,3
+677,678,Linda Moore,Mechanical Engineering,44.44036123094709,3
+678,679,Karen Thompson,Psychology,44.66271240936655,1
+679,680,William Lewis,Psychology,44.65387779891159,1
+680,681,Sarah Garcia,Psychology,49.33386830082335,2
+681,682,Linda Miller,Psychology,55.24170504844592,2
+682,683,Charles Taylor,Mechanical Engineering,51.8794827215898,2
+683,684,Joseph King,Radiology,50.1956848749946,2
+684,685,Karen King,Mechanical Engineering,50.82329258658978,1
+685,686,Christopher Young,Psychology,56.421163835288894,3
+686,687,Jessica Lewis,Mechanical Engineering,57.6388922390239,3
+687,688,Mary Martin,Computer Science,36.368188702878555,2
+688,689,Daniel Lee,Radiology,37.896190660908104,3
+689,690,Elizabeth Hall,Computer Science,33.4858955320948,2
+690,691,Matthew Robinson,Biomedical Engineering,52.20961419108134,3
+691,692,Nancy Hernandez,Radiology,48.826391913357156,3
+692,693,Joseph Taylor,Psychology,42.34771966585561,2
+693,694,Barbara Harris,Mechanical Engineering,66.20894310738711,3
+694,695,Mark King,Biomedical Engineering,44.7435406971551,1
+695,696,Anthony Hall,Biomedical Engineering,48.83892527257677,3
+696,697,Matthew Allen,Psychology,47.91698961872684,1
+697,698,Christopher Harris,Biomedical Engineering,36.944988770848326,1
+698,699,Sarah Johnson,Biomedical Engineering,40.39313374727452,3
+699,700,Barbara Garcia,Mechanical Engineering,33.10021475413758,3
+700,701,Elizabeth Anderson,Radiology,28.01102974605234,2
+701,702,Matthew Thomas,Radiology,57.28460306580072,1
+702,703,Anthony Thomas,Psychology,53.266352682337,2
+703,704,Betty Anderson,Computer Science,53.943400832040716,3
+704,705,Richard Robinson,Biomedical Engineering,40.01663070932602,2
+705,706,Jessica Walker,Radiology,43.182123137717234,2
+706,707,Elizabeth Rodriguez,Psychology,41.79371354665728,3
+707,708,Mark Wilson,Mechanical Engineering,51.28001398854084,2
+708,709,David Lewis,Radiology,49.04577729224135,2
+709,710,Charles Hernandez,Radiology,78.93349836330262,2
+710,711,Lisa Thompson,Mechanical Engineering,56.81257791216501,2
+711,712,Joseph Moore,Computer Science,52.24173802161863,2
+712,713,Matthew King,Biomedical Engineering,53.40104911406455,3
+713,714,Daniel Johnson,Psychology,54.00247657141381,2
+714,715,John Martinez,Biomedical Engineering,50.76575596895722,3
+715,716,Mark Clark,Biomedical Engineering,44.954988223717336,3
+716,717,John Garcia,Mechanical Engineering,42.097065186957295,3
+717,718,Nancy Wilson,Computer Science,44.996251671481495,3
+718,719,Christopher Taylor,Computer Science,32.21309758933265,2
+719,720,Nancy Harris,Radiology,69.8932780673515,3
+720,721,Robert Hall,Biomedical Engineering,33.77345058889182,3
+721,722,Linda Garcia,Radiology,45.092027661165986,2
+722,723,James Davis,Radiology,36.06071050976753,1
+723,724,Michael Young,Biomedical Engineering,57.75741407106519,2
+724,725,Charles Martin,Biomedical Engineering,31.357870075642982,2
+725,726,James Thompson,Computer Science,72.2289483594237,3
+726,727,Jessica Lewis,Psychology,50.29064434780413,3
+727,728,Robert White,Computer Science,35.99646834857875,1
+728,729,Sarah Jackson,Mechanical Engineering,39.110638603880076,1
+729,730,Michael Martin,Biomedical Engineering,46.27433500719393,1
+730,731,Thomas King,Biomedical Engineering,54.64912922154525,1
+731,732,Sarah Allen,Radiology,46.68736890319097,3
+732,733,Christopher Martin,Biomedical Engineering,39.68964209290644,2
+733,734,Jennifer Harris,Radiology,60.74382936866938,2
+734,735,Linda King,Psychology,46.21688371264163,1
+735,736,Mary Johnson,Biomedical Engineering,48.83567148650302,1
+736,737,Charles Martin,Psychology,53.72632435556379,1
+737,738,Michael Walker,Psychology,56.72204906482354,1
+738,739,Linda Martin,Biomedical Engineering,54.13039823039174,2
+739,740,Sarah Taylor,Computer Science,42.94326365173485,2
+740,741,David Jones,Radiology,45.53648710251725,1
+741,742,Elizabeth Hall,Mechanical Engineering,47.7391792471517,2
+742,743,Linda King,Computer Science,45.364395807946316,2
+743,744,Anthony Brown,Mechanical Engineering,57.54679787269177,2
+744,745,Joseph Martin,Computer Science,52.56998325680178,2
+745,746,Joseph Thompson,Mechanical Engineering,55.25849686657284,3
+746,747,Nancy King,Biomedical Engineering,47.58741057725293,3
+747,748,Karen Harris,Mechanical Engineering,37.84084879461048,2
+748,749,Anthony Taylor,Radiology,64.86675294929081,3
+749,750,Nancy Martin,Psychology,43.93547328267435,2
+750,751,William Brown,Biomedical Engineering,59.8268163818353,3
+751,752,Daniel Martinez,Computer Science,37.37391093839853,2
+752,753,Jennifer Martinez,Biomedical Engineering,46.49199925860115,2
+753,754,Nancy Hall,Psychology,63.462529809624044,2
+754,755,Robert Martin,Psychology,52.737244089589886,1
+755,756,Nancy Moore,Psychology,48.46665901131181,1
+756,757,Patricia Miller,Mechanical Engineering,61.23235005118872,3
+757,758,Richard Young,Biomedical Engineering,31.53858757328161,2
+758,759,Charles Smith,Mechanical Engineering,43.85024261380556,1
+759,760,Lisa Jones,Mechanical Engineering,35.919037745861914,1
+760,761,Daniel Thompson,Biomedical Engineering,61.67857370847592,1
+761,762,Thomas Young,Psychology,55.93169966516374,2
+762,763,Patricia Lee,Biomedical Engineering,61.58217738605487,2
+763,764,Matthew White,Radiology,58.27247111749278,1
+764,765,Richard Garcia,Radiology,42.390912819154785,3
+765,766,Richard Hernandez,Mechanical Engineering,66.46241302904988,3
+766,767,William Moore,Psychology,51.952943593336,1
+767,768,Michael Lewis,Biomedical Engineering,46.22223238284403,3
+768,769,Richard Allen,Computer Science,38.181958272215624,3
+769,770,Margaret Davis,Biomedical Engineering,57.08330136492344,2
+770,771,Karen Jackson,Radiology,57.29501367938112,2
+771,772,Betty Hall,Psychology,36.36920018247649,2
+772,773,Karen Anderson,Mechanical Engineering,87.26586752986651,2
+773,774,Nancy Young,Computer Science,69.34884060787135,2
+774,775,John Robinson,Mechanical Engineering,40.549273829874245,2
+775,776,Mary Allen,Radiology,45.67067548954337,1
+776,777,Daniel Lewis,Radiology,52.501102857003154,1
+777,778,Daniel Brown,Radiology,53.889417415336055,2
+778,779,Karen Clark,Biomedical Engineering,60.47926728065815,1
+779,780,William Brown,Psychology,34.971768335380446,1
+780,781,Jennifer Harris,Radiology,31.342615744948322,2
+781,782,David Williams,Mechanical Engineering,50.30257162914138,1
+782,783,Nancy Robinson,Mechanical Engineering,53.392545074222404,3
+783,784,James Garcia,Radiology,54.52590276128106,1
+784,785,David Johnson,Biomedical Engineering,53.80993090751341,3
+785,786,Matthew Young,Psychology,33.927375453202345,3
+786,787,Matthew Thompson,Radiology,50.63142596607371,2
+787,788,Jessica Moore,Radiology,41.44951220883553,2
+788,789,William Young,Radiology,59.20674504455397,2
+789,790,David Martinez,Psychology,51.26839892549447,3
+790,791,Anthony Wilson,Mechanical Engineering,65.37176964492966,1
+791,792,Susan Wilson,Computer Science,70.26778489771081,1
+792,793,James Garcia,Radiology,60.8044012444613,1
+793,794,Margaret Miller,Radiology,58.06037484518599,1
+794,795,Susan Robinson,Biomedical Engineering,56.884794542477316,3
+795,796,Jessica Wilson,Psychology,43.37481336938434,1
+796,797,Sandra Thomas,Biomedical Engineering,39.36978963316291,2
+797,798,Matthew White,Biomedical Engineering,52.72304490264628,3
+798,799,John Jackson,Biomedical Engineering,52.82821581861356,1
+799,800,William Davis,Computer Science,49.46115626933839,2
+800,801,Daniel Allen,Mechanical Engineering,39.70428806763597,2
+801,802,Christopher Martin,Radiology,68.07734840827621,1
+802,803,Betty Rodriguez,Computer Science,52.246541147895265,1
+803,804,Nancy Martinez,Mechanical Engineering,51.36811218937426,1
+804,805,Sarah Allen,Psychology,38.08879605786697,2
+805,806,Jessica Allen,Biomedical Engineering,64.02454066598452,2
+806,807,Mark Hernandez,Computer Science,60.961335949359956,3
+807,808,John Brown,Computer Science,47.090180415500974,3
+808,809,Thomas Robinson,Biomedical Engineering,53.548593535984615,2
+809,810,Jennifer Rodriguez,Mechanical Engineering,41.72941773324775,3
+810,811,Barbara Martin,Mechanical Engineering,56.757611214723674,1
+811,812,Mark Lewis,Psychology,31.38068793455812,2
+812,813,Sarah Miller,Psychology,53.99937367275668,3
+813,814,Jennifer Williams,Computer Science,55.85074094200811,3
+814,815,Sarah Allen,Computer Science,44.54422509928962,3
+815,816,James Williams,Mechanical Engineering,35.458510822620674,2
+816,817,Mary Johnson,Radiology,33.84616690429175,2
+817,818,Patricia Miller,Computer Science,49.68041734143008,2
+818,819,Barbara Lewis,Mechanical Engineering,55.579753363211196,2
+819,820,Mark Moore,Mechanical Engineering,64.99626022584914,2
+820,821,Matthew Garcia,Psychology,58.671250278105155,2
+821,822,Daniel Hernandez,Mechanical Engineering,28.039187655946726,1
+822,823,Betty Brown,Biomedical Engineering,59.82306294700714,2
+823,824,Sandra Miller,Psychology,51.59215568094684,1
+824,825,Anthony Martinez,Psychology,37.48802971939924,3
+825,826,Matthew Walker,Mechanical Engineering,49.427142548180775,2
+826,827,Linda Miller,Computer Science,62.85784335854124,2
+827,828,John Jackson,Mechanical Engineering,47.96094457733964,1
+828,829,Elizabeth Rodriguez,Biomedical Engineering,54.61599521782897,2
+829,830,Barbara Davis,Radiology,57.56259820797425,3
+830,831,William Walker,Radiology,55.16869295838784,3
+831,832,Charles Davis,Computer Science,48.07271537440459,1
+832,833,William Martin,Computer Science,53.892664205519786,2
+833,834,Margaret Walker,Mechanical Engineering,52.737775490523816,1
+834,835,Michael Johnson,Psychology,49.60310075062127,2
+835,836,Lisa Robinson,Biomedical Engineering,52.70873647935501,2
+836,837,Barbara Williams,Biomedical Engineering,49.41069116428374,3
+837,838,Anthony Johnson,Psychology,75.03311697351926,2
+838,839,Christopher Anderson,Computer Science,52.297502325084636,2
+839,840,Elizabeth Lewis,Mechanical Engineering,45.10082123059453,2
+840,841,Patricia Johnson,Psychology,67.49584399567155,2
+841,842,Nancy Thomas,Radiology,36.99514584746589,2
+842,843,Richard Brown,Psychology,46.495355167442554,2
+843,844,Richard Williams,Radiology,45.330956425740766,1
+844,845,Jessica Johnson,Radiology,47.006833537276975,2
+845,846,Jessica Allen,Computer Science,54.70469963947214,2
+846,847,John Wilson,Radiology,52.47573574095838,2
+847,848,Margaret Johnson,Psychology,50.130442736901806,1
+848,849,David Allen,Radiology,64.94124577005658,1
+849,850,Jessica Moore,Mechanical Engineering,46.39061163744432,2
+850,851,Betty Walker,Computer Science,42.186178680487096,1
+851,852,Jessica Smith,Computer Science,44.07623373822661,2
+852,853,Michael Garcia,Biomedical Engineering,58.77101743916462,3
+853,854,Joseph Lee,Psychology,53.272233640922344,2
+854,855,John Brown,Radiology,60.87713756025457,3
+855,856,Jessica White,Mechanical Engineering,67.9404144138876,2
+856,857,William Wilson,Computer Science,53.213349755665234,1
+857,858,Joseph Clark,Psychology,53.90104749959801,3
+858,859,Karen Brown,Radiology,31.60821531475699,3
+859,860,Linda Garcia,Psychology,41.36307542659343,2
+860,861,John Jones,Psychology,48.03240902178587,3
+861,862,Jennifer Smith,Mechanical Engineering,60.713825945518224,2
+862,863,David King,Computer Science,52.707051996967145,1
+863,864,Richard Davis,Biomedical Engineering,54.51649521250286,1
+864,865,Margaret Lewis,Psychology,53.616314068265126,3
+865,866,Patricia Wilson,Computer Science,46.69550277923789,1
+866,867,Barbara Robinson,Psychology,38.75645356698822,1
+867,868,Linda Martinez,Mechanical Engineering,53.12614189501298,3
+868,869,Mark Robinson,Mechanical Engineering,51.80515461855507,3
+869,870,David Hall,Psychology,39.442395449813255,2
+870,871,Mark Allen,Computer Science,34.237978464572336,2
+871,872,Sarah Hernandez,Psychology,57.332126131513284,1
+872,873,Sarah Clark,Biomedical Engineering,64.44391793611504,2
+873,874,William Jackson,Radiology,44.67562122733868,2
+874,875,Betty Davis,Computer Science,62.32442647072318,3
+875,876,Charles Robinson,Mechanical Engineering,60.66862681425928,2
+876,877,Nancy Johnson,Computer Science,52.068584645460085,2
+877,878,Elizabeth Jackson,Computer Science,36.90022659262398,2
+878,879,Patricia Martin,Biomedical Engineering,33.15886905229874,2
+879,880,Michael Anderson,Mechanical Engineering,46.5793354649093,2
+880,881,Sarah Martin,Computer Science,48.54350998449573,2
+881,882,John Thompson,Psychology,43.228199302163056,2
+882,883,Charles Young,Psychology,46.05775205795026,2
+883,884,Richard Martinez,Computer Science,48.573330768262686,2
+884,885,Jessica Moore,Psychology,48.15301406567009,1
+885,886,Jessica Wilson,Mechanical Engineering,39.48109177845206,1
+886,887,Linda Miller,Mechanical Engineering,39.63570844560345,1
+887,888,Mark Johnson,Computer Science,50.48221908724189,2
+888,889,Sarah Jones,Mechanical Engineering,35.702725036527625,2
+889,890,Sandra Moore,Mechanical Engineering,58.68489905424143,3
+890,891,Robert Hall,Biomedical Engineering,44.06721944841108,2
+891,892,Jessica Jackson,Biomedical Engineering,54.243016015788555,2
+892,893,Matthew Thompson,Mechanical Engineering,59.02394930289879,2
+893,894,John Thomas,Radiology,46.828394862696804,2
+894,895,Elizabeth Rodriguez,Biomedical Engineering,57.516068222433944,2
+895,896,Richard Allen,Computer Science,69.06876009444981,3
+896,897,Michael Brown,Mechanical Engineering,53.66884211733599,1
+897,898,Anthony Clark,Psychology,71.25088739420248,3
+898,899,Margaret Walker,Computer Science,47.51154981131058,1
+899,900,Margaret Young,Mechanical Engineering,45.91052880143194,1
+900,901,Jessica King,Radiology,42.125162594062274,1
+901,902,Anthony Clark,Radiology,34.74760636226904,2
+902,903,Anthony Thomas,Mechanical Engineering,58.855233206854955,2
+903,904,James Thompson,Computer Science,60.923346596820195,3
+904,905,Robert Lewis,Mechanical Engineering,39.74218699198533,2
+905,906,Nancy Robinson,Radiology,59.47077241029679,1
+906,907,Margaret Anderson,Computer Science,49.79190676889573,1
+907,908,Karen Rodriguez,Computer Science,45.8896570806807,2
+908,909,Daniel Harris,Mechanical Engineering,45.45552619894687,3
+909,910,Jessica Walker,Psychology,59.9728350788069,1
+910,911,Karen Miller,Computer Science,50.23033768384382,1
+911,912,Patricia Martin,Computer Science,67.76572683082082,2
+912,913,Nancy Hall,Computer Science,40.25481601829969,3
+913,914,Lisa Brown,Mechanical Engineering,32.81323389332475,2
+914,915,Sarah Robinson,Psychology,58.890930150694636,1
+915,916,William Williams,Radiology,55.212851069218864,2
+916,917,Anthony Garcia,Mechanical Engineering,45.95163274480156,1
+917,918,Sarah Hernandez,Radiology,37.255165624189694,3
+918,919,Robert Allen,Psychology,59.18315500533085,1
+919,920,Anthony Wilson,Mechanical Engineering,50.265597462283566,1
+920,921,Mark Clark,Biomedical Engineering,39.62644293281451,2
+921,922,James Walker,Biomedical Engineering,47.290575346215135,1
+922,923,Anthony King,Radiology,52.81118055983538,3
+923,924,Michael Allen,Biomedical Engineering,44.6045521945135,1
+924,925,David Brown,Radiology,58.93926910114108,3
+925,926,Margaret Davis,Mechanical Engineering,44.759933544543024,1
+926,927,Charles Wilson,Biomedical Engineering,36.25090295957745,1
+927,928,James Allen,Mechanical Engineering,62.25775142114084,3
+928,929,Mark Martin,Psychology,42.091478655170064,3
+929,930,David Hall,Mechanical Engineering,42.59977024372729,2
+930,931,David Anderson,Biomedical Engineering,62.13957854533261,3
+931,932,David Lewis,Psychology,54.626025428546384,3
+932,933,Christopher Martinez,Biomedical Engineering,44.426901651032416,2
+933,934,James Hall,Radiology,32.86239591636912,3
+934,935,Nancy Garcia,Mechanical Engineering,44.543734314699,3
+935,936,David Clark,Biomedical Engineering,39.941849284625505,1
+936,937,William Johnson,Mechanical Engineering,47.17063737268752,2
+937,938,Charles Garcia,Mechanical Engineering,56.01738571945273,3
+938,939,Joseph Martin,Computer Science,54.304014046317434,3
+939,940,James Davis,Mechanical Engineering,54.729897195338715,3
+940,941,Linda Clark,Computer Science,56.81874971959449,2
+941,942,Lisa Martinez,Psychology,65.40406115509877,3
+942,943,Sandra Rodriguez,Mechanical Engineering,51.583906753266305,2
+943,944,Matthew Hall,Mechanical Engineering,41.251927392951686,2
+944,945,Lisa Lewis,Psychology,36.990261615233436,2
+945,946,William Harris,Biomedical Engineering,59.514490483292796,3
+946,947,Mary Harris,Mechanical Engineering,40.57251412007071,2
+947,948,Linda Taylor,Biomedical Engineering,59.428183776263126,2
+948,949,Betty Davis,Psychology,31.818004964282878,3
+949,950,Susan Thomas,Psychology,36.1435487323654,1
+950,951,John Brown,Computer Science,58.138759333553125,2
+951,952,Elizabeth Hernandez,Biomedical Engineering,52.001121709933884,3
+952,953,Matthew Smith,Radiology,59.22537110474692,3
+953,954,Patricia Smith,Computer Science,49.36661763264612,2
+954,955,Michael Garcia,Computer Science,62.06503437871144,1
+955,956,Thomas Thompson,Computer Science,57.6838767176369,3
+956,957,Lisa Brown,Psychology,52.79350236005385,3
+957,958,Anthony Jones,Radiology,57.8999120384491,2
+958,959,Elizabeth Davis,Mechanical Engineering,43.78390461897656,1
+959,960,Sandra Jackson,Computer Science,58.71832782648571,2
+960,961,Matthew Moore,Mechanical Engineering,54.511764667728656,3
+961,962,Joseph Hernandez,Mechanical Engineering,59.222734333727985,1
+962,963,Jennifer Lee,Mechanical Engineering,49.09083370928655,3
+963,964,Sandra Brown,Psychology,59.11221097666308,1
+964,965,Jessica Harris,Biomedical Engineering,42.43155174447529,2
+965,966,Linda Moore,Psychology,44.978421612906544,2
+966,967,James Miller,Psychology,45.10916408815711,3
+967,968,Richard Clark,Psychology,57.72647799404104,1
+968,969,Barbara Jones,Computer Science,34.83979836860376,2
+969,970,Jessica White,Computer Science,32.941922926900276,3
+970,971,Margaret Wilson,Computer Science,61.80836122435213,2
+971,972,Sarah King,Computer Science,53.02658608104945,1
+972,973,Mark King,Psychology,56.26361074994977,2
+973,974,Robert Lewis,Computer Science,47.90852291822722,1
+974,975,Anthony Harris,Computer Science,59.27719303735894,3
+975,976,Anthony Davis,Radiology,59.30756790834279,1
+976,977,Patricia King,Psychology,70.91752869213897,2
+977,978,Barbara Davis,Psychology,44.81946658169542,1
+978,979,Sarah Young,Psychology,57.04571896407765,1
+979,980,Anthony Johnson,Biomedical Engineering,45.677276195454674,1
+980,981,William Hernandez,Psychology,44.63978582602044,2
+981,982,Karen Lee,Mechanical Engineering,61.43311024476387,2
+982,983,Sarah Lee,Biomedical Engineering,49.23323768347688,2
+983,984,Anthony Thompson,Biomedical Engineering,58.96816856282037,1
+984,985,Barbara Taylor,Mechanical Engineering,58.54946272074118,1
+985,986,Richard Moore,Computer Science,46.805928174051445,3
+986,987,Nancy Johnson,Mechanical Engineering,50.304392515525755,2
+987,988,Daniel Martinez,Computer Science,48.1636580140167,3
+988,989,Matthew Lewis,Radiology,55.21521421416645,1
+989,990,Thomas Young,Mechanical Engineering,48.7051453941526,3
+990,991,Jennifer Wilson,Computer Science,58.2001724990157,1
+991,992,Mary Hall,Psychology,24.078768155195686,3
+992,993,Barbara Garcia,Psychology,50.995049592370464,2
+993,994,Karen Johnson,Psychology,52.28037228710549,2
+994,995,Linda Johnson,Radiology,45.30514102098872,3
+995,996,Matthew Jones,Mechanical Engineering,46.373207812815245,3
+996,997,Anthony Allen,Radiology,46.13525966988116,2
+997,998,David Brown,Computer Science,52.87441533540899,1
+998,999,John Hall,Computer Science,37.93071339051829,1
+999,1000,Susan Hall,Psychology,51.45352373309275,1

@@ -1,0 +1,17 @@
+Day16 예비 원본 — 질병관리청 감염병포털(dportal.kdca.go.kr) 실제 통계, 잠정
+받은 시각: 2026-12-18 15:52 무렵(포털 최종 업데이트 2026-12-17 23:59) · 글자표 CP949 · 머리글 없음 · 바꾸지 않은 원본
+쓰는 때: 수업 중 포털에서 내려받지 못할 때만. 학생 PC 과정 폴더에서:
+  mkdir -p data/raw/kdca/20261221 && cp <이 폴더>/*.csv data/raw/kdca/20261221/
+  (이후 셀은 그대로. 1·3·6교시 브라우저 단계와 mv 셀은 건너뜀)
+
+파일 · 바이트 · 지문(SHA-256 앞 12자) · 포털 메뉴
+ili_season.csv	650	2c920b77922c	표본감시 › 인플루엔자 2024~2027절기
+monthly_2025.csv	3433	3d65410ad1cf	전수감시 › 감염병별 › 월별 2025 전체
+monthly_2026.csv	3418	cd8770473abb	전수감시 › 감염병별 › 월별 2026 전체
+region_scarlet_2025_n.csv	88	518ef16d5bab	주요통계(지역별)
+region_scarlet_2025_rate.csv	122	53b445b91a1a	주요통계(지역별)
+region_tsutsu_2025_n.csv	85	2c18a2140306	주요통계(지역별)
+region_tsutsu_2025_rate.csv	116	0d58901fc313	주요통계(지역별)
+region_tsutsu_2026_n.csv	83	0692e5057505	주요통계(지역별)
+region_varicella_2025_n.csv	93	673e4cab8d09	주요통계(지역별)
+region_varicella_2025_rate.csv	120	e061d5f797dd	주요통계(지역별)

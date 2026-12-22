@@ -24,3 +24,8 @@ days/day13/clean_bug.tmp
 days/day13/ids.tmp
 days/day14/.quality_new.py
 data/raw/
+
+# Google OAuth 클라이언트·토큰 — 커밋 금지 (forecast_ili.py는 ~/.config/gspread 에 둔다)
+credentials.json
+authorized_user.json
+*client_secret*.json

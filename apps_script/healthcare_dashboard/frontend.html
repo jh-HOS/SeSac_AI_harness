@@ -25,6 +25,9 @@
   --good: #0a8a1f; --warning: #b47a00; --critical: #dc3c3d;
   --shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06);
   --radius: 16px;
+  --hero-a: #eaf2fe; --hero-b: #fff4ec; --hero-ring: rgba(37,125,224,.16);
+  --seq-1: #e7f0fc; --seq-2: #c3dbf8; --seq-3: #93bff2; --seq-4: #5d9ee9; --seq-5: #257de0; --seq-6: #1a63bd; --seq-7: #10458a;
+  --seq-ink-flip: 4;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -42,6 +45,9 @@
   --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
   --good: #0aac23; --warning: #fbb315; --critical: #eb6263;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  --hero-a: #15202e; --hero-b: #231a18; --hero-ring: rgba(51,140,237,.22);
+  --seq-1: #1a2533; --seq-2: #1d3552; --seq-3: #224a77; --seq-4: #29629f; --seq-5: #338ced; --seq-6: #6eaef3; --seq-7: #a9cff8;
+  --seq-ink-flip: 5;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -123,9 +129,91 @@ main { min-width: 0; padding: 0 32px 64px; }
 .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: var(--text-primary); }
 .kpi-value small { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-left: 3px; }
 .kpi-note { font-size: 12px; color: var(--text-muted); }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.check {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface-1); border-radius: 999px; padding: 5px 12px; color: var(--text-primary);
+}
+.check b { font-weight: 800; }
+.check .mark { font-weight: 800; }
+.check.over .mark { color: var(--critical); }
+.check.under .mark { color: var(--good); }
+.sub-head { margin: 26px 0 0; font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+.kpis.focus { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .kpis.focus { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kpis.focus { grid-template-columns: minmax(0, 1fr); } }
+.kpis.sub { margin-top: 10px; }
+.kpis.sub .kpi { padding: 12px 14px; box-shadow: none; }
+.kpis.sub .kpi-value { font-size: 20px; }
 .delta { font-weight: 700; }
 .delta.up { color: var(--critical); }
 .delta.down { color: var(--good); }
+
+/* ── hero graphics ── */
+.hero-card {
+  position: relative; overflow: hidden; border-radius: 24px; padding: 26px 28px 22px;
+  background: radial-gradient(120% 140% at 0% 0%, var(--hero-a) 0%, transparent 60%),
+              radial-gradient(90% 120% at 100% 100%, var(--hero-b) 0%, transparent 60%), var(--surface-1);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.hero-card > * { position: relative; }
+.hero-art { position: absolute !important; right: -30px; top: -40px; width: 300px; height: 300px; color: var(--accent); opacity: .14; pointer-events: none; }
+.hero-art .spin { transform-origin: 150px 150px; animation: spin 60s linear infinite; }
+@media (max-width: 900px) { .hero-art { display: none; } }
+.kpi { position: relative; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.kpi:hover { transform: translateY(-2px); }
+.kpi-top { display: flex; align-items: center; gap: 8px; }
+.kpi-ico { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); flex: none; }
+.kpi-ico .icon { width: 15px; height: 15px; }
+.kpi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.spark { flex: none; overflow: visible; }
+.spark .ln { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.spark .ar { fill: var(--series-1); opacity: .14; }
+.spark .pt { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+.panels { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; margin-top: 14px; }
+@media (max-width: 1100px) { .panels { grid-template-columns: minmax(0, 1fr); } }
+.heat-wrap { overflow-x: auto; }
+.heat-wrap .heat { min-width: 460px; }
+.panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; min-width: 0; }
+.panel-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.panel-head h3 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
+.panel-head .ph-sub { margin-left: auto; font-size: 12px; color: var(--text-muted); }
+.meter { position: relative; padding: 46px 0 86px; }
+.meter-track { position: relative; height: 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+.meter-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, var(--seq-3), var(--series-1)); transition: width .8s ease; }
+.mk { position: absolute; top: 0; height: 100%; }
+.mk-line { position: absolute; left: -1px; top: -5px; height: 24px; border-left: 2px dashed var(--text-muted); }
+.mk-line.th { border-left-color: var(--critical); }
+.mk-lbl { position: absolute; left: 0; top: 22px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; color: var(--text-secondary); text-align: center; line-height: 1.3; }
+.mk-lbl b { display: block; color: var(--text-primary); font-size: 12px; }
+.mk.low .mk-lbl { top: 50px; }
+.mk.edge-r .mk-lbl { transform: translateX(-85%); }
+.pin { position: absolute; bottom: 100%; transform: translateX(-50%); margin-bottom: 8px; text-align: center; white-space: nowrap; }
+.pin b { display: inline-block; background: var(--text-primary); color: var(--surface-1); border-radius: 8px; padding: 2px 8px; font-size: 13px; }
+.pin small { display: block; font-size: 11px; color: var(--text-secondary); }
+.pin::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--text-primary); }
+.meter-note { font-size: 12.5px; color: var(--text-secondary); margin: 0 0 12px; }
+.peaks { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; font-size: 11.5px; }
+.peaks .pl { color: var(--text-secondary); white-space: nowrap; }
+.peaks .pl.cur { color: var(--text-primary); font-weight: 700; }
+.peaks .pb { height: 10px; border-radius: 0 4px 4px 0; background: var(--seq-3); min-width: 2px; transition: width .8s ease; }
+.peaks .pb.cur { background: var(--series-1); }
+.peaks .pv { color: var(--text-primary); font-weight: 600; text-align: right; }
+.nav a .nav-name { flex: 1; }
+.heat { display: grid; gap: 3px; font-size: 11px; }
+.heat .hl { color: var(--text-secondary); font-weight: 600; align-self: center; white-space: nowrap; padding-right: 6px; }
+.heat .hh { color: var(--text-muted); text-align: center; }
+.heat .hc { border-radius: 5px; height: 26px; display: grid; place-items: center; font-weight: 600; font-size: 10.5px; color: var(--text-primary); transition: transform .1s; }
+.heat .hc:hover { transform: scale(1.12); box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--accent); position: relative; z-index: 1; }
+.heat .hc.flip { color: #fff; }
+:root[data-theme="dark"] .heat .hc.flip { color: #0d1a2b; }
+.heat-legend { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--text-muted); }
+.heat-legend .bar { flex: 0 0 160px; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--seq-1), var(--seq-3), var(--seq-5), var(--seq-7)); }
+.sec-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); align-self: center; }
+.nav a .icon { margin-right: 8px; vertical-align: -3px; opacity: .8; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card, .kpi, .panel { animation: rise .45s ease backwards; }
+.card:hover { box-shadow: 0 2px 4px rgba(16,24,40,.05), 0 12px 28px rgba(16,24,40,.09); }
 
 /* ── sections & cards ── */
 .section { margin-top: 30px; scroll-margin-top: 80px; }
@@ -242,13 +330,231 @@ textarea { resize: vertical; min-height: 78px; }
 .empty { color: var(--text-muted); padding: 24px; text-align: center; }
 
 @media (max-width: 960px) {
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .search { min-width: 0; }
   .sidebar { display: none; }
   main { padding: 0 16px 48px; }
   .hero h1 { font-size: 22px; }
   .btn .lbl-hide { display: none; }
 }
+/* ── modern refresh (v6) ── */
+:root { --radius: 20px; --bg: #f3f5f8; --border: #e3e6ec; --shadow: 0 1px 1px rgba(16,24,40,.03), 0 2px 6px rgba(16,24,40,.04), 0 12px 32px -12px rgba(16,24,40,.10); --glass: rgba(255,255,255,.72); --hair: rgba(16,24,40,.06); }
+:root[data-theme="dark"] { --bg: #0e0f11; --border: #26282d; --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 12px 32px -12px rgba(0,0,0,.6); --glass: rgba(25,25,25,.72); --hair: rgba(255,255,255,.06); }
+body { background:
+  radial-gradient(900px 520px at 12% -8%, color-mix(in srgb, var(--series-1) 10%, transparent), transparent 70%),
+  radial-gradient(800px 480px at 100% 0%, color-mix(in srgb, var(--series-3) 8%, transparent), transparent 70%), var(--bg);
+  background-attachment: fixed; letter-spacing: -.005em; }
+.sidebar { background: color-mix(in srgb, var(--surface-1) 82%, transparent); backdrop-filter: blur(18px) saturate(1.4); border-right: 1px solid var(--hair); }
+.brand-mark { border-radius: 12px; box-shadow: 0 6px 16px -6px var(--series-1); }
+.nav a { position: relative; border-radius: 12px; transition: background .15s, color .15s; }
+.nav a.active { background: var(--surface-2); color: var(--text-primary); font-weight: 700; box-shadow: inset 0 0 0 1px var(--border); }
+.nav a.active::before { content: ""; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
+.topbar { margin: 12px 0 6px; padding: 10px 12px; border-radius: 18px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid var(--hair); box-shadow: 0 8px 24px -16px rgba(16,24,40,.25); top: 12px; }
+.search { border-radius: 12px; background: var(--surface-2); border-color: transparent; transition: border-color .15s, box-shadow .15s; }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.btn { border-radius: 12px; }
+.btn.ai { box-shadow: 0 8px 20px -10px #6a4ce2; }
+.btn.sm { padding: 5px 10px; font-size: 12.5px; }
+.hero-card { border-radius: 28px; padding: 30px 32px 26px; }
+.hero h1 { font-size: 32px; font-weight: 800; letter-spacing: -.035em; }
+.eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); }
+.section { margin-top: 40px; }
+.section-head { align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.section-head h2 { font-size: 21px; font-weight: 800; letter-spacing: -.03em; }
+.card, .panel, .kpi { border-color: var(--hair); }
+:root[data-theme="dark"] .card, :root[data-theme="dark"] .panel, :root[data-theme="dark"] .kpi { border-color: var(--border); }
+.card { border-radius: var(--radius); padding: 20px 20px 12px; }
+.card:hover, .panel:hover { box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 18px 40px -18px rgba(16,24,40,.22); }
+.kpi { border-radius: 18px; }
+.kpi::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(240px 120px at 100% 0%, color-mix(in srgb, var(--series-1) 7%, transparent), transparent 70%); }
+.panel { border-radius: var(--radius); padding: 18px 20px; }
+.tag { border-radius: 8px; }
+.table-box { border-radius: 14px; border-color: var(--border); }
+thead th { font-size: 12px; letter-spacing: .01em; }
+tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
+
+/* ── 이상탐지 센터 ── */
+.bento { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin-bottom: 16px; }
+.bento.b2 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: 16px; }
+.bento > div > .panel { height: 100%; }
+@media (max-width: 1100px) { .bento, .bento.b2 { grid-template-columns: minmax(0, 1fr); } }
+.tier-card { --tc: var(--good); position: relative; overflow: hidden; }
+.tier-card.tier1 { --tc: var(--warning); }
+.tier-card.tier2 { --tc: var(--critical); }
+.tier-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--tc); }
+.tier-card::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--tc) 16%, transparent), transparent); pointer-events: none; }
+.tier-now { display: flex; align-items: center; gap: 14px; margin: 4px 0 16px; }
+.tier-ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; color: var(--tc); background: color-mix(in srgb, var(--tc) 14%, transparent); flex: none; }
+.tier-ico .icon { width: 26px; height: 26px; }
+.tier-card.tier2 .tier-ico { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tc) 40%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+.tier-name { font-size: 30px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+.tier-sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tier-sub b { color: var(--text-primary); }
+.lvl { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; }
+.lvl .icon { width: 13px; height: 13px; color: var(--series-4); }
+.tiers { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tiers li { position: relative; display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); }
+.tiers li b { font-size: 13px; color: var(--text-secondary); }
+.tiers li small { font-size: 11.5px; }
+.tiers li.done { border-color: transparent; }
+.tiers li.done b { color: var(--text-primary); }
+.tiers li.now { border-color: var(--tc); background: color-mix(in srgb, var(--tc) 9%, var(--surface-1)); color: var(--text-secondary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 14%, transparent); }
+.tiers li.now b { color: var(--text-primary); }
+.tdot { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: var(--surface-1); color: var(--text-muted); margin-bottom: 4px; }
+.tdot .icon { width: 13px; height: 13px; }
+.tiers li.now .tdot, .tiers li.done .tdot { color: var(--tc); }
+.tier-rule { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 12px; }
+.tier-rule b { color: var(--text-primary); }
+.tier-rule span { color: var(--text-muted); }
+.sub-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); letter-spacing: .02em; margin-bottom: 6px; }
+.adv { display: flex; flex-wrap: wrap; gap: 6px; }
+.sigs { display: grid; gap: 6px; }
+.sig { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid transparent; transition: border-color .15s; }
+.sig:hover { border-color: var(--border); }
+.sig-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-1); color: var(--text-secondary); }
+.sig.on .sig-ico { color: var(--critical); }
+.sig-name { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sig-rule { font-size: 11.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sig-val { font-weight: 700; font-size: 13px; text-align: right; white-space: nowrap; }
+.pill { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.crit { color: var(--critical); background: color-mix(in srgb, var(--critical) 12%, transparent); }
+.pill.ok { color: var(--good); background: color-mix(in srgb, var(--good) 11%, transparent); }
+.rec { font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); margin-left: 6px; }
+@media (max-width: 640px) { .sig { grid-template-columns: auto minmax(0, 1fr) auto; } .sig-val { grid-column: 2; text-align: left; } }
+.timeline .panel-head { flex-wrap: wrap; }
+.ph-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ph-tools select { width: auto; padding: 6px 10px; border-radius: 10px; font-size: 12.5px; }
+.seg-inline { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+.seg-inline button { border: 0; background: transparent; color: var(--text-secondary); border-radius: 9px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; }
+.seg-inline button[aria-pressed="true"] { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 1px 3px rgba(16,24,40,.12); }
+.fine { font-size: 12px; color: var(--text-muted); margin: 10px 0 0; line-height: 1.6; }
+.score table th[scope="row"] { text-align: left; font-weight: 700; white-space: nowrap; }
+.score tr.best th, .score tr.best td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.score td small { color: var(--text-muted); }
+.lead { white-space: nowrap; }
+.lbar { display: inline-block; width: 56px; height: 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); margin-right: 8px; vertical-align: middle; overflow: hidden; }
+.lbar i { display: block; height: 100%; background: var(--series-1); border-radius: 999px; }
+.ctrls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-top: 12px; }
+@media (max-width: 640px) { .ctrls { grid-template-columns: minmax(0, 1fr); } }
+.ctrl { display: grid; gap: 4px; }
+.ctrl-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+.ctrl output { font-weight: 800; color: var(--text-primary); }
+.ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
+.ctrl small { font-size: 11px; color: var(--text-muted); }
+.sv-off { margin-top: 2px; }
+.panel-head .btn.sm { margin-left: auto; }
+.plan { margin-top: 16px; }
+.plan-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.plan-list li { display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+.plan-list b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+.plan-list small { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.step { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; flex: none; font-weight: 800; font-size: 12px; background: var(--text-primary); color: var(--surface-1); }
+.caveat { margin-top: 12px; font-size: 12.5px; color: var(--text-secondary); padding: 10px 14px; border-radius: 14px; border: 1px dashed var(--border); }
+.caveat ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 2px; }
+.tier-chip .mark .icon { width: 14px; height: 14px; vertical-align: -2px; }
+.tier-chip.t0 .mark { color: var(--good); }
+.tier-chip.t1 .mark { color: var(--warning); }
+.tier-chip.t2 .mark { color: var(--critical); }
+/* ── 법정감염병 센터 ── */
+.lv-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lv-tile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+.lv-ico { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--surface-1); flex: none; }
+.lv-num { font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.lv-num small { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-left: 2px; }
+.lv-name { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+.lv-tile.lv-crit .lv-ico { color: var(--critical); background: color-mix(in srgb, var(--critical) 12%, transparent); }
+.lv-tile.lv-warn .lv-ico { color: var(--warning); background: color-mix(in srgb, var(--warning) 16%, transparent); }
+.lv-tile.lv-watch .lv-ico { color: var(--warning); }
+.lv-tile.lv-ok .lv-ico { color: var(--good); }
+.pill.lv-ok { color: var(--good); background: color-mix(in srgb, var(--good) 11%, transparent); }
+.pill.lv-watch { color: var(--warning); background: color-mix(in srgb, var(--warning) 10%, transparent); }
+.pill.lv-warn { color: var(--warning); background: color-mix(in srgb, var(--warning) 22%, transparent); }
+.pill.lv-crit { color: var(--critical); background: color-mix(in srgb, var(--critical) 13%, transparent); }
+.dheat { display: grid; gap: 3px; min-width: 520px; font-size: 11px; align-items: center; }
+.dheat .hh { color: var(--text-muted); text-align: center; }
+.dheat .dl { border: 0; background: transparent; text-align: left; color: var(--text-secondary); font-weight: 600; font-size: 12px; padding: 3px 6px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dheat .dl small { color: var(--text-muted); font-weight: 500; margin-left: 4px; font-size: 10.5px; }
+.dheat .dl:hover, .dheat .dl.sel { background: var(--accent-soft); color: var(--accent-ink); }
+.dc { height: 24px; border-radius: 6px; display: grid; place-items: center; font-weight: 800; font-size: 11px; cursor: pointer; transition: transform .1s; }
+.dc:hover { transform: scale(1.12); }
+.dc.lv-ok { background: var(--surface-2); color: var(--text-muted); }
+.dc.lv-watch { background: color-mix(in srgb, var(--warning) 28%, var(--surface-1)); color: var(--text-primary); }
+.dc.lv-warn { background: color-mix(in srgb, var(--warning) 70%, var(--surface-1)); color: var(--text-primary); }
+.dc.lv-crit { background: var(--critical); color: #fff; }
+.lv-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; font-size: 11.5px; color: var(--text-secondary); }
+.lv-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lv-legend i.dc { width: 16px; height: 12px; border-radius: 4px; display: inline-block; cursor: default; }
+.sgs { text-align: left !important; white-space: normal !important; min-width: 150px; }
+.dtab table th[scope="row"] { white-space: normal; min-width: 110px; max-width: 190px; line-height: 1.35; }
+.dtab td, .dtab th { padding: 6px 8px; }
+.dtab .spark { width: 80px; height: 26px; }
+.hitlist { display: grid; gap: 6px; margin-top: 12px; }
+.hit { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid transparent; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.hit:hover { border-color: var(--border); }
+.hit b { font-size: 13px; }
+.hit small { grid-column: 1 / -1; font-size: 11.5px; color: var(--text-muted); }
+.sgc { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); margin: 1px 3px 1px 0; color: var(--text-primary); }
+.muted { color: var(--text-muted); }
+.score tr[data-dis] { cursor: pointer; }
+/* ── 지도 ── */
+.map-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .map-grid { grid-template-columns: minmax(0, 1fr); } }
+.map-box { position: relative; }
+.kmap { width: 100%; max-height: 620px; display: block; }
+.kmap .rg { stroke: var(--surface-1); stroke-width: 1.2; transition: opacity .15s; cursor: pointer; }
+.kmap .rg.hot { stroke: var(--text-primary); stroke-width: 2; }
+.kmap .lbl text { font-size: 11px; font-weight: 700; fill: var(--text-primary); text-anchor: middle; paint-order: stroke; stroke: var(--surface-1); stroke-width: 3px; pointer-events: none; }
+.kmap .lbl text.v { font-size: 10px; font-weight: 600; }
+.kmap .lbl.flip text { fill: #fff; stroke: rgba(0,0,0,.35); }
+:root[data-theme="dark"] .kmap .lbl.flip text { fill: #0d1a2b; stroke: rgba(255,255,255,.45); }
+#dsPath { margin-top: 16px; }
+.map-legend { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-secondary); margin-top: 6px; }
+.map-legend .bar { flex: 0 0 180px; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--seq-1), var(--seq-3), var(--seq-5), var(--seq-7)); }
+.rank { display: grid; gap: 4px; }
+.rk { display: grid; grid-template-columns: 22px 64px minmax(0, 1fr) 64px; gap: 8px; align-items: center; font-size: 12.5px; padding: 3px 6px; border-radius: 8px; }
+.rk.hot { background: var(--accent-soft); }
+.rk-n { color: var(--text-muted); font-weight: 700; text-align: right; }
+.rk-name { font-weight: 600; }
+.rk-bar { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+.rk-bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.rk-v { text-align: right; font-weight: 700; }
+/* ── 라이브 ── */
+.live { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; letter-spacing: .04em; padding: 8px 12px; }
+.live .ldot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 50%, transparent); animation: ldot 2s infinite; }
+.live.off .ldot { background: var(--text-muted); animation: none; }
+.live.checking .ldot { background: var(--accent); }
+@keyframes ldot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 50%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* ILI 1~4주 예측 */
+.fc-kpis { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top: 0; margin-bottom: 16px; }
+.fc-kpis .kpi { cursor: default; text-align: left; }
+.fc-kpis .kpi-label { display: inline-flex; align-items: center; gap: 6px; }
+.fc-banner { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border-radius: 14px; font-size: 13px; line-height: 1.55; margin-bottom: 12px;
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--border)); background: color-mix(in srgb, var(--warning) 9%, var(--surface-1)); color: var(--text-primary); }
+.fc-banner.bad { border-color: color-mix(in srgb, var(--critical) 45%, var(--border)); background: color-mix(in srgb, var(--critical) 8%, var(--surface-1)); }
+.fc-banner.ok { border-color: color-mix(in srgb, var(--good) 40%, var(--border)); background: color-mix(in srgb, var(--good) 7%, var(--surface-1)); }
+.fc-banner .mark { font-weight: 800; white-space: nowrap; }
+.fc-disclaimer { font-size: 12.5px; color: var(--text-secondary); margin: 0 0 14px; padding: 9px 14px; border-radius: 12px; border: 1px dashed var(--border); }
+.fc-tg button { display: inline-flex; align-items: center; gap: 6px; }
+.fc-tg svg.fc-mk { width: 22px; height: 10px; }
+.fc-mini { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 12px; }
+.fc-mini th, .fc-mini td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.fc-mini th:first-child, .fc-mini td:first-child { text-align: left; }
+.fc-mini thead th { color: var(--text-secondary); font-weight: 700; font-size: 11.5px; }
+.fc-mini td.worse { color: var(--critical); font-weight: 800; }
+.fc-mini td.under { color: var(--warning); font-weight: 700; }
+.fc-mini tr.base td { color: var(--text-secondary); }
+.fc-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fc-stats span { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-secondary); }
+.fc-stats b { color: var(--text-primary); }
+.fc-meta { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; margin: 0; font-size: 12.5px; line-height: 1.55; }
+.fc-meta dt { color: var(--text-secondary); font-weight: 700; }
+.fc-meta dd { margin: 0; color: var(--text-primary); word-break: keep-all; }
+.fc-ai { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.fc-ai p { margin: 0; flex: 1 1 260px; font-size: 13px; color: var(--text-secondary); }
+@media (max-width: 640px) { .fc-meta { grid-template-columns: 1fr; } .fc-meta dt { margin-top: 6px; } }
 </style>
 </head>
 <body>
@@ -260,6 +566,18 @@ textarea { resize: vertical; min-height: 78px; }
   <symbol id="i-table" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-virus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.8a3 3 0 0 1 0 6M21 20a5 5 0 0 0-3.5-4.8"/></g></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 19V6M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5M7 12.5h.01"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 2 20h20zM12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-hospital" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 21V5h16v16M2 21h20M10 21v-4h4v4M12 8v5M9.5 10.5h5"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l7-7"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 7h10v10H7zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
   <symbol id="i-sheet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></symbol>
 </svg>
 
@@ -286,6 +604,7 @@ textarea { resize: vertical; min-height: 78px; }
         <input id="q" type="search" placeholder="데이터셋 검색 (예: 고혈압, 감염병, 서울)" autocomplete="off">
       </label>
       <div class="spacer"></div>
+      <button class="btn live" id="liveBtn" aria-label="라이브 갱신 켜기·끄기"><span class="ldot"></span><span class="live-txt">LIVE</span></button>
       <button class="btn" id="refreshBtn" title="데이터 새로 고침"><svg class="icon"><use href="#i-refresh"/></svg><span class="lbl-hide">새로 고침</span></button>
       <button class="btn" id="themeBtn" title="화면 모드 전환" aria-label="화면 모드 전환"><svg class="icon"><use href="#i-moon"/></svg></button>
       <button class="btn ai" id="briefBtn"><svg class="icon"><use href="#i-spark"/></svg>AI 인사이트</button>
@@ -373,7 +692,7 @@ textarea { resize: vertical; min-height: 78px; }
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('hc-theme', t); } catch (e) {}
-    if (state.data) renderAllCharts();
+    if (state.data) { renderAllCharts(); if (sv.rows) svCharts(); fcCharts(); dsDetailChart(); mapPaint(); }
   }
   applyTheme(getSavedTheme() || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   $('#themeBtn').addEventListener('click', function () {
@@ -386,6 +705,7 @@ textarea { resize: vertical; min-height: 78px; }
     return run('getDashboardData', [!!force]).then(function (data) {
       state.data = data;
       render();
+      if (!live.timer) liveStart();
       if (force) toast('데이터를 새로 불러왔습니다');
     }).catch(function (e) {
       $('#content').innerHTML = '<div class="loading-page"><div class="error">데이터를 불러오지 못했습니다: ' + esc(e.message || e) + '</div></div>';
@@ -403,19 +723,176 @@ textarea { resize: vertical; min-height: 78px; }
   }
 
   /* ── KPI ── */
-  function kpiList() {
+  var FOCUS_CATEGORY = '호흡기 표본감시';           // 첫 화면 주제 (Day17)
+  var ILI_THRESHOLD = 12.9, DETECT_THRESHOLD = 5;  // 2026-2027 절기 유행기준, 유행주의보 검출률 조건
+
+  function lastIdx(arr) { var i = -1; arr.forEach(function (v, k) { if (typeof v === 'number') i = k; }); return i; }
+  function deltaNote(cur, prev, suffix, pct, unit) {
+    var d = pct ? (cur - prev) / prev * 100 : cur - prev;
+    return '<span class="delta ' + (d >= 0 ? 'up' : 'down') + '">' + (d >= 0 ? '▲ ' : '▼ ') + fmt(Math.abs(d)) + (pct ? '%' : (unit || '')) + '</span> ' + suffix;
+  }
+
+  var CAT_ICON = { '호흡기 표본감시': 'i-virus', '감염병 감시': 'i-alert', '만성질환': 'i-heart', '의료 자원': 'i-hospital', '환경 보건': 'i-leaf', '디지털 헬스': 'i-chip' };
+  function ico(id) { return '<svg class="icon" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  function nums(arr) { return arr.filter(function (v) { return typeof v === 'number'; }); }
+
+  // 작은 추세선(스파크라인): 최근 값의 흐름만 보여 주고 숫자는 카드 본문이 담당
+  function sparkSvg(values) {
+    var v = nums(values || []); if (v.length < 2) return '';
+    var W = 96, H = 34, P = 3, lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), span = hi - lo || 1;
+    var pts = v.map(function (x, i) { return [P + i * (W - 2 * P) / (v.length - 1), H - P - (x - lo) / span * (H - 2 * P)]; });
+    var line = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    var last = pts[pts.length - 1];
+    return '<svg class="spark" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
+      '<polygon class="ar" points="' + P + ',' + (H - P) + ' ' + line + ' ' + last[0].toFixed(1) + ',' + (H - P) + '"/>' +
+      '<polyline class="ln" points="' + line + '"/><circle class="pt" r="3.5" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '"/></svg>';
+  }
+
+  // 올겨울 유행 강도 미터: 현재 ILI를 유행기준·과거 절기 최고치와 같은 눈금에 표시
+  function meterPanel() {
+    var a = byId('D17_ILI10절기'), b = byId('D17_ILI절기최고치'); if (!a || !b) return '';
+    var w = col(a, '주'), cur = col(a, '2026-2027'), i = lastIdx(cur); if (i < 0) return '';
+    var seasons = col(b, '절기'), peaks = col(b, '최고ILI'), weeks = col(b, '최고주차');
+    var curK = seasons.indexOf('2026-2027'), prevK = seasons.indexOf('2025-2026');
+    var allMax = -1, allK = -1;
+    peaks.forEach(function (p, k) { if (k !== curK && typeof p === 'number' && p > allMax) { allMax = p; allK = k; } });
+    var marks = [{ v: ILI_THRESHOLD, t: '유행기준', th: true }];
+    if (curK >= 0) marks.push({ v: peaks[curK], t: '이번 절기 최고(' + weeks[curK] + ')' });
+    if (prevK >= 0 && prevK !== allK) marks.push({ v: peaks[prevK], t: '지난 절기 최고' });
+    if (allK >= 0) marks.push({ v: allMax, t: seasons[allK] + ' 최고' });
+    var max = Math.ceil(Math.max(allMax, cur[i]) * 1.08 / 10) * 10;
+    function pct(v) { return Math.max(0, Math.min(100, v / max * 100)); }
+    marks.sort(function (x, y) { return x.v - y.v; });
+    var mk = marks.map(function (m, k) {
+      var p = pct(m.v);
+      return '<div class="mk' + (k % 2 ? ' low' : '') + (p > 88 ? ' edge-r' : '') + '" style="left:' + p + '%"><span class="mk-line' + (m.th ? ' th' : '') + '"></span>' +
+        '<span class="mk-lbl"><b>' + fmt(m.v) + '</b>' + esc(m.t) + '</span></div>';
+    }).join('');
+    var note = curK >= 0 && allK >= 0 ? '이번 절기 최고 ' + fmt(peaks[curK]) + '는 ' + esc(seasons[allK]) + ' 최고(' + fmt(allMax) + ')의 <b>' + fmt(peaks[curK] / allMax * 100, 0) + '%</b> 수준입니다.' : '';
+    return '<div class="panel" role="button" data-goto="' + esc(a.id) + '" style="cursor:pointer"><div class="panel-head"><span class="kpi-ico">' + ico('i-pulse') + '</span><h3>올겨울 유행 강도</h3><span class="ph-sub">ILI /1,000명 · 감염병포털</span></div>' +
+      '<div class="meter" aria-label="현재 ILI ' + fmt(cur[i]) + ', 유행기준 ' + ILI_THRESHOLD + '"><div class="meter-track"><div class="meter-fill" style="width:' + pct(cur[i]) + '%"></div>' + mk +
+      '<div class="pin" style="left:' + pct(cur[i]) + '%"><b>' + fmt(cur[i]) + '</b><small>현재 · ' + esc(w[i]) + '</small></div></div></div>' +
+      '<p class="meter-note">' + note + '</p>' +
+      '<div class="peaks" aria-label="절기별 최고 ILI">' + seasons.map(function (sn, k) {
+        var c = k === curK ? ' cur' : '';
+        return '<span class="pl' + c + '">' + esc(sn) + (k === curK ? ' (진행 중)' : '') + '</span><span><span class="pb' + c + '" style="display:block;width:' + pct(peaks[k]) + '%"></span></span><span class="pv">' + fmt(peaks[k]) + '</span>';
+      }).join('') + '</div></div>';
+  }
+
+  // 연령별 ILI 히트맵: 한 가지 색의 밝기로 크기를 표현(순차 팔레트), 칸마다 값 표기
+  function heatPanel() {
+    var ds = byId('D17_ILI연령별'); if (!ds) return '';
+    var weeks = col(ds, '주'), groups = ds.columns.slice(1).filter(function (c) { return c !== '전체'; });
+    var all = []; groups.forEach(function (g) { all = all.concat(nums(col(ds, g))); });
+    var max = Math.max.apply(null, all), flip = parseInt(cssVar('--seq-ink-flip'), 10) || 4;
+    var h = '<div class="heat" style="grid-template-columns:auto repeat(' + weeks.length + ', minmax(0,1fr))"><span></span>' +
+      weeks.map(function (w) { return '<span class="hh">' + esc(String(w).replace('주', '')) + '</span>'; }).join('');
+    groups.forEach(function (g) {
+      h += '<span class="hl">' + esc(g) + '</span>';
+      col(ds, g).forEach(function (v, k) {
+        if (typeof v !== 'number') { h += '<span class="hc"></span>'; return; }
+        var step = Math.min(7, 1 + Math.floor(v / max * 6.999));
+        h += '<span class="hc' + (step >= flip ? ' flip' : '') + '" style="background:var(--seq-' + step + ')" title="' + esc(g + ' · ' + weeks[k] + ': ' + fmt(v)) + '">' + fmt(v, 0) + '</span>';
+      });
+    });
+    h += '</div><div class="heat-legend"><span>0</span><span class="bar"></span><span>' + fmt(max) + ' /1,000명</span><span style="margin-left:auto">주차 (2026년)</span></div>';
+    return '<div class="panel" role="button" data-goto="' + esc(ds.id) + '" style="cursor:pointer"><div class="panel-head"><span class="kpi-ico">' + ico('i-users') + '</span><h3>연령별 ILI 히트맵</h3><span class="ph-sub">K-SenS 의원급 · 최근 10주</span></div><div class="heat-wrap">' + h + '</div></div>';
+  }
+
+  // 차트 기준선(유행기준·검출률 기준)
+  var THRESH = {
+    'D17_ILI10절기': [{ v: ILI_THRESHOLD, t: '유행기준 ' + ILI_THRESHOLD }],
+    'D17_ILI연령별': [{ v: ILI_THRESHOLD, t: '유행기준 ' + ILI_THRESHOLD }],
+    'D16_ILI주별': [{ v: ILI_THRESHOLD, t: '2026-2027 유행기준 ' + ILI_THRESHOLD }],
+    'D17_검출률추이': [{ v: DETECT_THRESHOLD, t: '주의보 검출률 ' + DETECT_THRESHOLD + '%' }]
+  };
+  var thresholdPlugin = {
+    id: 'thresh',
+    afterDatasetsDraw: function (chart, args, o) {
+      if (!o || !o.lines || !o.lines.length || !chart.scales.y) return;
+      var ctx = chart.ctx, y = chart.scales.y, a = chart.chartArea;
+      o.lines.forEach(function (l) {
+        var py = y.getPixelForValue(l.v); if (py < a.top || py > a.bottom) return;
+        ctx.save();
+        ctx.strokeStyle = o.line; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke();
+        ctx.setLineDash([]); ctx.font = '600 11px Pretendard, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+        var tw = ctx.measureText(l.t).width;
+        ctx.fillStyle = o.bg; ctx.fillRect(a.right - tw - 10, py - 17, tw + 8, 15);
+        ctx.fillStyle = o.text; ctx.fillText(l.t, a.right - 6, py - 3);
+        ctx.restore();
+      });
+    }
+  };
+
+  // Day17 핵심 지표 (호흡기 표본감시)
+  function focusKpis() {
     var out = [];
     function safe(f) { try { var k = f(); if (k) out.push(k); } catch (e) { /* 데이터 구조가 바뀌면 그 KPI만 건너뜀 */ } }
 
     safe(function () {
-      var ds = byId('D16_ILI주별'); if (!ds) return;
-      var w = col(ds, '주'), cur = col(ds, '2026-2027'), prev = col(ds, '2025-2026');
-      var i = -1; cur.forEach(function (v, k) { if (typeof v === 'number') i = k; });
-      if (i < 0) return;
-      var d = cur[i] - prev[i];
-      return { id: ds.id, label: '인플루엔자 ILI · ' + w[i], value: fmt(cur[i]), unit: '/1,000명',
-        note: '<span class="delta ' + (d >= 0 ? 'up' : 'down') + '">' + (d >= 0 ? '▲ ' : '▼ ') + fmt(Math.abs(d)) + '</span> 전 절기 같은 주 대비' };
+      var ds = byId('D17_ILI연령별'); if (!ds) return;
+      var w = col(ds, '주'), v = col(ds, '전체'), i = lastIdx(v); if (i < 1) return;
+      return { id: ds.id, icon: 'i-virus', spark: v, label: '인플루엔자 ILI · ' + w[i], value: fmt(v[i]), unit: '/1,000명',
+        note: '유행기준 ' + ILI_THRESHOLD + '의 <b>' + fmt(v[i] / ILI_THRESHOLD, 1) + '배</b> · ' + deltaNote(v[i], v[i - 1], '전주 대비') };
     });
+    safe(function () {
+      var ds = byId('D17_검출률추이'); if (!ds) return;
+      var w = col(ds, '주'), v = col(ds, '인플루엔자_의원급'), i = lastIdx(v); if (i < 1) return;
+      return { id: ds.id, icon: 'i-flask', spark: v, label: '인플루엔자 검출률(의원급) · ' + w[i], value: fmt(v[i]), unit: '%',
+        note: deltaNote(v[i], v[i - 1], '전주 대비', false, '%p') };
+    });
+    safe(function () {
+      var ds = byId('D17_ILI연령별'); if (!ds) return;
+      var w = col(ds, '주'), last = ds.rows.length - 1, best = -1, name = '';
+      ds.columns.forEach(function (c, k) {
+        if (k === 0 || c === '전체') return;
+        var x = ds.rows[last][k]; if (typeof x === 'number' && x > best) { best = x; name = c; }
+      });
+      if (!name) return;
+      return { id: ds.id, icon: 'i-users', spark: col(ds, name), label: '가장 높은 연령층 · ' + w[last], value: esc(name), unit: '',
+        note: 'ILI <b>' + fmt(best) + '</b>/1,000명 (전체 ' + fmt(col(ds, '전체')[last]) + ')' };
+    });
+    safe(function () {
+      var ds = byId('D17_ARI입원'); if (!ds) return;
+      var w = col(ds, '주'), v = col(ds, '전체'), i = lastIdx(v); if (i < 1) return;
+      return { id: ds.id, icon: 'i-bed', spark: v, label: 'ARI 병원급 입원 · ' + w[i], value: fmt(v[i], 0), unit: '명',
+        note: deltaNote(v[i], v[i - 1], '전주 대비', true) };
+    });
+    safe(function () {
+      var ds = byId('D17_SARI입원'); if (!ds) return;
+      var w = col(ds, '주'), v = col(ds, '신규SARI환자'), p = col(ds, '인플루엔자양성률(%)'), i = lastIdx(v); if (i < 1) return;
+      return { id: ds.id, icon: 'i-alert', spark: v, label: '중증(SARI) 신규 입원 · ' + w[i], value: fmt(v[i], 0), unit: '명',
+        note: deltaNote(v[i], v[i - 1], '전주 대비', true) + ' · 인플루엔자 양성 ' + fmt(p[i]) + '%' };
+    });
+    safe(function () {
+      var ds = byId('D17_ILI10절기'); if (!ds) return;
+      var w = col(ds, '주'), cur = col(ds, '2026-2027'), prev = col(ds, '2025-2026'), i = lastIdx(cur); if (i < 0) return;
+      return { id: ds.id, icon: 'i-trend', spark: cur, label: '최신 ILI · ' + w[i] + ' (감염병포털)', value: fmt(cur[i]), unit: '/1,000명',
+        note: deltaNote(cur[i], prev[i], '전 절기 같은 주 대비') };
+    });
+    return out;
+  }
+
+  // 유행주의보 조건 점검 (ILI ≥ 유행기준, 의원급 검출률 ≥ 5%)
+  function alertChecks() {
+    var out = [];
+    try {
+      var a = byId('D17_ILI연령별'), v = col(a, '전체'), i = lastIdx(v), w = col(a, '주');
+      if (i >= 0) out.push({ ok: v[i] >= ILI_THRESHOLD, text: 'ILI ' + fmt(v[i]) + ' ≥ 유행기준 ' + ILI_THRESHOLD + ' (' + w[i] + ')' });
+    } catch (e) {}
+    try {
+      var b = byId('D17_검출률추이'), d = col(b, '인플루엔자_의원급'), j = lastIdx(d), w2 = col(b, '주');
+      if (j >= 0) out.push({ ok: d[j] >= DETECT_THRESHOLD, text: '검출률 ' + fmt(d[j]) + '% ≥ ' + DETECT_THRESHOLD + '% (' + w2[j] + ')' });
+    } catch (e) {}
+    return out;
+  }
+
+  // 다른 실습 데이터 요약
+  function kpiList() {
+    var out = [];
+    function safe(f) { try { var k = f(); if (k) out.push(k); } catch (e) { /* 데이터 구조가 바뀌면 그 KPI만 건너뜀 */ } }
+
     safe(function () {
       var ds = byId('D16_감염병Top12'); if (!ds) return;
       var a = col(ds, '2025년_발생'), b = col(ds, '2026년_누적'), n = col(ds, '감염병');
@@ -451,6 +928,1276 @@ textarea { resize: vertical; min-height: 78px; }
     return out;
   }
 
+  /* ── 감염병 감시 엔진: 기준선 · MEM · EARS(C1~C3) · CUSUM · STL 잔차 ── */
+  var Surveil = (function () {
+    'use strict';
+    var Z95 = 1.6449, Z_INT = [0.2533, 1.2816, 1.96];   // 단측 95%, 강도 40%·90%·97.5%
+    function mean(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return a.length ? s / a.length : NaN; }
+    function sd(a) { if (a.length < 2) return 0; var m = mean(a), s = 0; for (var i = 0; i < a.length; i++) s += (a[i] - m) * (a[i] - m); return Math.sqrt(s / (a.length - 1)); }
+    function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }), n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : NaN; }
+    function topN(a, n) { return a.slice().sort(function (x, y) { return y - x; }).slice(0, n); }
+    function round(x, d) { var p = Math.pow(10, d == null ? 1 : d); return Math.round(x * p) / p; }
+  
+    // MEM: 최대누적률(MAP) 곡선의 기울기가 delta(%) 아래로 떨어지는 길이를 유행 기간으로 본다
+    function memEpidemic(v, delta) {
+      var n = v.length, tot = 0, i, r;
+      for (i = 0; i < n; i++) tot += v[i];
+      if (!(tot > 0) || n < 3) return null;
+      var best = [], start = [];
+      for (r = 1; r <= n; r++) {
+        var s = 0; for (i = 0; i < r; i++) s += v[i];
+        var bs = s, bi = 0;
+        for (i = r; i < n; i++) { s += v[i] - v[i - r]; if (s > bs) { bs = s; bi = i - r + 1; } }
+        best[r] = bs / tot * 100; start[r] = bi;
+      }
+      var rr = n;
+      for (r = 1; r < n; r++) if (best[r + 1] - best[r] < delta) { rr = r; break; }
+      return { start: start[rr], end: start[rr] + rr - 1, len: rr };
+    }
+  
+    // MEM 기준: 유행 전 상위 값의 산술평균 + 1.645·SD(유행 기준), 유행 중 상위 값의 기하평균 신뢰한계(강도 3단계)
+    function memThreshold(train) {
+      if (!train.length) return null;
+      var nn = Math.max(1, Math.round(30 / train.length)), pre = [], epi = [];
+      train.forEach(function (q) {
+        var pv = [], ev = [];
+        q.vals.forEach(function (v, j) { var g = q.idx[j]; if (g < q.ep.start) pv.push(v); else if (g <= q.ep.end) ev.push(v); });
+        pre = pre.concat(topN(pv, nn)); epi = epi.concat(topN(ev, nn));
+      });
+      var lg = epi.map(function (v) { return Math.log(v); }), lm = mean(lg), ls = sd(lg);
+      return { thr: mean(pre) + Z95 * sd(pre), levels: Z_INT.map(function (z) { return Math.exp(lm + z * ls); }), train: train.map(function (q) { return q.name; }) };
+    }
+  
+    // rows: [{date, season, week, ili, resid}] (날짜 순)
+    function run(rows, p) {
+      p = Object.assign({ delta: 2.8, baseSeasons: 3, baseK: 2, earsK: 3, c3K: 2, sdFloor: 1,
+                          cusumK: 0.5, cusumH: 4, stlK: 3, minPeakRatio: 3, persist: 2, official: {} }, p || {});
+      var x = rows.map(function (r) { return r.ili; });
+      // 1) 절기 묶음
+      var seasons = [], byS = {};
+      rows.forEach(function (r, i) {
+        if (!byS[r.season]) { byS[r.season] = { name: r.season, idx: [], vals: [] }; seasons.push(byS[r.season]); }
+        byS[r.season].idx.push(i); byS[r.season].vals.push(r.ili);
+      });
+      var last = seasons[seasons.length - 1];
+      seasons.forEach(function (s) {
+        s.peak = Math.max.apply(null, s.vals);
+        s.peakAt = s.idx[s.vals.indexOf(s.peak)];
+        s.complete = s !== last;
+        s.epidemicSeason = s.complete && s.peak / median(s.vals) >= p.minPeakRatio;     // 코로나19 시기처럼 유행 없는 절기 구분
+        var ep = s.complete && s.epidemicSeason ? memEpidemic(s.vals, p.delta) : null;
+        s.ep = ep ? { start: s.idx[ep.start], end: s.idx[ep.end], len: ep.len } : null;   // 사후(완료 절기) 유행 기간
+      });
+  
+      // 사후 기준(평가용): 완료된 유행 절기 전체로 만든 MEM 유행 기준
+      var retro = memThreshold(seasons.filter(function (q) { return q.ep; }));
+      // 2) 절기별 전향적 기준(그 절기 이전 자료만 사용)
+      seasons.forEach(function (s, k) {
+        var prev = seasons.slice(Math.max(0, k - p.baseSeasons), k);
+        var non = [];
+        prev.forEach(function (q) { q.vals.forEach(function (v, j) { var g = q.idx[j]; if ((!q.ep || g < q.ep.start || g > q.ep.end) && (!retro || v < retro.thr)) non.push(v); }); });
+        s.base = non.length >= 8 ? { mu: mean(non), sd: sd(non), n: non.length, from: prev.map(function (q) { return q.name; }) } : null;
+        if (s.base) { s.base.calc = s.base.mu + p.baseK * s.base.sd; s.base.thr = s.base.calc; s.base.src = '재현'; }
+        if (s.base && typeof p.official[s.name] === 'number') { s.base.thr = p.official[s.name]; s.base.src = '공식'; }
+        // MEM 기준: 유행이 있었던 이전 절기(최대 10개)
+        s.mem = memThreshold(seasons.slice(Math.max(0, k - 10), k).filter(function (q) { return q.ep; }));
+      });
+  
+      // 3) 주별 통계량
+      var out = rows.map(function () { return {}; });
+      var c2 = [];
+      seasons.forEach(function (s) {
+        var S = 0;
+        s.idx.forEach(function (g) {
+          var o = out[g], v = x[g];
+          o.season = s.name;
+          // 기준선(유행기준) 초과
+          if (s.base) { o.thr = s.base.thr; o.base = v >= s.base.thr; }
+          // MEM 강도
+          if (s.mem) {
+            o.memThr = s.mem.thr;
+            o.level = v < s.mem.thr ? 0 : v < s.mem.levels[0] ? 1 : v < s.mem.levels[1] ? 2 : v < s.mem.levels[2] ? 3 : 4;
+          }
+          // CUSUM (절기 시작마다 0에서 출발, 기준선 자료로 표준화)
+          if (s.base) {
+            var z = (v - s.base.mu) / Math.max(s.base.sd, p.sdFloor);
+            S = Math.max(0, S + z - p.cusumK);
+            o.cusum = S; o.cusumAlarm = S > p.cusumH;
+          }
+        });
+      });
+      for (var t = 0; t < x.length; t++) {
+        var o = out[t];
+        if (t >= 7) { var b1 = x.slice(t - 7, t), m1 = mean(b1), s1 = Math.max(sd(b1), p.sdFloor); o.c1 = (x[t] - m1) / s1; o.c1Alarm = o.c1 >= p.earsK; }
+        if (t >= 9) { var b2 = x.slice(t - 9, t - 2), m2 = mean(b2), s2 = Math.max(sd(b2), p.sdFloor); o.c2 = (x[t] - m2) / s2; o.c2Alarm = o.c2 >= p.earsK; }
+        c2[t] = o.c2;
+        if (t >= 11) { o.c3 = [0, 1, 2].reduce(function (a, i) { return a + Math.max(0, (c2[t - i] || 0) - 1); }, 0); o.c3Alarm = o.c3 >= p.c3K; }
+      }
+      // STL 잔차(사후): 강건 표준편차(1.4826 × MAD)로 표준화
+      var res = rows.map(function (r) { return r.resid; }).filter(function (v) { return typeof v === 'number'; });
+      var rmed = median(res), mad = median(res.map(function (v) { return Math.abs(v - rmed); })) * 1.4826;
+      rows.forEach(function (r, t) {
+        if (typeof r.resid !== 'number') return;
+        out[t].stlZ = (r.resid - rmed) / mad;
+        out[t].stlHigh = out[t].stlZ >= p.stlK; out[t].stlLow = out[t].stlZ <= -p.stlK;
+      });
+      // 기준선 확정 경보: persist주 연속 초과
+      for (t = 0; t < x.length; t++) {
+        var ok = true;
+        for (var j = 0; j < p.persist; j++) if (!(out[t - j] && out[t - j].base && out[t - j].season === out[t].season)) { ok = false; break; }
+        out[t].baseConfirm = ok;
+      }
+      return { params: p, seasons: seasons, weeks: out, retro: retro, stl: { median: rmed, sigma: mad } };
+    }
+  
+    // 성능 평가: 기준 = 완료 절기의 MEM 사후 유행 시작. 리드 = 첫 경보 − 시작(음수면 먼저 잡음)
+    var METHODS = [
+      { key: 'base', name: '기준선 초과' }, { key: 'baseConfirm', name: '기준선 연속 초과' },
+      { key: 'memOn', name: 'MEM 유행 진입' }, { key: 'c1Alarm', name: 'EARS C1' }, { key: 'c2Alarm', name: 'EARS C2' },
+      { key: 'c3Alarm', name: 'EARS C3' }, { key: 'cusumAlarm', name: 'CUSUM' }
+    ];
+    function evaluate(R, rows, guard) {
+      guard = guard == null ? 4 : guard;
+      var W = R.weeks, n = W.length, thr = R.retro ? R.retro.thr : null;
+      W.forEach(function (o) { o.memOn = o.level >= 1; });
+      if (thr == null) return null;
+      // 유행 구간(사후): 기준 이상이 2주 이상 연속. 첫 기준(base)이 생긴 주부터 평가
+      var t0 = 0; while (t0 < n && W[t0].thr == null) t0++;
+      var runs = [], t = t0;
+      while (t < n) {
+        if (rows[t].ili >= thr && t + 1 < n && rows[t + 1].ili >= thr) { var s0 = t; while (t < n && rows[t].ili >= thr) t++; runs.push({ start: s0, end: t - 1 }); }
+        else t++;
+      }
+      var truth = new Array(n).fill(false);
+      runs.forEach(function (r) { for (var i = Math.max(t0, r.start - guard); i <= r.end; i++) truth[i] = true; });
+      var summary = METHODS.map(function (m) {
+        var leads = [], miss = 0, fa = 0, alarms = 0;
+        runs.forEach(function (r) {
+          var first = null;
+          for (var i = Math.max(t0, r.start - guard); i <= r.end; i++) if (W[i][m.key]) { first = i; break; }
+          if (first === null) miss++; else leads.push(first - r.start);
+        });
+        for (var i = t0; i < n; i++) {
+          var on = !!W[i][m.key], prev = i > t0 && !!W[i - 1][m.key];
+          if (on && !prev) { alarms++; if (!truth[i]) fa++; }
+        }
+        return { key: m.key, name: m.name, leads: leads, medianLead: leads.length ? median(leads) : null,
+                 meanLead: leads.length ? round(mean(leads), 2) : null, detected: leads.length, miss: miss, fa: fa, alarms: alarms };
+      });
+      return { thr: thr, runs: runs, from: t0, summary: summary };
+    }
+    return { run: run, evaluate: evaluate, METHODS: METHODS, memEpidemic: memEpidemic, _: { mean: mean, sd: sd, median: median } };
+  })();
+
+
+  /* ── 감염병 이상탐지 센터 (D17_ILI시계열 484주에 엔진을 실제로 돌림) ── */
+  var OFFICIAL = { '2025-2026': 9.1, '2026-2027': ILI_THRESHOLD };   // 질병관리청 발표 유행기준
+  var SV_DEFAULT = { baseK: 2, earsK: 3, sdFloor: 1, cusumK: 0.5, cusumH: 4, stlK: 3, official: true };
+  var SV_CTRL = [
+    { k: 'cusumK', label: 'CUSUM 허용폭 k', min: 0.25, max: 1.5, step: 0.25, hint: '작을수록 작은 상승에도 누적' },
+    { k: 'cusumH', label: 'CUSUM 결정한계 h', min: 2, max: 8, step: 0.5, hint: '누적합이 h를 넘으면 경보' },
+    { k: 'earsK', label: 'EARS C1·C2 임계', min: 2, max: 4, step: 0.25, hint: '기준 주 평균에서 몇 SD 위인가' },
+    { k: 'sdFloor', label: 'EARS·CUSUM SD 하한', min: 0.5, max: 3, step: 0.25, hint: '비유행기 작은 변동이 경보로 번지는 것 방지' },
+    { k: 'baseK', label: '기준선 배수 (재현값)', min: 1, max: 3, step: 0.25, hint: '비유행기 평균 + k·SD. 공식값이 없는 절기에만 적용' },
+    { k: 'stlK', label: 'STL 잔차 임계 (σ)', min: 2, max: 4, step: 0.25, hint: '강건 표준편차 기준. 사후 분석' }
+  ];
+  var LEVEL_NAME = ['기준 이하', '낮음', '중간', '높음', '매우 높음'];
+  var ROLE = { base: 'confirm', baseConfirm: 'confirm', memOn: 'confirm', c1Alarm: 'early', c2Alarm: 'early', c3Alarm: 'early', cusumAlarm: 'early' };
+  var ROLE_NAME = { early: '조기 신호', confirm: '유행 확정' };
+  var SV_Y = 92;   // 두 차트의 y축 너비를 맞춰 x축 위치를 일치시킴
+  var sv = { p: Object.assign({}, SV_DEFAULT), range: 'recent', rows: null, R: null, E: null, pick: null, charts: {}, table: false };
+
+  function svRows() {
+    var ds = byId('D17_ILI시계열'); if (!ds) return null;
+    var d = col(ds, '시작일'), s = col(ds, '절기'), w = col(ds, '주'), v = col(ds, 'ILI'), r = col(ds, 'STL잔차');
+    var rows = [];
+    d.forEach(function (x, i) {
+      if (typeof v[i] === 'number' && x) rows.push({ date: String(x), season: String(s[i]), week: String(w[i]), ili: v[i], resid: typeof r[i] === 'number' ? r[i] : null });
+    });
+    rows.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    return rows.length > 104 ? rows : null;
+  }
+  function svScore(m) { return m.meanLead == null ? -99 : -m.meanLead - 0.5 * m.fa - 3 * m.miss; }
+  function svCompute() {
+    var p = sv.p;
+    sv.R = Surveil.run(sv.rows, { baseK: p.baseK, earsK: p.earsK, sdFloor: p.sdFloor, cusumK: p.cusumK, cusumH: p.cusumH, stlK: p.stlK,
+      official: p.official ? OFFICIAL : {} });
+    sv.E = Surveil.evaluate(sv.R, sv.rows, 4);
+    sv.pick = {};
+    if (!sv.E) return;
+    sv.E.summary.forEach(function (m) {
+      m.score = svScore(m); m.role = ROLE[m.key];
+      if (!sv.pick[m.role] || m.score > sv.pick[m.role].score) sv.pick[m.role] = m;
+    });
+  }
+  function leadText(x) {
+    if (x == null) return '–';
+    if (x === 0) return '같은 주';
+    return fmt(Math.abs(x), 1) + '주 ' + (x < 0 ? '먼저' : '늦게');
+  }
+  function detectNow() {
+    try {
+      var b = byId('D17_검출률추이'), d = col(b, '인플루엔자_의원급'), j = lastIdx(d), w = col(b, '주');
+      return j >= 0 ? { v: d[j], week: w[j] } : null;
+    } catch (e) { return null; }
+  }
+  function firstInSeason(key, t) {
+    var W = sv.R.weeks, s = W[t].season, f = null;
+    for (var i = t; i >= 0 && W[i].season === s; i--) if (W[i][key]) f = i;
+    return f;
+  }
+  function runLen(key, t) { var n = 0; while (t - n >= 0 && sv.R.weeks[t - n][key]) n++; return n; }
+
+  function svStatus() {
+    var t = sv.rows.length - 1, o = sv.R.weeks[t], row = sv.rows[t];
+    var season = sv.R.seasons[sv.R.seasons.length - 1];
+    var early = sv.pick.early, conf = sv.pick.confirm, det = detectNow();
+    var tier = conf && o[conf.key] ? 2 : early && o[early.key] ? 1 : 0;
+    var lvl = o.level == null ? null : o.level;
+    var sig = [
+      { key: 'base', icon: 'i-trend', name: '유행기준선', on: !!o.base,
+        val: 'ILI ' + fmt(row.ili) + ' / 기준 ' + fmt(o.thr) + (season.base && season.base.src === '공식' ? ' (공식)' : ' (재현)'),
+        rule: o.base ? runLen('base', t) + '주 연속 초과' : '기준 이하' },
+      { key: 'memOn', icon: 'i-chart', name: 'MEM 유행 강도', on: lvl >= 1,
+        val: lvl == null ? '–' : LEVEL_NAME[lvl],
+        rule: season.mem ? '유행 ' + fmt(season.mem.thr) + ' · 중간 ' + fmt(season.mem.levels[0]) + ' · 높음 ' + fmt(season.mem.levels[1]) + ' · 매우 높음 ' + fmt(season.mem.levels[2]) : '이전 유행 절기 부족' },
+      { key: 'cusumAlarm', icon: 'i-pulse', name: 'CUSUM', on: !!o.cusumAlarm,
+        val: 'S = ' + fmt(o.cusum), rule: 'h = ' + fmt(sv.p.cusumH) + ' 초과 시 경보' },
+      { key: 'c1Alarm', icon: 'i-alert', name: 'EARS C1', on: !!o.c1Alarm, val: fmt(o.c1, 2), rule: '직전 7주 대비 ≥ ' + fmt(sv.p.earsK, 2) },
+      { key: 'c2Alarm', icon: 'i-alert', name: 'EARS C2', on: !!o.c2Alarm, val: fmt(o.c2, 2), rule: '2주 띄운 7주 대비 ≥ ' + fmt(sv.p.earsK, 2) },
+      { key: 'c3Alarm', icon: 'i-alert', name: 'EARS C3', on: !!o.c3Alarm, val: fmt(o.c3, 2), rule: '최근 3주 C2 초과분 합 ≥ 2' },
+      { key: 'stl', icon: 'i-leaf', name: 'STL 잔차 (사후)', on: !!(o.stlHigh || o.stlLow), val: 'z = ' + fmt(o.stlZ, 2),
+        rule: '|z| ≥ ' + fmt(sv.p.stlK, 2) + '이면 계절·추세로 설명 안 되는 주' }
+    ];
+    sig.forEach(function (s) {
+      if (s.key === 'stl') return;
+      var f = firstInSeason(s.key === 'memOn' ? 'memOn' : s.key, t);
+      s.since = f == null ? '' : '이번 절기 첫 경보 ' + sv.rows[f].week;
+      s.recommended = (early && early.key === s.key) ? 'early' : (conf && conf.key === s.key) ? 'confirm' : '';
+    });
+    var advisory = det ? { ili: row.ili >= ILI_THRESHOLD, det: det.v >= DETECT_THRESHOLD, detV: det.v, detW: det.week } : null;
+    return { t: t, row: row, o: o, tier: tier, lvl: lvl, sig: sig, early: early, conf: conf, advisory: advisory, season: season };
+  }
+
+  var TIER = [
+    { name: '평시', desc: '조기 신호 없음', icon: 'i-heart' },
+    { name: '조기 신호', desc: '상승 감지 · 대비 시작', icon: 'i-pulse' },
+    { name: '유행 확정', desc: '유행 단계 · 대응 강화', icon: 'i-alert' }
+  ];
+  function tierHtml(S) {
+    var lv = S.lvl == null ? '' : '<span class="lvl lv' + S.lvl + '">' + ico('i-chart') + 'MEM 강도 <b>' + LEVEL_NAME[S.lvl] + '</b></span>';
+    var steps = TIER.map(function (x, i) {
+      return '<li class="' + (i < S.tier ? 'done' : i === S.tier ? 'now' : '') + '"><span class="tdot">' + ico(x.icon) + '</span><b>' + x.name + '</b><small>' + x.desc + '</small></li>';
+    }).join('');
+    var a = S.advisory, adv = a ? '<div class="adv">' +
+      '<span class="check ' + (a.ili ? 'over' : 'under') + '"><span class="mark">' + (a.ili ? '▲ 충족' : '✓ 미충족') + '</span>ILI ≥ 공식 유행기준 ' + ILI_THRESHOLD + '</span>' +
+      '<span class="check ' + (a.det ? 'over' : 'under') + '"><span class="mark">' + (a.det ? '▲ 충족' : '✓ 미충족') + '</span>의원급 검출률 ' + fmt(a.detV) + '% ≥ ' + DETECT_THRESHOLD + '% (' + esc(a.detW) + ')</span></div>' : '';
+    return '<div class="panel tier-card tier' + S.tier + '">' +
+      '<div class="panel-head"><span class="kpi-ico">' + ico('i-pulse') + '</span><h3>통합 경보 단계</h3><span class="ph-sub">' + esc(S.row.date) + ' · ' + esc(S.row.week) + '</span></div>' +
+      '<div class="tier-now"><span class="tier-ico">' + ico(TIER[S.tier].icon) + '</span><div><div class="tier-name">' + TIER[S.tier].name + '</div>' +
+      '<div class="tier-sub">ILI <b>' + fmt(S.row.ili) + '</b>/1,000명 ' + lv + '</div></div></div>' +
+      '<ol class="tiers">' + steps + '</ol>' +
+      '<div class="tier-rule">' + (S.early ? '조기 신호 = <b>' + esc(S.early.name) + '</b>' : '') + (S.conf ? ' · 유행 확정 = <b>' + esc(S.conf.name) + '</b>' : '') +
+      ' <span>(성능 평가로 자동 선택)</span></div>' +
+      '<div class="sub-lbl">공식 유행주의보 조건 (2026-2027 지침)</div>' + adv + '</div>';
+  }
+  function signalsHtml(S) {
+    return '<div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-grid') + '</span><h3>알고리즘별 신호</h3><span class="ph-sub">최신 주 기준</span></div><div class="sigs">' +
+      S.sig.map(function (s) {
+        return '<div class="sig ' + (s.on ? 'on' : 'off') + '"><span class="sig-ico">' + ico(s.icon) + '</span>' +
+          '<div class="sig-main"><div class="sig-name">' + esc(s.name) + (s.recommended ? '<span class="rec">' + ROLE_NAME[s.recommended] + '</span>' : '') + '</div>' +
+          '<div class="sig-rule">' + esc(s.rule) + (s.since ? ' · ' + esc(s.since) : '') + '</div></div>' +
+          '<div class="sig-val">' + esc(s.val) + '</div>' +
+          '<span class="pill ' + (s.on ? 'crit' : 'ok') + '">' + (s.on ? '● 경보' : '○ 정상') + '</span></div>';
+      }).join('') + '</div></div>';
+  }
+  function scoreHtml() {
+    var E = sv.E; if (!E) return '';
+    var rows = E.summary.slice().sort(function (a, b) { return a.role === b.role ? b.score - a.score : a.role === 'early' ? -1 : 1; });
+    var maxLead = 4;
+    var body = rows.map(function (m) {
+      var best = sv.pick[m.role] === m, w = m.meanLead == null ? 0 : Math.max(0, Math.min(1, -m.meanLead / maxLead)) * 100;
+      return '<tr class="' + (best ? 'best' : '') + '"><th scope="row">' + esc(m.name) + (best ? '<span class="rec">추천</span>' : '') + '</th>' +
+        '<td>' + ROLE_NAME[m.role] + '</td>' +
+        '<td>' + m.detected + '/' + E.runs.length + '</td>' +
+        '<td class="lead"><span class="lbar"><i style="width:' + w.toFixed(0) + '%"></i></span>' + leadText(m.meanLead) + '</td>' +
+        '<td>' + m.fa + '<small> / ' + m.alarms + '</small></td>' +
+        '<td>' + fmt(m.score, 2) + '</td></tr>';
+    }).join('');
+    return '<div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-table') + '</span><h3>방법별 성능 (사후 검증)</h3><span class="ph-sub">유행 시작 ' + E.runs.length + '회 · MEM 사후 기준 ILI ' + fmt(E.thr) + '</span></div>' +
+      '<div class="table-box score"><table><thead><tr><th scope="col">방법</th><th scope="col">역할</th><th scope="col">탐지</th><th scope="col">평균 리드</th><th scope="col">오경보 / 경보</th><th scope="col">점수</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="fine">리드 = 첫 경보 주 − 유행 시작 주 (시작 4주 전부터 셈, 그 이전은 −4로 처리). 점수 = 평균 리드(먼저일수록 +) − 0.5×오경보 − 3×놓침. 역할마다 점수가 가장 높은 방법이 통합 경보에 쓰입니다.</p></div>';
+  }
+  function ctrlHtml() {
+    return '<div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-chip') + '</span><h3>매개변수 조정</h3><button class="btn ghost sm" id="svReset">기본값</button></div>' +
+      '<label class="toggle sv-off"><input type="checkbox" id="svOfficial"' + (sv.p.official ? ' checked' : '') + '> 공식 유행기준 사용 (2025-26 9.1 · 2026-27 ' + ILI_THRESHOLD + ')</label>' +
+      '<div class="ctrls">' + SV_CTRL.map(function (c) {
+        return '<label class="ctrl"><span class="ctrl-top"><span>' + esc(c.label) + '</span><output id="o-' + c.k + '">' + fmt(sv.p[c.k], 2) + '</output></span>' +
+          '<input type="range" data-k="' + c.k + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + sv.p[c.k] + '" aria-label="' + esc(c.label) + '">' +
+          '<small>' + esc(c.hint) + '</small></label>';
+      }).join('') + '</div><p class="fine">값을 바꾸면 484주 전체를 브라우저에서 다시 계산하고, 성능표·추천 조합·경보 단계가 바로 바뀝니다.</p></div>';
+  }
+  function planHtml() {
+    var e = sv.pick.early, c = sv.pick.confirm, E = sv.E;
+    var c3 = E ? E.summary.filter(function (m) { return m.key === 'c3Alarm'; })[0] : null;
+    var item = function (n, t, d) { return '<li><span class="step">' + n + '</span><div><b>' + t + '</b><small>' + d + '</small></div></li>'; };
+    return '<div class="panel plan"><div class="panel-head"><span class="kpi-ico">' + ico('i-spark') + '</span><h3>최적 감시 체계 (현재 설정에서 계산)</h3></div><ol class="plan-list">' +
+      (e ? item(1, '조기 신호 · ' + esc(e.name), '평균 ' + leadText(e.meanLead) + ', 오경보 ' + e.fa + '회. 경보가 뜨면 표본기관 검체 확대·백신 재고 점검.') : '') +
+      (c ? item(2, '유행 확정 · ' + esc(c.name) + ' + 공식 유행주의보 조건', '평균 ' + leadText(c.meanLead) + ', 오경보 ' + c.fa + '회. 공식 기준(ILI ≥ ' + ILI_THRESHOLD + ', 의원급 검출률 ≥ ' + DETECT_THRESHOLD + '%)과 함께 판단.') : '') +
+      item(3, '유행 강도 · MEM 4단계', '이전 유행 절기의 정점 분포로 낮음·중간·높음·매우 높음을 나눠 병상·인력 대응 수준을 정합니다.') +
+      (c3 && (!e || e.key !== 'c3Alarm') ? item(4, '급증 보조 · EARS C3', '가장 빨리 울리지만(평균 ' + leadText(c3.meanLead) + ') 오경보 ' + c3.fa + '회로 많아 단독으로 쓰지 않고 급증 확인용으로만 씁니다.') : '') +
+      item(5, '사후 검토 · STL 잔차', '계절·추세를 뺀 잔차가 ' + fmt(sv.p.stlK, 2) + 'σ를 넘는 주를 표시합니다(예: 계절에 맞지 않는 봄·여름 유행). 미래 자료를 쓰므로 실시간 경보에는 쓰지 않습니다.') +
+      '</ol><div class="caveat"><b>한계</b><ul>' +
+      '<li>평가 대상 유행 시작이 ' + (E ? E.runs.length : 0) + '번뿐이고, 같은 자료로 매개변수를 고른 표본 내 평가입니다.</li>' +
+      '<li>공식값이 없는 절기의 유행기준선은 비유행기 평균 + ' + fmt(sv.p.baseK, 2) + '·SD로 재현한 값이며 질병관리청 발표값과 다릅니다.</li>' +
+      '<li>Isolation Forest 같은 ML은 주 단위 484개 점·유행 시작 11번으로는 학습·검증이 어렵고 해석도 어려워 적용하지 않았습니다.</li></ul></div></div>';
+  }
+
+  function svRange() {
+    var n = sv.rows.length, ss = sv.R.seasons;
+    if (sv.range === 'all') return [0, n];
+    if (sv.range === 'recent') return [ss[Math.max(0, ss.length - 3)].idx[0], n];
+    var s = ss.filter(function (q) { return q.name === sv.range; })[0];
+    return s ? [s.idx[0], s.idx[s.idx.length - 1] + 1] : [0, n];
+  }
+  function svTruth() {
+    var f = new Array(sv.rows.length).fill(false);
+    if (sv.E) sv.E.runs.forEach(function (r) { for (var i = r.start; i <= r.end; i++) f[i] = true; });
+    return f;
+  }
+  var RASTER = [
+    { key: 'truth', name: '사후 유행 구간', color: '--text-muted' },
+    { key: 'base', name: '기준선 초과', color: '--critical' },
+    { key: 'baseConfirm', name: '기준선 연속', color: '--critical' },
+    { key: 'memOn', name: 'MEM 유행 진입', color: '--critical' },
+    { key: 'cusumAlarm', name: 'CUSUM', color: '--critical' },
+    { key: 'c1Alarm', name: 'EARS C1', color: '--critical' },
+    { key: 'c2Alarm', name: 'EARS C2', color: '--critical' },
+    { key: 'c3Alarm', name: 'EARS C3', color: '--critical' },
+    { key: 'stl', name: 'STL 이상', color: '--warning' }
+  ];
+  function svDestroy() { Object.keys(sv.charts).forEach(function (k) { sv.charts[k].destroy(); }); sv.charts = {}; }
+  function svCharts() {
+    svDestroy();
+    var box = $('#svViz'); if (!box) return;
+    var r = svRange(), a = r[0], b = r[1], rows = sv.rows.slice(a, b), W = sv.R.weeks.slice(a, b), truth = svTruth().slice(a, b);
+    if (sv.table) {
+      box.innerHTML = '<div class="table-box" style="max-height:420px"><table><thead><tr><th scope="col">시작일</th><th scope="col">주</th><th scope="col">ILI</th><th scope="col">유행기준</th><th scope="col">MEM 강도</th><th scope="col">CUSUM</th><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C3</th><th scope="col">STL z</th><th scope="col">경보</th></tr></thead><tbody>' +
+        rows.map(function (x, i) {
+          var o = W[i], on = RASTER.slice(1).filter(function (m) { return m.key === 'stl' ? (o.stlHigh || o.stlLow) : o[m.key]; }).map(function (m) { return m.name; });
+          return '<tr><td>' + esc(x.date) + '</td><td>' + esc(x.week) + '</td><td>' + fmt(x.ili) + '</td><td>' + fmt(o.thr) + '</td><td>' + (o.level == null ? '–' : LEVEL_NAME[o.level]) + '</td><td>' + fmt(o.cusum) + '</td><td>' + fmt(o.c1, 2) + '</td><td>' + fmt(o.c2, 2) + '</td><td>' + fmt(o.c3, 2) + '</td><td>' + fmt(o.stlZ, 2) + '</td><td style="text-align:left">' + esc(on.join(', ') || '–') + '</td></tr>';
+        }).reverse().join('') + '</tbody></table></div>';
+      return;
+    }
+    box.innerHTML = '<div class="chart-box" style="height:300px"><canvas id="svMain" role="img" aria-label="ILI와 유행기준선, MEM 기준, STL 이상 주"></canvas></div>' +
+      '<div class="chart-box" style="height:' + (RASTER.length * 22 + 40) + 'px"><canvas id="svRaster" role="img" aria-label="알고리즘별 경보 타임라인"></canvas></div>';
+    var labels = rows.map(function (x) { return x.date; });
+    var text2 = cssVar('--text-secondary'), grid = cssVar('--grid'), surface = cssVar('--surface-1'), c1 = cssVar('--series-1');
+    var tip = { backgroundColor: cssVar('--text-primary'), titleColor: surface, bodyColor: surface, padding: 10, cornerRadius: 10, boxPadding: 4, usePointStyle: true };
+    var xAxis = function (show) {
+      return { grid: { display: false }, border: { color: grid },
+        ticks: { display: show, color: text2, autoSkip: true, maxTicksLimit: 10, maxRotation: 0,
+          callback: function (v) { var s = this.getLabelForValue(v); return s ? s.slice(2, 7).replace('-', '.') : ''; } } };
+    };
+    var fitY = function (s) { s.width = SV_Y; };
+    var title = function (items) { var i = items[0].dataIndex; return rows[i].date + ' · ' + rows[i].season + ' ' + rows[i].week; };
+    sv.charts.main = new Chart($('#svMain'), {
+      type: 'line',
+      data: { labels: labels, datasets: [
+        { label: 'ILI (외래 1,000명당)', data: rows.map(function (x) { return x.ili; }), borderColor: c1, backgroundColor: c1, borderWidth: 2, tension: .25,
+          pointRadius: 0, pointHoverRadius: 5, pointHoverBorderColor: surface, pointHoverBorderWidth: 2, fill: { target: 'origin', above: c1 + '1c' }, order: 3 },
+        { label: '유행기준선', data: W.map(function (o) { return o.thr == null ? null : o.thr; }), borderColor: cssVar('--critical'), backgroundColor: cssVar('--critical'),
+          borderWidth: 1.5, borderDash: [6, 4], stepped: true, pointRadius: 0, pointHoverRadius: 0, fill: false, order: 2 },
+        { label: 'MEM 유행기준', data: W.map(function (o) { return o.memThr == null ? null : o.memThr; }), borderColor: cssVar('--series-4'), backgroundColor: cssVar('--series-4'),
+          borderWidth: 1.5, borderDash: [2, 3], stepped: true, pointRadius: 0, pointHoverRadius: 0, fill: false, order: 2 },
+        { label: 'STL 이상 주 (사후)', data: rows.map(function (x, i) { return W[i].stlHigh || W[i].stlLow ? x.ili : null; }), showLine: false,
+          pointStyle: 'triangle', pointRadius: 6, pointHoverRadius: 8, borderColor: surface, borderWidth: 1.5, backgroundColor: cssVar('--warning'), order: 1 }
+      ] },
+      options: { responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+        interaction: { mode: 'index', intersect: false },
+        layout: { padding: { right: 8 } },
+        scales: { x: xAxis(false), y: { beginAtZero: true, afterFit: fitY, grid: { color: grid, drawTicks: false }, border: { display: false },
+          ticks: { color: text2, padding: 6 } } },
+        plugins: {
+          legend: { position: 'top', align: 'start', labels: { color: text2, usePointStyle: true, boxWidth: 10, padding: 14, font: { size: 12 },
+            sort: function (a, b) { return a.datasetIndex - b.datasetIndex; },
+            generateLabels: function (ch) {
+              return Chart.defaults.plugins.legend.labels.generateLabels(ch).map(function (l, i) { l.pointStyle = l.datasetIndex === 3 ? 'triangle' : 'line'; return l; });
+            } } },
+          tooltip: Object.assign({ callbacks: { title: title, label: function (c) { return c.raw == null ? null : ' ' + c.dataset.label + ': ' + fmt(c.raw, 1); } } }, tip)
+        } }
+    });
+    var palette = RASTER.map(function (m) { return cssVar(m.color); });
+    sv.charts.raster = new Chart($('#svRaster'), {
+      type: 'bar',
+      data: { labels: labels, datasets: RASTER.map(function (m, k) {
+        return { label: m.name, grouped: false, barPercentage: 1, categoryPercentage: 1, borderWidth: 0, borderSkipped: false,
+          backgroundColor: k === 0 ? palette[0] + '55' : palette[k],
+          data: W.map(function (o, i) {
+            var on = m.key === 'truth' ? truth[i] : m.key === 'stl' ? (o.stlHigh || o.stlLow) : o[m.key];
+            return on ? [k - 0.36, k + 0.36] : null;
+          }) };
+      }) },
+      options: { responsive: true, maintainAspectRatio: false, animation: false,
+        layout: { padding: { right: 8 } },
+        scales: { x: xAxis(true),
+          y: { min: -0.6, max: RASTER.length - 0.4, reverse: true, afterFit: fitY, grid: { color: grid, drawTicks: false }, border: { display: false },
+            afterBuildTicks: function (s) { s.ticks = RASTER.map(function (_, k) { return { value: k }; }); },
+            ticks: { color: text2, padding: 6, autoSkip: false, font: { size: 11 }, callback: function (v) { return RASTER[v] ? RASTER[v].name : ''; } } } },
+        plugins: { legend: { display: false },
+          tooltip: Object.assign({ mode: 'nearest', intersect: true, callbacks: { title: title, label: function (c) { return ' ' + c.dataset.label + (c.datasetIndex === 0 ? '' : ' 경보'); } } }, tip) } }
+    });
+  }
+
+  function svRangeHtml() {
+    var opts = sv.R.seasons.slice().reverse().map(function (s) { return '<option value="' + esc(s.name) + '"' + (sv.range === s.name ? ' selected' : '') + '>' + esc(s.name) + ' 절기</option>'; }).join('');
+    return '<div class="seg-inline" role="group" aria-label="기간">' +
+      '<button data-range="recent" aria-pressed="' + (sv.range === 'recent') + '">최근 3절기</button>' +
+      '<button data-range="all" aria-pressed="' + (sv.range === 'all') + '">전체 9년</button></div>' +
+      '<select id="svSeason" aria-label="절기 선택"><option value="">절기 선택</option>' + opts + '</select>' +
+      '<button class="btn ghost sm" id="svTable">' + (sv.table ? ico('i-chart') + '차트' : ico('i-table') + '표') + '</button>';
+  }
+  function svSectionHtml() {
+    sv.rows = svRows();
+    if (!sv.rows) return '';
+    svCompute();
+    return '<section class="section surv" id="surv"><div class="section-head"><span class="sec-ico">' + ico('i-pulse') + '</span><h2>감염병 이상탐지 센터</h2>' +
+      '<span>ILI ' + sv.rows.length + '주 (' + esc(sv.rows[0].date.slice(0, 7)) + '~' + esc(sv.rows[sv.rows.length - 1].date.slice(0, 7)) + ') · 유행기준선 · MEM · CUSUM · EARS · STL</span></div>' +
+      '<div class="bento"><div id="svTier"></div><div id="svSig"></div></div>' +
+      '<div class="panel timeline"><div class="panel-head"><span class="kpi-ico">' + ico('i-trend') + '</span><h3>ILI와 경보 타임라인</h3><div class="ph-tools" id="svRangeBox"></div></div>' +
+      '<div id="svViz"></div><p class="fine">위: ILI(파랑)와 절기별 유행기준선(빨간 점선, 단계형)·MEM 유행기준(노란 점선). ▲는 STL 잔차가 임계를 넘은 주. 아래: 같은 주에 각 알고리즘이 경보를 낸 구간. 회색 줄은 사후에 정한 실제 유행 구간입니다.</p></div>' +
+      '<div class="bento b2"><div id="svScore"></div><div id="svCtrl">' + ctrlHtml() + '</div></div>' +
+      '<div id="svPlan"></div></section>';
+  }
+  function svPaint() {
+    if (!sv.rows) return;
+    var S = svStatus();
+    $('#svTier').innerHTML = tierHtml(S);
+    $('#svSig').innerHTML = signalsHtml(S);
+    $('#svScore').innerHTML = scoreHtml();
+    $('#svPlan').innerHTML = planHtml();
+    $('#svRangeBox').innerHTML = svRangeHtml();
+    var hb = $('#heroTier');
+    if (hb) hb.innerHTML = '<span class="check tier-chip t' + S.tier + '"><span class="mark">' + ico(TIER[S.tier].icon) + '</span>이상탐지 통합 단계 <b>' + TIER[S.tier].name + '</b>' +
+      (S.lvl != null ? ' · MEM 강도 <b>' + LEVEL_NAME[S.lvl] + '</b>' : '') + '</span>';
+    svCharts();
+  }
+  var svTimer = null;
+  function svUpdate() { clearTimeout(svTimer); svTimer = setTimeout(function () { svCompute(); svPaint(); }, 120); }
+
+  document.addEventListener('input', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-k');
+    if (k) { sv.p[k] = Number(e.target.value); var o = $('#o-' + k); if (o) o.textContent = fmt(sv.p[k], 2); svUpdate(); }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'svOfficial') { sv.p.official = e.target.checked; svUpdate(); }
+    else if (e.target.id === 'svSeason' && e.target.value) { sv.range = e.target.value; svPaint(); }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-range],#svReset,#svTable'); if (!b) return;
+    if (b.id === 'svReset') { sv.p = Object.assign({}, SV_DEFAULT); $('#svCtrl').innerHTML = ctrlHtml(); svCompute(); svPaint(); }
+    else if (b.id === 'svTable') { sv.table = !sv.table; svPaint(); }
+    else { sv.range = b.getAttribute('data-range'); svPaint(); }
+  });
+
+  // AI 인사이트에 넘길 엔진 요약 (실제 계산 결과만)
+  function svContext() {
+    if (!sv.rows || !sv.R) return '';
+    var S = svStatus(), L = [];
+    L.push('최신 주: ' + S.row.date + ' (' + S.row.season + ' ' + S.row.week + ') ILI ' + fmt(S.row.ili) + '/1,000명');
+    L.push('통합 경보 단계: ' + TIER[S.tier].name + (S.lvl != null ? ', MEM 강도 ' + LEVEL_NAME[S.lvl] : ''));
+    S.sig.forEach(function (s) { L.push('- ' + s.name + ': ' + (s.on ? '경보' : '정상') + ' / ' + s.val + ' / ' + s.rule + (s.since ? ' / ' + s.since : '')); });
+    if (S.advisory) L.push('공식 유행주의보 조건: ILI≥' + ILI_THRESHOLD + ' ' + (S.advisory.ili ? '충족' : '미충족') + ', 의원급 검출률 ' + fmt(S.advisory.detV) + '%(' + S.advisory.detW + ') ' + (S.advisory.det ? '충족' : '미충족'));
+    if (sv.E) {
+      L.push('사후 검증(유행 시작 ' + sv.E.runs.length + '회, MEM 사후 기준 ILI ' + fmt(sv.E.thr) + ', 리드 음수 = 유행 시작보다 먼저):');
+      sv.E.summary.forEach(function (m) { L.push('- ' + m.name + ': 탐지 ' + m.detected + '/' + sv.E.runs.length + ', 평균 리드 ' + (m.meanLead == null ? '–' : fmt(m.meanLead, 2)) + '주, 오경보 ' + m.fa + '/' + m.alarms); });
+      if (sv.pick.early && sv.pick.confirm) L.push('추천 조합: 조기 신호 ' + sv.pick.early.name + ', 유행 확정 ' + sv.pick.confirm.name + ' (+ 공식 조건)');
+    }
+    var p = sv.p;
+    L.push('매개변수: CUSUM k=' + p.cusumK + ' h=' + p.cusumH + ', EARS 임계 ' + p.earsK + ', SD 하한 ' + p.sdFloor + ', 기준선 k=' + p.baseK + (p.official ? ' (현·전 절기는 공식값)' : '') + ', STL ' + p.stlK + 'σ');
+    return L.join('\n');
+  }
+
+  /* ── 법정감염병 월별 이상탐지: 사건 기반 · 역사적 한계 · 준포아송 · CUSUM · 누적 속도 ── */
+  var DisSurv = (function () {
+    'use strict';
+    function mean(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return a.length ? s / a.length : 0; }
+    function sd(a) { if (a.length < 2) return 0; var m = mean(a), s = 0; for (var i = 0; i < a.length; i++) s += (a[i] - m) * (a[i] - m); return Math.sqrt(s / (a.length - 1)); }
+    var LEVEL = ['정상', '관심', '주의', '경보'];
+    var METHODS = [
+      { key: 'event', name: '사건 기반', short: '사건' },
+      { key: 'hl', name: '역사적 한계', short: 'HL' },
+      { key: 'qp', name: '준포아송 상한', short: 'QP' },
+      { key: 'cusum', name: 'CUSUM', short: 'CS' },
+      { key: 'ytd', name: '누적 속도', short: 'YTD' }
+    ];
+  
+    // months: ['2025-01', ...], rows: [{name, grade, v:[...]}]; 전년 같은 달 ±1개월을 기준으로 쓴다
+    function run(months, rows, p) {
+      p = Object.assign({ hlZ: 2, qpZ: 2.33, cusumK: 0.5, cusumH: 4, ytdRatio: 1.2, minCount: 3, lambdaFloor: 0.5, rareMax: 2 }, p || {});
+      var t0 = 12, T = months.length;
+      var out = rows.map(function (r) {
+        var v = r.v, wk = [], S = 0;
+        // 과산포 φ: 2025년 각 달을 앞뒤 달 평균과 비교한 피어슨 잔차(포아송이면 1.5λ)로 질병마다 한 번 추정
+        var res = [];
+        for (var j = 1; j < t0 - 1; j++) { var m = (v[j - 1] + v[j + 1]) / 2; if (m > 0) res.push((v[j] - m) * (v[j] - m) / (1.5 * Math.max(m, p.lambdaFloor))); }
+        var phi = Math.max(1, mean(res));
+        var prevTotal = 0; for (j = 0; j < t0; j++) prevTotal += v[j];
+        var rare = r.grade !== '1급' && prevTotal <= p.rareMax;
+        for (var t = t0; t < T; t++) {
+          var base = [t - 13, t - 12, t - 11].filter(function (i) { return i >= 0 && i < t0; }).map(function (i) { return v[i]; });
+          var mu = mean(base), s = sd(base), lam = Math.max(mu, p.lambdaFloor), obs = v[t];
+          var hlThr = mu + p.hlZ * Math.max(s, Math.sqrt(lam));
+          var z = (obs - lam) / Math.sqrt(phi * lam);
+          var qpThr = lam + p.qpZ * Math.sqrt(phi * lam);
+          S = Math.max(0, S + z - p.cusumK);
+          // 연간 누적(1월~t) 대 전년 같은 기간
+          var O = 0, E = 0; for (var i = t0; i <= t; i++) { O += v[i]; E += v[i - 12]; }
+          var ytdZ = (O - Math.max(E, p.lambdaFloor)) / Math.sqrt(phi * Math.max(E, p.lambdaFloor));
+          var big = obs >= p.minCount;
+          var o = {
+            t: t, month: months[t], obs: obs, exp: mu, base: base, phi: phi, z: z, hlThr: hlThr, qpThr: qpThr, cusum: S,
+            ytdO: O, ytdE: E, ytdRatio: E > 0 ? O / E : (O > 0 ? Infinity : 1), ytdZ: ytdZ,
+            event: obs > 0 && (r.grade === '1급' || rare), critical: r.grade === '1급' && obs > 0,
+            hl: big && obs > hlThr,
+            qp: big && obs > qpThr,
+            cusum_on: big && S > p.cusumH,
+            ytd: O >= p.minCount && (E > 0 ? O / E : Infinity) >= p.ytdRatio && ytdZ > p.qpZ
+          };
+          o.signals = (o.event ? 1 : 0) + (o.hl ? 1 : 0) + (o.qp ? 1 : 0) + (o.cusum_on ? 1 : 0) + (o.ytd ? 1 : 0);
+          o.level = o.critical || o.signals >= 3 ? 3 : o.signals === 2 ? 2 : o.signals === 1 ? 1 : 0;
+          wk.push(o);
+        }
+        return { name: r.name, grade: r.grade, v: r.v, weeks: wk, phi: phi, rare: rare, prevTotal: prevTotal, last: wk[wk.length - 1],
+                 total: r.v.reduce(function (a, b) { return a + b; }, 0) };
+      });
+      return { params: p, months: months, from: t0, diseases: out };
+    }
+    return { run: run, LEVEL: LEVEL, METHODS: METHODS };
+  })();
+
+
+  /* ── 법정감염병 이상탐지 센터 (D16_법정감염병월별 67종) ── */
+  var DS_DEFAULT = { hlZ: 2, qpZ: 2.33, cusumH: 4, ytdRatio: 1.2, minCount: 3 };
+  var DS_CTRL = [
+    { k: 'qpZ', label: '준포아송 임계 z', min: 1.64, max: 3.5, step: 0.01, hint: '2.33 = 단측 1%' },
+    { k: 'hlZ', label: '역사적 한계 배수', min: 1.5, max: 3, step: 0.25, hint: '전년 같은 달 ±1개월 평균 + k·SD' },
+    { k: 'cusumH', label: 'CUSUM 결정한계 h', min: 2, max: 8, step: 0.5, hint: '2026년 누적합이 h를 넘으면 신호' },
+    { k: 'ytdRatio', label: '누적 속도 배수', min: 1.1, max: 2, step: 0.05, hint: '1월~이번 달 누적이 전년 같은 기간의 몇 배' },
+    { k: 'minCount', label: '최소 발생 수', min: 1, max: 10, step: 1, hint: '이보다 적은 달은 통계 신호에서 제외' }
+  ];
+  var LV_NAME = ['정상', '관심', '주의', '경보'];
+  var LV_CLS = ['ok', 'watch', 'warn', 'crit'];
+  var LV_ICON = ['i-heart', 'i-pulse', 'i-trend', 'i-alert'];
+  var SIG_LABEL = { event: '사건', hl: '역사적 한계', qp: '준포아송', cusum_on: 'CUSUM', ytd: '누적 속도' };
+  var dsv = { p: Object.assign({}, DS_DEFAULT), R: null, sel: null, chart: null, months: null };
+
+  function dsRows() {
+    var ds = byId('D16_법정감염병월별'); if (!ds) return null;
+    var months = ds.columns.filter(function (c) { return /^\d{4}-\d{2}$/.test(c); });
+    if (months.length < 14) return null;
+    var mi = months.map(function (m) { return ds.columns.indexOf(m); });
+    var ni = ds.columns.indexOf('감염병'), gi = ds.columns.indexOf('급');
+    var rows = ds.rows.filter(function (r) { return r[ni]; }).map(function (r) {
+      return { name: String(r[ni]), grade: String(r[gi] || ''), v: mi.map(function (i) { var x = Number(r[i]); return isFinite(x) ? x : 0; }) };
+    });
+    return { months: months, rows: rows };
+  }
+  function dsCompute() {
+    var d = dsRows(); if (!d) { dsv.R = null; return; }
+    dsv.months = d.months;
+    dsv.R = DisSurv.run(d.months, d.rows, dsv.p);
+    if (!dsv.sel) {
+      var top = dsv.R.diseases.slice().sort(function (a, b) { return b.last.level - a.last.level || b.last.signals - a.last.signals || b.last.z - a.last.z; })[0];
+      dsv.sel = top ? top.name : null;
+    }
+  }
+  function ratioText(x) { return x === Infinity ? '신규 발생' : fmt(x, 2) + '배'; }
+  function sigChips(o) {
+    var on = Object.keys(SIG_LABEL).filter(function (k) { return o[k]; });
+    return on.length ? on.map(function (k) { return '<span class="sgc">' + SIG_LABEL[k] + '</span>'; }).join('') : '<span class="muted">–</span>';
+  }
+  function lvPill(l) { return '<span class="pill lv-' + LV_CLS[l] + '">' + (l ? '● ' : '○ ') + LV_NAME[l] + '</span>'; }
+
+  function dsSummaryHtml() {
+    var R = dsv.R, D = R.diseases, last = R.months[R.months.length - 1], cnt = [0, 0, 0, 0];
+    D.forEach(function (d) { cnt[d.last.level]++; });
+    var g1 = D.filter(function (d) { return d.grade === '1급'; }), g1n = g1.reduce(function (a, d) { return a + d.last.obs; }, 0);
+    var active = D.filter(function (d) { return d.last.obs > 0; }).length;
+    var tiles = [3, 2, 1, 0].map(function (l) {
+      return '<div class="lv-tile lv-' + LV_CLS[l] + '"><span class="lv-ico">' + ico(LV_ICON[l]) + '</span><div><div class="lv-num">' + cnt[l] + '<small>종</small></div><div class="lv-name">' + LV_NAME[l] + '</div></div></div>';
+    }).join('');
+    return '<div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-alert') + '</span><h3>' + esc(last) + ' 판정 요약</h3><span class="ph-sub">법정감염병 ' + D.length + '종 · 이번 달 발생 ' + active + '종</span></div>' +
+      '<div class="lv-tiles">' + tiles + '</div>' +
+      '<div class="adv" style="margin-top:12px"><span class="check ' + (g1n ? 'over' : 'under') + '"><span class="mark">' + (g1n ? '▲ 발생' : '✓ 없음') + '</span>1급 감염병 ' + g1.length + '종 이번 달 ' + g1n + '건</span>' +
+      '<span class="check"><b>판정 규칙</b>&nbsp;신호 1개 관심 · 2개 주의 · 3개 이상 또는 1급 발생 경보</span></div>' +
+      '<div class="sub-lbl" style="margin-top:14px">이번 달 신호가 난 감염병</div><div class="hitlist">' +
+      D.filter(function (d) { return d.last.level > 0; }).sort(function (a, b) { return b.last.level - a.last.level || b.last.signals - a.last.signals; }).map(function (d) {
+        var o = d.last, on = Object.keys(SIG_LABEL).filter(function (k) { return o[k]; }).map(function (k) { return SIG_LABEL[k]; });
+        return '<button class="hit" data-dis="' + esc(d.name) + '"><b>' + esc(d.name) + ' <span class="muted" style="font-weight:500">' + esc(d.grade) + '</span></b>' + lvPill(o.level) +
+          '<small>발생 ' + fmt(o.obs, 0) + '건 · 기대 ' + fmt(o.exp, 1) + ' · 연 누적 ' + ratioText(o.ytdRatio) + ' · ' + on.join(', ') + '</small></button>';
+      }).join('') + '</div></div>';
+  }
+  function dsHeatHtml() {
+    var R = dsv.R, ms = R.months.slice(R.from);
+    var list = R.diseases.filter(function (d) { return d.weeks.some(function (w) { return w.level > 0; }); })
+      .sort(function (a, b) { return b.last.level - a.last.level || b.weeks.reduce(function (s, w) { return s + w.level; }, 0) - a.weeks.reduce(function (s, w) { return s + w.level; }, 0); });
+    var h = '<div class="dheat" style="grid-template-columns:minmax(120px,1.3fr) repeat(' + ms.length + ',minmax(26px,1fr))"><span></span>' +
+      ms.map(function (m) { return '<span class="hh">' + Number(m.slice(5)) + '월</span>'; }).join('');
+    list.forEach(function (d) {
+      h += '<button class="dl' + (dsv.sel === d.name ? ' sel' : '') + '" data-dis="' + esc(d.name) + '" title="' + esc(d.name) + '">' + esc(d.name.replace(/\(.*?\)/g, '').trim()) + '<small>' + esc(d.grade) + '</small></button>';
+      d.weeks.forEach(function (w) {
+        h += '<span class="dc lv-' + LV_CLS[w.level] + '" data-dis="' + esc(d.name) + '" title="' + esc(d.name + ' · ' + w.month + ' · ' + LV_NAME[w.level] + ' · 발생 ' + w.obs + ' / 기대 ' + fmt(w.exp, 1)) + '">' + (w.signals || '') + '</span>';
+      });
+    });
+    h += '</div>';
+    return '<div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-grid') + '</span><h3>2026년 월별 판정 히트맵</h3><span class="ph-sub">한 번이라도 신호가 난 ' + list.length + '종 · 칸 숫자 = 신호 수</span></div>' +
+      '<div class="heat-wrap">' + h + '</div>' +
+      '<div class="lv-legend">' + [0, 1, 2, 3].map(function (l) { return '<span><i class="dc lv-' + LV_CLS[l] + '"></i>' + LV_NAME[l] + '</span>'; }).join('') + '<span class="muted">이름을 누르면 아래에 월별 비교가 나옵니다</span></div></div>';
+  }
+  function dsTableHtml() {
+    var R = dsv.R, last = R.months[R.months.length - 1];
+    var list = R.diseases.filter(function (d) { return d.total > 0; })
+      .sort(function (a, b) { return b.last.level - a.last.level || b.last.signals - a.last.signals || b.last.z - a.last.z; });
+    var body = list.map(function (d) {
+      var o = d.last;
+      return '<tr class="' + (dsv.sel === d.name ? 'best' : '') + '" data-dis="' + esc(d.name) + '"><th scope="row">' + esc(d.name) + '</th><td>' + esc(d.grade) + '</td><td>' + fmt(o.obs, 0) + '</td><td>' + fmt(o.exp, 1) + '</td>' +
+        '<td>' + (o.exp > 0 ? fmt(o.obs / o.exp, 2) : (o.obs > 0 ? '신규' : '–')) + '</td><td>' + fmt(o.z, 1) + '</td><td>' + ratioText(o.ytdRatio) + '</td>' +
+        '<td class="sgs">' + sigChips(o) + '</td><td>' + lvPill(o.level) + '</td></tr>';
+    }).join('');
+    return '<div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-table') + '</span><h3>질병별 판정 (' + esc(last) + ')</h3><span class="ph-sub">2년 중 발생이 있었던 ' + list.length + '종</span></div>' +
+      '<div class="table-box score dtab" style="max-height:440px"><table><thead><tr><th scope="col">감염병</th><th scope="col">급</th><th scope="col">발생</th><th scope="col">기대</th><th scope="col">관측/기대</th><th scope="col">z</th><th scope="col">연 누적</th><th scope="col">신호</th><th scope="col">판정</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="fine">기대 = 2025년 같은 달과 앞뒤 달 평균. z = (발생 − 기대) ÷ √(φ·기대), φ는 2025년 자료로 질병마다 추정한 과산포. 연 누적 = 2026년 1월~이번 달 합 ÷ 2025년 같은 기간.</p></div>';
+  }
+  function dsCtrlHtml() {
+    return '<div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-chip') + '</span><h3>판정 기준 조정</h3><button class="btn ghost sm" id="dsReset">기본값</button></div>' +
+      '<div class="ctrls">' + DS_CTRL.map(function (c) {
+        return '<label class="ctrl"><span class="ctrl-top"><span>' + esc(c.label) + '</span><output id="do-' + c.k + '">' + fmt(dsv.p[c.k], 2) + '</output></span>' +
+          '<input type="range" data-dk="' + c.k + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + dsv.p[c.k] + '" aria-label="' + esc(c.label) + '"><small>' + esc(c.hint) + '</small></label>';
+      }).join('') + '</div>' +
+      '<div class="caveat"><b>방법과 한계</b><ul>' +
+      '<li><b>사건 기반</b>: 1급 감염병, 전년 연간 2건 이하 희귀 감염병은 1건만 나와도 신호.</li>' +
+      '<li><b>역사적 한계</b>(CDC 방식): 전년 같은 달 ±1개월 평균 + k·SD(최소 √평균).</li>' +
+      '<li><b>준포아송 상한</b>(Farrington 방식 단순화): 과산포 φ를 반영한 포아송 상한.</li>' +
+      '<li><b>CUSUM</b>: 2026년 표준화 잔차의 누적. <b>누적 속도</b>: 올해 누적 대 전년 같은 기간.</li>' +
+      '<li>비교 기준이 2025년 1년치뿐이라 MEM·STL처럼 여러 해가 필요한 방법은 쓰지 않았고, 신호는 역학조사 대상 후보로 봅니다. 2026-12는 집계 중이라 뺐습니다.</li></ul></div></div>';
+  }
+  function dsDetailHtml() {
+    return '<div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-chart') + '</span><h3 id="dsDetTitle">월별 비교</h3><span class="ph-sub" id="dsDetSub"></span></div>' +
+      '<div class="chart-box" style="height:280px"><canvas id="dsDetail" role="img" aria-label="선택한 감염병의 2025년과 2026년 월별 발생"></canvas></div>' +
+      '<p class="fine">막대: 2025년(회색)과 2026년(파랑) 월별 발생. 선: 2026년 각 달의 역사적 한계와 준포아송 상한. 상한을 넘은 달이 신호입니다.</p></div>';
+  }
+  function dsDetailChart() {
+    if (dsv.chart) { dsv.chart.destroy(); dsv.chart = null; }
+    var cv = $('#dsDetail'); if (!cv || !dsv.R) return;
+    var d = dsv.R.diseases.filter(function (x) { return x.name === dsv.sel; })[0]; if (!d) return;
+    $('#dsDetTitle').textContent = d.name + ' 월별 비교';
+    $('#dsDetSub').innerHTML = esc(d.grade) + ' · ' + LV_NAME[d.last.level] + ' · φ ' + fmt(d.phi, 1);
+    var labels = [], a = [], b = [], hl = [], qp = [];
+    for (var m = 0; m < 12; m++) {
+      labels.push((m + 1) + '월'); a.push(d.v[m]); b.push(d.v[12 + m] == null ? null : d.v[12 + m]);
+      var w = d.weeks[m]; hl.push(w ? w.hlThr : null); qp.push(w ? w.qpThr : null);
+    }
+    var text2 = cssVar('--text-secondary'), grid = cssVar('--grid'), surface = cssVar('--surface-1');
+    dsv.chart = new Chart(cv, {
+      data: { labels: labels, datasets: [
+        { type: 'bar', label: '2025년', data: a, backgroundColor: cssVar('--text-muted') + '66', borderRadius: 4, borderSkipped: 'start', maxBarThickness: 22, categoryPercentage: .76, barPercentage: .9, order: 3 },
+        { type: 'bar', label: '2026년', data: b, backgroundColor: cssVar('--series-1'), borderRadius: 4, borderSkipped: 'start', maxBarThickness: 22, categoryPercentage: .76, barPercentage: .9, order: 2 },
+        { type: 'line', label: '역사적 한계', data: hl, borderColor: cssVar('--critical'), backgroundColor: cssVar('--critical'), borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, stepped: 'middle', order: 1 },
+        { type: 'line', label: '준포아송 상한', data: qp, borderColor: cssVar('--series-4'), backgroundColor: cssVar('--series-4'), borderDash: [2, 3], borderWidth: 1.5, pointRadius: 0, stepped: 'middle', order: 1 }
+      ] },
+      options: { responsive: true, maintainAspectRatio: false, animation: { duration: 300 }, interaction: { mode: 'index', intersect: false },
+        scales: { x: { grid: { display: false }, border: { color: grid }, ticks: { color: text2 } },
+          y: { beginAtZero: true, grid: { color: grid, drawTicks: false }, border: { display: false }, ticks: { color: text2, padding: 6 } } },
+        plugins: { legend: { position: 'top', align: 'start', labels: { color: text2, usePointStyle: true, boxWidth: 10, padding: 14, font: { size: 12 } } },
+          tooltip: { backgroundColor: cssVar('--text-primary'), titleColor: surface, bodyColor: surface, padding: 10, cornerRadius: 10, usePointStyle: true,
+            callbacks: { label: function (c) { return c.raw == null ? null : ' ' + c.dataset.label + ': ' + fmt(c.raw, 1) + '건'; } } } } }
+    });
+  }
+  // K-SenS 호흡기 병원체: 37주 vs 전년 같은 주 + 4주 추세
+  function pathogenHtml() {
+    var ds = byId('D17_ARI입원_병원체'); if (!ds) return '';
+    var wk = ds.columns.filter(function (c) { return /^\d+주$/.test(c); }), prevCol = ds.columns.filter(function (c) { return /^\d{4}년_\d+주$/.test(c); })[0];
+    if (!wk.length || !prevCol) return '';
+    var lastW = wk[wk.length - 1];
+    var rows = ds.rows.map(function (r) {
+      var get = function (c) { var x = Number(r[ds.columns.indexOf(c)]); return isFinite(x) ? x : null; };
+      var o = get(lastW), e = get(prevCol), series = wk.map(get);
+      var lam = Math.max(e || 0, 0.5), z = (o - lam) / Math.sqrt(lam);
+      var up = series.every(function (v, i) { return i === 0 || (v != null && series[i - 1] != null && v > series[i - 1]); });
+      var yoy = o >= dsv.p.minCount && e != null && o / Math.max(e, 0.5) >= 1.5 && z > dsv.p.qpZ;
+      var lvl = (yoy ? 1 : 0) + (up ? 1 : 0);
+      return { name: String(r[0]), o: o, e: e, z: z, up: up, yoy: yoy, lvl: lvl, series: series };
+    }).sort(function (a, b) { return b.lvl - a.lvl || b.z - a.z; });
+    var body = rows.map(function (x) {
+      return '<tr><th scope="row">' + esc(x.name) + '</th><td>' + fmt(x.o, 0) + '</td><td>' + fmt(x.e, 0) + '</td><td>' + (x.e ? fmt(x.o / x.e, 1) + '배' : '–') + '</td>' +
+        '<td>' + sparkSvg(x.series) + '</td><td class="sgs">' + (x.yoy ? '<span class="sgc">전년 대비 급증</span>' : '') + (x.up ? '<span class="sgc">' + wk.length + '주 연속 증가</span>' : '') + (!x.yoy && !x.up ? '<span class="muted">–</span>' : '') + '</td>' +
+        '<td>' + lvPill(x.lvl === 2 ? 2 : x.lvl) + '</td></tr>';
+    }).join('');
+    return '<div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-bed') + '</span><h3>호흡기 병원체별 입원 (K-SenS ' + esc(lastW) + ')</h3><span class="ph-sub">병원급 ARI 입원 · 전년 같은 주 대비</span></div>' +
+      '<div class="table-box score dtab"><table><thead><tr><th scope="col">병원체</th><th scope="col">' + esc(lastW) + '</th><th scope="col">전년 같은 주</th><th scope="col">비</th><th scope="col">' + esc(wk[0]) + '~' + esc(lastW) + '</th><th scope="col">신호</th><th scope="col">판정</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="fine">전년 대비 급증 = 1.5배 이상이면서 포아송 z가 준포아송 임계를 넘을 때. 주간 자료가 4주뿐이라 EARS·CUSUM 대신 전년 비교와 연속 증가만 봅니다.</p></div>';
+  }
+  function dsSectionHtml() {
+    dsCompute();
+    if (!dsv.R) return '';
+    return '<section class="section surv" id="dsurv"><div class="section-head"><span class="sec-ico">' + ico('i-alert') + '</span><h2>법정감염병 이상탐지 센터</h2>' +
+      '<span>1~3급 ' + dsv.R.diseases.length + '종 · ' + esc(dsv.R.months[0]) + '~' + esc(dsv.R.months[dsv.R.months.length - 1]) + ' 월별 · 사건 기반 · 역사적 한계 · 준포아송 · CUSUM · 누적 속도</span></div>' +
+      '<div class="bento"><div id="dsSum"></div><div id="dsHeat"></div></div>' +
+      '<div id="dsTable"></div>' +
+      '<div class="bento b2"><div id="dsDet">' + dsDetailHtml() + '</div><div id="dsCtrl">' + dsCtrlHtml() + '</div></div>' +
+      '<div id="dsPath"></div></section>';
+  }
+  function dsPaint() {
+    if (!dsv.R) return;
+    $('#dsSum').innerHTML = dsSummaryHtml();
+    $('#dsHeat').innerHTML = dsHeatHtml();
+    $('#dsTable').innerHTML = dsTableHtml();
+    $('#dsPath').innerHTML = pathogenHtml();
+    dsDetailChart();
+  }
+  var dsTimer = null;
+  document.addEventListener('input', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-dk');
+    if (!k) return;
+    dsv.p[k] = Number(e.target.value); var o = $('#do-' + k); if (o) o.textContent = fmt(dsv.p[k], 2);
+    clearTimeout(dsTimer); dsTimer = setTimeout(function () { dsCompute(); dsPaint(); }, 120);
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dis],#dsReset'); if (!b) return;
+    if (b.id === 'dsReset') { dsv.p = Object.assign({}, DS_DEFAULT); $('#dsCtrl').innerHTML = dsCtrlHtml(); dsCompute(); dsPaint(); return; }
+    dsv.sel = b.getAttribute('data-dis'); dsPaint();
+    var det = $('#dsDet'); if (det && b.tagName !== 'TR') det.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  function disContext() {
+    if (!dsv.R) return '';
+    var R = dsv.R, last = R.months[R.months.length - 1];
+    var hits = R.diseases.filter(function (d) { return d.last.level > 0; }).sort(function (a, b) { return b.last.level - a.last.level; });
+    var L = ['[법정감염병 월별 이상탐지 · ' + last + ' · 67종]'];
+    hits.forEach(function (d) {
+      var o = d.last, on = Object.keys(SIG_LABEL).filter(function (k) { return o[k]; }).map(function (k) { return SIG_LABEL[k]; });
+      L.push('- ' + d.name + '(' + d.grade + '): ' + LV_NAME[o.level] + ' / 발생 ' + o.obs + ', 기대 ' + fmt(o.exp, 1) + ', z ' + fmt(o.z, 1) + ', 연누적 ' + ratioText(o.ytdRatio) + ' / 신호: ' + on.join(', '));
+    });
+    if (!hits.length) L.push('- 이번 달 신호 없음');
+    return L.join('\n');
+  }
+
+  /* ── 시도별 지도 ── */
+  var TOPO_URL = 'https://cdn.jsdelivr.net/gh/southkorea/southkorea-maps@master/kostat/2018/json/skorea-provinces-2018-topo-simple.json';
+  var SIDO_FULL = { '서울특별시': '서울', '부산광역시': '부산', '대구광역시': '대구', '인천광역시': '인천', '광주광역시': '광주', '대전광역시': '대전', '울산광역시': '울산',
+    '세종특별자치시': '세종', '경기도': '경기', '강원도': '강원', '강원특별자치도': '강원', '충청북도': '충북', '충청남도': '충남', '전라북도': '전북', '전북특별자치도': '전북',
+    '전라남도': '전남', '경상북도': '경북', '경상남도': '경남', '제주특별자치도': '제주' };
+  function sidoKey(n) { n = String(n || '').trim(); return SIDO_FULL[n] || n.slice(0, 2); }
+  var MAP_METRICS = [
+    { id: 'D16_시도별감염병', col: '수두_발생률', label: '수두 발생률', unit: '10만명당', note: '2025년' },
+    { id: 'D16_시도별감염병', col: '성홍열_발생률', label: '성홍열 발생률', unit: '10만명당', note: '2025년' },
+    { id: 'D16_시도별감염병', col: '쯔쯔가무시증_발생률', label: '쯔쯔가무시증 발생률', unit: '10만명당', note: '2025년' },
+    { id: 'D02_고혈압이용률_시도', col: '이용률(%)', label: '고혈압 의료이용률', unit: '%', note: '2024년' },
+    { id: 'D12_시도별의료자원', col: '의료기관수', label: '의료기관 수', unit: '개소', note: '2026.9' },
+    { id: 'D12_시도별의료자원', col: '약국수', label: '약국 수', unit: '개소', note: '2026.9' }
+  ];
+  var mapv = { metric: 0, geo: null, loading: false, failed: false, hover: null };
+  function metricValues(m) {
+    var ds = byId(m.id); if (!ds) return null;
+    var xi = 0, ci = ds.columns.indexOf(m.col); if (ci < 0) return null;
+    var vals = {}, merged = {};
+    ds.rows.forEach(function (r) {
+      var k = String(r[xi] || ''), v = Number(r[ci]); if (!isFinite(v) || k === '전국') return;
+      if (k === '전남광주') { vals['광주'] = v; vals['전남'] = v; merged['광주'] = merged['전남'] = true; }
+      else vals[sidoKey(k)] = v;
+    });
+    var nat = null; ds.rows.forEach(function (r) { if (String(r[0]) === '전국') nat = Number(r[ci]); });
+    return { vals: vals, merged: merged, nat: nat };
+  }
+  function loadGeo() {
+    if (mapv.geo || mapv.loading) return;
+    mapv.loading = true;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js';
+    s.onload = function () {
+      fetch(TOPO_URL).then(function (r) { return r.json(); }).then(function (t) {
+        var key = Object.keys(t.objects)[0], fc = topojson.feature(t, t.objects[key]);
+        mapv.geo = buildPaths(fc); mapv.loading = false; mapPaint();
+      }).catch(function () { mapv.failed = true; mapv.loading = false; mapPaint(); });
+    };
+    s.onerror = function () { mapv.failed = true; mapv.loading = false; mapPaint(); };
+    document.head.appendChild(s);
+  }
+  function buildPaths(fc) {
+    var k = Math.cos(36 * Math.PI / 180), W = 460, H = 560, pad = 10;
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    var proj = function (c) { return [c[0] * k, -c[1]]; };
+    fc.features.forEach(function (f) { walk(f.geometry, function (c) { var p = proj(c); minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); }); });
+    var s = Math.min((W - 2 * pad) / (maxX - minX), (H - 2 * pad) / (maxY - minY));
+    var tx = function (c) { var p = proj(c); return [(p[0] - minX) * s + pad, (p[1] - minY) * s + pad]; };
+    var out = fc.features.map(function (f) {
+      var d = '', big = null, bigA = 0;
+      var polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+      polys.forEach(function (poly) {
+        poly.forEach(function (ring, ri) {
+          var pts = ring.map(tx);
+          d += 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join('L') + 'Z';
+          if (ri === 0) {
+            var a = 0, cx = 0, cy = 0;
+            for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) { var cr = pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1]; a += cr; cx += (pts[j][0] + pts[i][0]) * cr; cy += (pts[j][1] + pts[i][1]) * cr; }
+            if (Math.abs(a) > bigA) { bigA = Math.abs(a); big = [cx / (3 * a), cy / (3 * a)]; }
+          }
+        });
+      });
+      return { key: sidoKey(f.properties.name), full: f.properties.name, d: d, c: big, area: bigA / 2 };
+    });
+    return { W: W, H: H, regions: out };
+  }
+  function walk(g, fn) {
+    var polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+    polys.forEach(function (p) { p.forEach(function (r) { r.forEach(fn); }); });
+  }
+  var LABEL_NUDGE = { '서울': [0, -2], '인천': [-14, 4], '경기': [14, 18], '세종': [-6, -6], '대전': [6, 10], '광주': [-4, 0], '대구': [0, 0], '울산': [8, 0], '부산': [6, 4] };
+  function mapSectionHtml() {
+    return '<section class="section" id="map"><div class="section-head"><span class="sec-ico">' + ico('i-grid') + '</span><h2>시도별 지도</h2><span>감염병 발생률 · 만성질환 · 의료자원을 17개 시도 단위로</span></div>' +
+      '<div class="panel map-panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-chart') + '</span><h3 id="mapTitle">시도별 지도</h3><div class="ph-tools"><select id="mapMetric" aria-label="지표 선택">' +
+      MAP_METRICS.map(function (m, i) { return byId(m.id) ? '<option value="' + i + '">' + esc(m.label + ' (' + m.note + ')') + '</option>' : ''; }).join('') + '</select></div></div>' +
+      '<div class="map-grid"><div class="map-box" id="mapBox"></div><div id="mapRank"></div></div><p class="fine" id="mapNote"></p></div></section>';
+  }
+  function seqColor(t) { var i = Math.max(1, Math.min(7, 1 + Math.round(t * 6))); return 'var(--seq-' + i + ')'; }
+  function mapPaint() {
+    var box = $('#mapBox'); if (!box) return;
+    var m = MAP_METRICS[mapv.metric], mv = metricValues(m);
+    $('#mapTitle').textContent = m.label + ' · ' + m.note;
+    if (!mv) { box.innerHTML = '<div class="empty">자료가 없습니다.</div>'; return; }
+    var keys = Object.keys(mv.vals), vs = keys.map(function (k) { return mv.vals[k]; });
+    var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), span = hi - lo || 1;
+    var ranked = keys.filter(function (k) { return !(mv.merged[k] && k === '전남'); }).sort(function (a, b) { return mv.vals[b] - mv.vals[a]; });
+    $('#mapRank').innerHTML = '<div class="rank">' + ranked.map(function (k, i) {
+      var v = mv.vals[k], name = mv.merged[k] ? '전남광주' : k;
+      return '<div class="rk" data-sido="' + esc(k) + '"><span class="rk-n">' + (i + 1) + '</span><span class="rk-name">' + esc(name) + '</span>' +
+        '<span class="rk-bar"><i style="width:' + Math.max(2, v / hi * 100).toFixed(1) + '%;background:' + seqColor((v - lo) / span) + '"></i></span><span class="rk-v">' + fmt(v, 2) + '</span></div>';
+    }).join('') + '</div>' + (mv.nat != null ? '<div class="fine">전국 ' + fmt(mv.nat, 2) + ' ' + esc(m.unit) + '</div>' : '');
+    var notes = [m.unit + ' 기준. 색이 ' + (document.documentElement.getAttribute('data-theme') === 'dark' ? '밝을' : '진할') + '수록 값이 큽니다(최솟값 ' + fmt(lo, 2) + ' ~ 최댓값 ' + fmt(hi, 2) + ').'];
+    if (Object.keys(mv.merged).length) notes.push('이 표는 광주·전남을 전남광주 하나로 집계해 두 지역에 같은 값을 칠했습니다.');
+    notes.push('경계: 통계청 2018 시도 경계(southkorea-maps). 출처는 각 데이터 카드에 있습니다.');
+    $('#mapNote').textContent = notes.join(' ');
+    if (mapv.failed) { box.innerHTML = '<div class="empty">지도 경계를 불러오지 못했습니다. 오른쪽 순위표로 값을 확인하세요.</div>'; return; }
+    if (!mapv.geo) { box.innerHTML = '<div class="loading-page" style="height:300px"><div class="spinner"></div><div>지도 경계를 불러오는 중…</div></div>'; loadGeo(); return; }
+    var g = mapv.geo;
+    var svg = '<svg viewBox="0 0 ' + g.W + ' ' + g.H + '" class="kmap" role="img" aria-label="' + esc(m.label) + ' 시도별 지도">' +
+      g.regions.map(function (r) {
+        var v = mv.vals[r.key], fill = v == null ? 'var(--surface-2)' : seqColor((v - lo) / span);
+        return '<path d="' + r.d + '" fill="' + fill + '" data-sido="' + esc(r.key) + '" class="rg"><title>' + esc(r.full + ' · ' + (v == null ? '자료 없음' : fmt(v, 2) + ' ' + m.unit)) + '</title></path>';
+      }).join('') +
+      g.regions.filter(function (r) { return r.c; }).map(function (r) {
+        var v = mv.vals[r.key], n = LABEL_NUDGE[r.key] || [0, 0], x = r.c[0] + n[0], y = r.c[1] + n[1];
+        var t = v == null ? 0 : (v - lo) / span, flip = t > 0.55;
+        return '<g class="lbl' + (flip ? ' flip' : '') + '" transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')"><text y="-2">' + esc(r.key) + '</text>' + (v != null && r.area > 300 ? '<text y="10" class="v">' + fmt(v, v >= 100 ? 0 : 1) + '</text>' : '') + '</g>';
+      }).join('') + '</svg>' +
+      '<div class="map-legend"><span>' + fmt(lo, 1) + '</span><span class="bar"></span><span>' + fmt(hi, 1) + '</span><span class="muted">' + esc(m.unit) + '</span></div>';
+    box.innerHTML = svg;
+  }
+  document.addEventListener('change', function (e) { if (e.target.id === 'mapMetric') { mapv.metric = Number(e.target.value); mapPaint(); } });
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target.closest && e.target.closest('[data-sido]'); var k = t ? t.getAttribute('data-sido') : null;
+    if (k === mapv.hover) return; mapv.hover = k;
+    $$('[data-sido]').forEach(function (el) { el.classList.toggle('hot', !!k && el.getAttribute('data-sido') === k); });
+  });
+
+  /* ── 라이브 갱신: 1분마다 시트 지문 확인 ── */
+  var live = { on: true, timer: null, last: null, busy: false };
+  function liveUi(stateTxt) {
+    var b = $('#liveBtn'); if (!b) return;
+    b.classList.toggle('off', !live.on);
+    b.querySelector('.live-txt').textContent = live.on ? 'LIVE' : '일시정지';
+    b.title = (live.on ? '1분마다 시트 변경을 확인합니다' : '라이브 갱신이 멈췄습니다') + (live.last ? ' · 마지막 확인 ' + live.last : '') + (stateTxt ? ' · ' + stateTxt : '');
+  }
+  function liveTick() {
+    if (!live.on || live.busy || !state.data || document.hidden || state.busy) return;
+    live.busy = true; $('#liveBtn').classList.add('checking');
+    run('liveCheck', [state.data.version || '']).then(function (r) {
+      live.last = r.checkedAt;
+      if (r.changed && r.data) {
+        var y = window.scrollY; state.data = r.data; render(); window.scrollTo(0, y);
+        toast('시트 변경을 반영했습니다 · ' + r.checkedAt);
+      }
+      liveUi();
+    }).catch(function () { liveUi('확인 실패, 다음 주기에 다시 시도'); })
+      .then(function () { live.busy = false; var b = $('#liveBtn'); if (b) b.classList.remove('checking'); });
+  }
+  function liveStart() { clearInterval(live.timer); live.timer = setInterval(liveTick, 60000); liveUi(); }
+  $('#liveBtn').addEventListener('click', function () { live.on = !live.on; liveUi(); if (live.on) liveTick(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) liveTick(); });
+
+  /* ── ILI 1~4주 예측: Python(scripts/forecast_ili.py)이 쓴 D17_예측 시트를 읽어 보여 주기만 한다 ── */
+  var FC_MODELS = [
+    { key: 'SARIMAX', color: '--series-2', dash: [7, 4], point: 'circle' },
+    { key: 'LightGBM', color: '--series-3', dash: [2, 3], point: 'rect' },
+    { key: '앙상블', color: '--series-5', dash: [12, 3, 2, 3], point: 'triangle' }
+  ];
+  var FC_BASE = [{ key: '단순기준', label: '단순 기준(이번 주 유지)' }, { key: '계절단순기준', label: '계절 단순 기준(52주 전)' }];
+  var FC_DISCLAIMER = '통계 모델 예측이며 실제 유행과 다를 수 있습니다. 공식 판단은 질병관리청 발표를 따르세요.';
+  var FC_STALE_DAYS = 8, FC_RECENT = 20;
+  var fc = { on: { SARIMAX: true, LightGBM: true, '앙상블': true }, table: false, vtable: false, period: 0, hh: 1, htable: false, charts: {}, D: null };
+
+  function fcRows(t) {
+    if (!t || !t.columns) return [];
+    return t.rows.map(function (r) { var o = {}; t.columns.forEach(function (c, i) { o[c] = r[i]; }); return o; });
+  }
+  function fcNum(v) { var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : null; }
+  // 시트 형식 차이를 읽는 쪽에서 맞춘다(시트 값은 바꾸지 않음):
+  // '대상주 시작일'→'대상주시작일', 이력 구분 '운영'→'실운영', 구간적중률이 백분율(77.1)이면 비율(0.771)로
+  function fcNorm(r) {
+    var o = {};
+    Object.keys(r).forEach(function (k) { o[String(k).replace(/\s+/g, '')] = r[k]; });
+    if (o['구분'] === '운영') o['구분'] = '실운영';
+    var cov = fcNum(o['구간적중률']);
+    if (cov != null && cov > 1) o['구간적중률'] = cov / 100;
+    return o;
+  }
+  function fcModel(k) { for (var i = 0; i < FC_MODELS.length; i++) if (FC_MODELS[i].key === k) return FC_MODELS[i]; return null; }
+  function fcData() {
+    var F = state.data && state.data.forecast;
+    if (!F || F.error) return null;
+    var D = { fc: fcRows(F.forecast).map(fcNorm), val: fcRows(F.validation).map(fcNorm), hist: fcRows(F.history).map(fcNorm), obs: fcRows(F.observed), meta: {}, url: F.sheetUrl };
+    // 메타 항목 이름의 띄어쓰기 차이('마지막 학습일' ↔ '마지막학습일')를 흡수
+    var metaAlias = { '코로나기간': '코로나', '소요시간(초)': '소요시간' };
+    fcRows(F.meta).forEach(function (r) { var k = String(r['항목'] || '').replace(/\s+/g, ''); D.meta[metaAlias[k] || k] = r['값']; });
+    D.origin = D.fc.length ? String(D.fc[0]['예측기준일']) : null;
+    D.created = D.fc.length ? String(D.fc[0]['생성시각']) : null;
+    var f0 = D.fc[0];
+    D.season = !f0 ? '' : f0['기준절기'] != null ? f0['기준절기'] + ' ' + f0['기준주'] + '주' : String(f0['기준주'] || '');
+    D.periods = [];
+    D.val.forEach(function (r) { if (D.periods.indexOf(r['검증기간']) < 0) D.periods.push(r['검증기간']); });
+    D.obsAt = {};
+    D.obs.forEach(function (r) { D.obsAt[String(r['시작일'])] = r; });
+    D.now = D.obsAt[D.origin] || null;
+    D.lastObs = D.obs.length ? D.obs[D.obs.length - 1] : null;
+    return D;
+  }
+  function fcGet(D, model, h) {
+    for (var i = 0; i < D.fc.length; i++) if (D.fc[i]['모델'] === model && Number(D.fc[i].h) === h) return D.fc[i];
+    return null;
+  }
+  function fcVal(D, model, h, period) {
+    for (var i = 0; i < D.val.length; i++) { var r = D.val[i]; if (r['모델'] === model && Number(r.h) === h && r['검증기간'] === period) return r; }
+    return null;
+  }
+  function fcAgeDays(s) {
+    if (!s) return null;
+    var t = Date.parse(String(s).replace(' ', 'T') + ':00+09:00');
+    return isFinite(t) ? (Date.now() - t) / 864e5 : null;
+  }
+  function fcMarkSvg(m) {
+    var c = cssVar(m.color), shape = m.point === 'circle' ? '<circle cx="11" cy="5" r="3.2" fill="' + c + '"/>' :
+      m.point === 'rect' ? '<rect x="8" y="2" width="6" height="6" fill="' + c + '"/>' : '<path d="M11 1.5 L14.5 8 L7.5 8 Z" fill="' + c + '"/>';
+    return '<svg class="fc-mk" width="22" height="10" viewBox="0 0 22 10" aria-hidden="true" style="flex:none;display:inline-block;vertical-align:middle;overflow:visible"><line x1="0" y1="5" x2="22" y2="5" stroke="' + c + '" stroke-width="2" stroke-dasharray="' + m.dash.join(' ') + '"/>' + shape + '</svg>';
+  }
+
+  // 정직한 판정 문구: 앙상블이 기준 모델이나 단일 모델보다 나쁜 h를 그대로 드러낸다
+  function fcVerdict(D, period) {
+    var worseBase = [], worseSingle = [], betterAll = [];
+    [1, 2, 3, 4].forEach(function (h) {
+      var e = fcVal(D, '앙상블', h, period), s = fcVal(D, 'SARIMAX', h, period), g = fcVal(D, 'LightGBM', h, period);
+      if (!e) return;
+      var eM = fcNum(e.MAE), nM = fcNum(e['기준모델MAE']), best = Math.min(fcNum(s && s.MAE) || Infinity, fcNum(g && g.MAE) || Infinity);
+      if (nM != null && eM > nM) worseBase.push('h' + h + ' (' + fmt(eM, 2) + ' vs ' + fmt(nM, 2) + ')');
+      if (isFinite(best) && eM > best) worseSingle.push('h' + h + ' (' + fmt(eM, 2) + ' vs ' + fmt(best, 2) + ')');
+      if (nM != null && eM <= nM && (!isFinite(best) || eM <= best)) betterAll.push('h' + h);
+    });
+    // 유행기·비유행기로 나눠 단순 기준보다 나쁜 칸(세 모델 모두)
+    var worseSub = [];
+    [1, 2, 3, 4].forEach(function (h) {
+      var nv = fcVal(D, '단순기준', h, period); if (!nv) return;
+      FC_MODELS.forEach(function (m) {
+        var r = fcVal(D, m.key, h, period); if (!r) return;
+        [['유행기MAE', '유행기'], ['비유행기MAE', '비유행기']].forEach(function (p) {
+          var a = fcNum(r[p[0]]), b = fcNum(nv[p[0]]);
+          if (a != null && b != null && a > b) worseSub.push(m.key + ' h' + h + ' ' + p[1] + ' (' + fmt(a, 2) + ' vs ' + fmt(b, 2) + ')');
+        });
+      });
+    });
+    return { worseBase: worseBase, worseSingle: worseSingle, betterAll: betterAll, worseSub: worseSub };
+  }
+
+  function fcSectionHtml() {
+    var F = state.data && state.data.forecast;
+    var head = '<section class="section" id="fcast"><div class="section-head"><span class="sec-ico">' + ico('i-trend') + '</span><h2>유행 예측 · ILI 1~4주</h2>';
+    if (F === undefined) return '';
+    if (!F || F.error) {
+      return head + '<span>SARIMAX · LightGBM · 앙상블</span></div><p class="fc-disclaimer">' + esc(FC_DISCLAIMER) + '</p>' +
+        '<div class="panel"><div class="fc-banner bad"><span class="mark">예측 없음</span><span>' +
+        (F && F.error ? '예측 시트를 읽지 못했습니다: ' + esc(F.error) : '예측 시트(D17_예측)가 아직 비어 있거나 없습니다. 로컬에서 <code>uv run python scripts/forecast_ili.py</code>를 실행하면 시트가 만들어지고, 이 화면이 1분 안에 따라옵니다.') +
+        '</span></div></div></section>';
+    }
+    var D = fc.D = fcData();
+    if (!D.fc.length) return '';
+    if (fc.period >= D.periods.length) fc.period = 0;
+    var age = fcAgeDays(D.created), warn = [];
+    if (age != null && age >= FC_STALE_DAYS) warn.push('<div class="fc-banner"><span class="mark">⚠ 오래된 예측</span><span>예측을 만든 지 ' + Math.floor(age) + '일이 지났습니다(생성 ' + esc(D.created) + '). 스크립트를 다시 실행하세요.</span></div>');
+    if (D.lastObs && String(D.lastObs['시작일']) > D.origin) warn.push('<div class="fc-banner"><span class="mark">⚠ 새 자료 미반영</span><span>D16_독감감시에 ' + esc(D.lastObs['시작일']) + ' 주가 들어왔지만 예측은 ' + esc(D.origin) + ' 주 기준입니다.</span></div>');
+    var V = fcVerdict(D, D.periods[0]);
+    if (V.worseBase.length) warn.push('<div class="fc-banner bad"><span class="mark">▲ 기준보다 나쁨</span><span>롤링 검증(' + esc(D.periods[0]) + ')에서 앙상블 MAE가 단순 기준(이번 주 값 유지)보다 큰 예측 기간: ' + esc(V.worseBase.join(', ')) + '</span></div>');
+    if (V.worseSingle.length) warn.push('<div class="fc-banner"><span class="mark">▲ 단일 모델보다 나쁨</span><span>앙상블 MAE가 두 단일 모델 중 더 나은 쪽보다 큰 예측 기간: ' + esc(V.worseSingle.join(', ')) + '</span></div>');
+    if (!V.worseBase.length && !V.worseSingle.length) warn.push('<div class="fc-banner ok"><span class="mark">✓ 검증</span><span>롤링 검증(' + esc(D.periods[0]) + ')에서 앙상블 MAE가 모든 h에서 단순 기준과 두 단일 모델 이하입니다.' +
+      (D.periods[1] ? ' 차수 선택에 쓰지 않은 구간(' + esc(D.periods[1]) + ')의 결과는 아래 검증 카드에서 전환해 볼 수 있습니다.' : '') + '</span></div>');
+    if (V.worseSub.length) warn.push('<div class="fc-banner"><span class="mark">▲ 부분 구간</span><span>유행기·비유행기로 나누면 단순 기준보다 MAE가 큰 칸: ' + esc(V.worseSub.join(', ')) + '</span></div>');
+    return head + '<span>예측 기준 ' + esc(D.origin) + ' (' + esc(D.season) + ', 잠정치일 수 있음) · 생성 ' + esc(D.created) + '</span></div>' +
+      '<p class="fc-disclaimer">' + esc(FC_DISCLAIMER) + '</p>' + warn.join('') +
+      fcKpiHtml(D) +
+      '<div class="panel timeline"><div class="panel-head"><span class="kpi-ico">' + ico('i-trend') + '</span><h3>최근 ' + FC_RECENT + '주 실측과 1~4주 예측</h3><div class="ph-tools" id="fcTools"></div></div>' +
+      '<div id="fcViz"></div><p class="fine">실선 = 실측 ILI, 점선 = 모델별 예측 중앙값(모양: ● SARIMAX · ■ LightGBM · ▲ 앙상블), 옅은 띠 = 80% 예측구간, 빨간 단계 점선 = 해당 절기 유행기준. 예측선은 기준주 실측에서 출발합니다.</p></div>' +
+      '<div class="bento b2"><div><div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-chart') + '</span><h3>롤링 검증 · h별 MAE</h3><div class="ph-tools" id="fcVTools"></div></div><div id="fcVViz"></div></div></div>' +
+      '<div><div class="panel"><div class="panel-head"><span class="kpi-ico">' + ico('i-grid') + '</span><h3>방법</h3></div>' + fcMethodHtml(D) + '</div></div></div>' +
+      '<div class="panel timeline" style="margin-top:16px"><div class="panel-head"><span class="kpi-ico">' + ico('i-pulse') + '</span><h3>과거 예측 vs 실제</h3><div class="ph-tools" id="fcHTools"></div></div><div id="fcHViz"></div></div>' +
+      '<div class="panel" style="margin-top:16px"><div class="fc-ai"><span class="kpi-ico">' + ico('i-spark') + '</span><p>AI 해석은 예측값·80% 구간·롤링 검증 지표·기준 모델 비교만 근거로 씁니다(Claude Haiku 5.5).</p>' +
+      '<button class="btn" data-ai="forecast" style="color:#6a4ce2">' + ico('i-spark') + 'AI 예측 해석</button></div></div></section>';
+  }
+
+  function fcKpiHtml(D) {
+    var now = D.now, y0 = now ? fcNum(now.ILI) : null, thr = now ? fcNum(now['유행기준']) : null;
+    var cards = [];
+    cards.push('<div class="kpi"><span class="kpi-top"><span class="kpi-ico">' + ico('i-pulse') + '</span><span class="kpi-label">이번 주 실측 · ' + esc(D.season) + '</span></span>' +
+      '<span class="kpi-row"><span class="kpi-value">' + fmt(y0, 1) + '<small>명/1,000</small></span></span>' +
+      '<span class="kpi-note">유행기준 ' + fmt(thr, 1) + (y0 != null && thr ? ' · 기준의 ' + fmt(y0 / thr, 1) + '배' : '') + '</span></div>');
+    FC_MODELS.forEach(function (m) {
+      var r = fcGet(D, m.key, 1); if (!r) return;
+      var v = fcNum(r['예측값']), lo = fcNum(r['하한']), hi = fcNum(r['상한']);
+      var ch = y0 ? (v - y0) / y0 * 100 : null;
+      cards.push('<div class="kpi"><span class="kpi-top"><span class="kpi-label">' + fcMarkSvg(m) + ' ' + esc(m.key) + ' · 다음 주(h=1, ' + esc(String(r['대상주시작일']).slice(5)) + ')</span></span>' +
+        '<span class="kpi-row"><span class="kpi-value">' + fmt(v, 1) + '<small>명/1,000</small></span></span>' +
+        '<span class="kpi-note">80% 범위 ' + fmt(lo, 1) + '–' + fmt(hi, 1) +
+        (ch != null ? ' · 이번 주 대비 ' + (ch >= 0 ? '+' : '') + fmt(ch, 0) + '%' : '') +
+        (thr ? ' · 유행기준의 ' + fmt(v / thr, 1) + '배' : '') + '</span></div>');
+    });
+    return '<div class="kpis fc-kpis">' + cards.join('') + '</div>';
+  }
+
+  function fcMethodHtml(D) {
+    var keys = ['마지막학습일', '자료범위', 'SARIMAX', 'SARIMAX선택', 'LightGBM', 'LightGBM트리수', '특성', '앙상블', '검증', 'WIS', '기준모델', '코로나', '입력', '생성시각', '소요시간'];
+    var label = { '마지막학습일': '마지막 학습일', '자료범위': '자료 범위', 'SARIMAX선택': 'SARIMAX 선택', 'LightGBM트리수': 'LightGBM 트리 수', '코로나': '코로나19 처리', '기준모델': '기준 모델', '생성시각': '생성 시각', '소요시간': '소요 시간(초)' };
+    return '<dl class="fc-meta">' + keys.filter(function (k) { return D.meta[k] != null; }).map(function (k) {
+      return '<dt>' + esc(label[k] || k) + '</dt><dd>' + esc(D.meta[k]) + '</dd>';
+    }).join('') + '</dl>';
+  }
+
+  function fcDestroy() { Object.keys(fc.charts).forEach(function (k) { fc.charts[k].destroy(); }); fc.charts = {}; }
+  function fcTip() {
+    var surface = cssVar('--surface-1');
+    return { backgroundColor: cssVar('--text-primary'), titleColor: surface, bodyColor: surface, padding: 10, cornerRadius: 10, boxPadding: 4, usePointStyle: true };
+  }
+  function fcLegend(text2) {
+    return { position: 'top', align: 'start', labels: { color: text2, usePointStyle: true, boxWidth: 10, padding: 14, font: { size: 12 },
+      filter: function (l) { return l.text.charAt(0) !== '_'; },
+      generateLabels: function (ch) {
+        return Chart.defaults.plugins.legend.labels.generateLabels(ch).map(function (l) {
+          var ds = ch.data.datasets[l.datasetIndex]; l.pointStyle = ds._legendStyle || 'line'; return l;
+        });
+      } } };
+  }
+
+  function fcToolsHtml() {
+    return '<div class="seg-inline fc-tg" role="group" aria-label="모델 켜고 끄기">' + FC_MODELS.map(function (m) {
+      return '<button data-fcm="' + esc(m.key) + '" aria-pressed="' + !!fc.on[m.key] + '">' + fcMarkSvg(m) + esc(m.key) + '</button>';
+    }).join('') + '</div><button class="btn ghost sm" id="fcTable">' + (fc.table ? ico('i-chart') + '차트' : ico('i-table') + '표') + '</button>';
+  }
+
+  function fcMain(D) {
+    var box = $('#fcViz'); if (!box) return;
+    var recent = D.obs.slice(-FC_RECENT), targets = [1, 2, 3, 4].map(function (h) { var r = fcGet(D, '앙상블', h) || fcGet(D, 'SARIMAX', h); return r ? String(r['대상주시작일']) : null; }).filter(Boolean);
+    if (fc.table) {
+      box.innerHTML = '<div class="table-box" style="max-height:420px"><table><thead><tr><th scope="col">대상주</th><th scope="col">h</th><th scope="col">모델</th><th scope="col">예측값</th><th scope="col">80% 하한</th><th scope="col">80% 상한</th></tr></thead><tbody>' +
+        D.fc.filter(function (r) { return fc.on[r['모델']]; }).map(function (r) {
+          return '<tr><td>' + esc(r['대상주시작일']) + '</td><td>' + esc(r.h) + '</td><td style="text-align:left">' + esc(r['모델']) + '</td><td>' + fmt(fcNum(r['예측값']), 1) + '</td><td>' + fmt(fcNum(r['하한']), 1) + '</td><td>' + fmt(fcNum(r['상한']), 1) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div class="table-box" style="max-height:260px;margin-top:10px"><table><thead><tr><th scope="col">시작일</th><th scope="col">절기·주</th><th scope="col">실측 ILI</th><th scope="col">유행기준</th></tr></thead><tbody>' +
+        recent.slice().reverse().map(function (r) { return '<tr><td>' + esc(r['시작일']) + '</td><td>' + esc(r['절기'] + ' ' + r['주']) + '</td><td>' + fmt(fcNum(r.ILI), 1) + '</td><td>' + fmt(fcNum(r['유행기준']), 1) + '</td></tr>'; }).join('') +
+        '</tbody></table></div>';
+      return;
+    }
+    box.innerHTML = '<div class="chart-box" style="height:340px"><canvas id="fcMainC" role="img" aria-label="최근 실측 ILI와 모델별 1~4주 예측, 80% 예측구간"></canvas></div>';
+    var labels = recent.map(function (r) { return String(r['시작일']); }).concat(targets);
+    var nObs = recent.length, y0 = D.now ? fcNum(D.now.ILI) : null;
+    var text2 = cssVar('--text-secondary'), grid = cssVar('--grid'), surface = cssVar('--surface-1'), c1 = cssVar('--series-1'), crit = cssVar('--critical');
+    var pad = function (arr) { return arr.concat(targets.map(function () { return null; })); };
+    var lastThr = recent.length ? fcNum(recent[recent.length - 1]['유행기준']) : null;
+    var sets = [
+      { label: '실측 ILI', data: pad(recent.map(function (r) { return fcNum(r.ILI); })), borderColor: c1, backgroundColor: c1, borderWidth: 2.4, tension: .25,
+        pointRadius: 2.5, pointHoverRadius: 5, pointHoverBorderColor: surface, fill: false, _legendStyle: 'line' },
+      { label: '유행기준', data: recent.map(function (r) { return fcNum(r['유행기준']); }).concat(targets.map(function () { return lastThr; })), borderColor: crit, backgroundColor: crit,
+        borderWidth: 1.5, borderDash: [6, 4], stepped: true, pointRadius: 0, pointHoverRadius: 0, fill: false, _legendStyle: 'line' }
+    ];
+    FC_MODELS.forEach(function (m) {
+      if (!fc.on[m.key]) return;
+      var col = cssVar(m.color), med = [], lo = [], hi = [];
+      for (var i = 0; i < nObs - 1; i++) { med.push(null); lo.push(null); hi.push(null); }
+      med.push(y0); lo.push(y0); hi.push(y0);
+      [1, 2, 3, 4].forEach(function (h) { var r = fcGet(D, m.key, h); med.push(r ? fcNum(r['예측값']) : null); lo.push(r ? fcNum(r['하한']) : null); hi.push(r ? fcNum(r['상한']) : null); });
+      sets.push({ label: '_' + m.key + ' 하한', data: lo, borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, fill: false, _band: m.key });
+      sets.push({ label: '_' + m.key + ' 상한', data: hi, borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, fill: '-1', backgroundColor: col + '22', _band: m.key });
+      sets.push({ label: m.key + ' 예측', data: med, borderColor: col, backgroundColor: col, borderWidth: 2, borderDash: m.dash, tension: 0,
+        pointStyle: m.point, pointRadius: med.map(function (v, i) { return i < nObs ? 0 : 5; }), pointHoverRadius: 7, pointBorderColor: surface, pointBorderWidth: 1.5,
+        fill: false, _legendStyle: m.point, _model: m.key });
+    });
+    fc.charts.main = new Chart($('#fcMainC'), {
+      type: 'line', data: { labels: labels, datasets: sets },
+      options: { responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+        interaction: { mode: 'index', intersect: false }, layout: { padding: { right: 8 } },
+        scales: {
+          x: { grid: { display: false }, border: { color: grid }, ticks: { color: text2, maxRotation: 0, autoSkip: true, maxTicksLimit: 12, callback: function (v) { return String(this.getLabelForValue(v)).slice(5).replace('-', '.'); } } },
+          y: { beginAtZero: true, grid: { color: grid, drawTicks: false }, border: { display: false }, ticks: { color: text2, padding: 6 },
+            title: { display: true, text: 'ILI (외래 1,000명당)', color: text2, font: { size: 11 } } }
+        },
+        plugins: {
+          legend: fcLegend(text2),
+          tooltip: Object.assign({
+            filter: function (c) { return c.raw != null && !c.dataset._band && !(c.dataset._model && c.dataIndex < nObs); },
+            callbacks: {
+              title: function (items) { var i = items[0].dataIndex; return labels[i] + (i >= nObs ? ' · ' + (i - nObs + 1) + '주 뒤 예측' : ''); },
+              label: function (c) {
+                if (c.dataset._model) { var r = fcGet(D, c.dataset._model, c.dataIndex - nObs + 1); return ' ' + c.dataset._model + ': ' + fmt(c.raw, 1) + (r ? ' (80% ' + fmt(fcNum(r['하한']), 1) + '–' + fmt(fcNum(r['상한']), 1) + ')' : ''); }
+                return ' ' + c.dataset.label + ': ' + fmt(c.raw, 1);
+              } } }, fcTip())
+        } }
+    });
+  }
+
+  function fcValidation(D) {
+    var box = $('#fcVViz'); if (!box) return;
+    var period = D.periods[fc.period];
+    $('#fcVTools').innerHTML = (D.periods.length > 1 ? '<div class="seg-inline" role="group" aria-label="검증 기간">' + D.periods.map(function (p, i) {
+      return '<button data-fcp="' + i + '" aria-pressed="' + (i === fc.period) + '">' + esc(i === 0 ? '전체 ' + p.slice(0, 7) : p.slice(0, 7) + ' (선택 미사용)') + '</button>';
+    }).join('') + '</div>' : '') + '<button class="btn ghost sm" id="fcVTable">' + (fc.vtable ? ico('i-chart') + '차트' : ico('i-table') + '표') + '</button>';
+    var models = FC_MODELS.map(function (m) { return m.key; }).concat(FC_BASE.map(function (b) { return b.key; }));
+    var mini = '<table class="fc-mini"><caption class="fine" style="caption-side:bottom;text-align:left">검증 기간: ' + esc(period) +
+      '. <b style="color:var(--critical)">▲빨간 칸</b> = 같은 h의 단순 기준보다 MAE가 큼, <b style="color:var(--warning)">노란 칸</b> = 80% 구간 적중률이 70% 미만(구간이 너무 좁음).</caption>' +
+      '<thead><tr><th scope="col">모델</th>' + [1, 2, 3, 4].map(function (h) { return '<th scope="col">h' + h + ' MAE</th><th scope="col">h' + h + ' 적중</th>'; }).join('') + '</tr></thead><tbody>' +
+      models.map(function (k) {
+        var isBase = k === '단순기준' || k === '계절단순기준';
+        return '<tr' + (isBase ? ' class="base"' : '') + '><td>' + esc(isBase ? (k === '단순기준' ? '단순 기준' : '계절 단순') : k) + '</td>' + [1, 2, 3, 4].map(function (h) {
+          var r = fcVal(D, k, h, period); if (!r) return '<td>–</td><td>–</td>';
+          var mae = fcNum(r.MAE), base = fcNum(r['기준모델MAE']), cov = fcNum(r['구간적중률']);
+          var worse = !isBase && base != null && mae > base;
+          return '<td class="' + (worse ? 'worse' : '') + '"' + (worse ? ' title="단순 기준 ' + fmt(base, 2) + '보다 나쁨"' : '') + '>' + (worse ? '▲' : '') + fmt(mae, 2) + '</td>' +
+            '<td class="' + (cov != null && cov < 0.7 ? 'under' : '') + '">' + (cov == null ? '–' : fmt(cov * 100, 0) + '%') + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table>';
+    if (fc.vtable) {
+      // 시트에 실제로 있는 열만 보여 준다(검증기간은 위 토글에 있으므로 제외)
+      var cols = D.val.length ? Object.keys(D.val[0]).filter(function (c) { return c !== '검증기간'; }) : [];
+      box.innerHTML = '<div class="table-box" style="max-height:420px"><table><thead><tr>' + cols.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        D.val.filter(function (r) { return r['검증기간'] === period; }).map(function (r) {
+          return '<tr>' + cols.map(function (c) { var v = r[c]; return '<td' + (c === '모델' || c === '기준대비' ? ' style="text-align:left"' : '') + '>' + (c === '구간적중률' && fcNum(v) != null ? fmt(fcNum(v) * 100, 1) + '%' : typeof v === 'number' ? fmt(v, 2) : esc(v == null || v === '' ? '–' : v)) + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
+      return;
+    }
+    box.innerHTML = '<div class="chart-box" style="height:260px"><canvas id="fcValC" role="img" aria-label="예측 기간별 MAE 막대: 세 모델과 단순 기준"></canvas></div>' + mini;
+    var text2 = cssVar('--text-secondary'), grid = cssVar('--grid'), surface = cssVar('--surface-1');
+    var bars = FC_MODELS.map(function (m) { return { key: m.key, color: cssVar(m.color), style: m.point }; }).concat([{ key: '단순기준', color: cssVar('--text-muted'), style: 'rectRounded', label: '단순 기준(이번 주 유지)' }]);
+    fc.charts.val = new Chart($('#fcValC'), {
+      type: 'bar',
+      data: { labels: ['1주 뒤', '2주 뒤', '3주 뒤', '4주 뒤'], datasets: bars.map(function (b) {
+        return { label: b.label || b.key, data: [1, 2, 3, 4].map(function (h) { var r = fcVal(D, b.key, h, period); return r ? fcNum(r.MAE) : null; }),
+          backgroundColor: b.color, borderColor: surface, borderWidth: 0, borderRadius: 4, borderSkipped: 'start', maxBarThickness: 22,
+          categoryPercentage: .78, barPercentage: .9, _legendStyle: b.style === 'circle' ? 'circle' : b.style === 'triangle' ? 'triangle' : 'rect' };
+      }) },
+      options: { responsive: true, maintainAspectRatio: false, animation: { duration: 300 }, interaction: { mode: 'index', intersect: false },
+        scales: { x: { grid: { display: false }, border: { color: grid }, ticks: { color: text2 } },
+          y: { beginAtZero: true, grid: { color: grid, drawTicks: false }, border: { display: false }, ticks: { color: text2, padding: 6 },
+            title: { display: true, text: 'MAE (ILI, 낮을수록 좋음)', color: text2, font: { size: 11 } } } },
+        plugins: { legend: fcLegend(text2),
+          tooltip: Object.assign({ callbacks: { label: function (c) {
+            var base = c.chart.data.datasets[3].data[c.dataIndex];
+            return ' ' + c.dataset.label + ': ' + fmt(c.raw, 2) + (c.datasetIndex < 3 && base != null && c.raw > base ? '  ▲ 단순 기준보다 나쁨' : '');
+          } } }, fcTip()) } }
+    });
+  }
+
+  function fcHistory(D) {
+    var box = $('#fcHViz'); if (!box) return;
+    var h = fc.hh;
+    $('#fcHTools').innerHTML = '<div class="seg-inline" role="group" aria-label="예측 기간">' + [1, 2, 3, 4].map(function (k) {
+      return '<button data-fch="' + k + '" aria-pressed="' + (k === h) + '">' + k + '주 뒤</button>';
+    }).join('') + '</div><button class="btn ghost sm" id="fcHTable">' + (fc.htable ? ico('i-chart') + '차트' : ico('i-table') + '표') + '</button>';
+    var rows = D.hist.filter(function (r) { return Number(r.h) === h; });
+    if (!rows.length) { box.innerHTML = '<p class="fine">D17_예측이력 시트가 없어 과거 예측을 비교할 수 없습니다.</p>'; return; }
+    var dates = []; rows.forEach(function (r) { var t = String(r['대상주시작일']); if (dates.indexOf(t) < 0) dates.push(t); }); dates.sort();
+    var pick = function (model, kind) {
+      var m = {}; rows.forEach(function (r) { if (r['모델'] === model && (!kind || r['구분'] === kind)) m[String(r['대상주시작일'])] = r; }); return m;
+    };
+    var act = {}; rows.forEach(function (r) { var y = fcNum(r['실측']); if (y != null) act[String(r['대상주시작일'])] = y; });
+    var stats = FC_MODELS.concat([{ key: '단순기준' }]).map(function (m) {
+      var e = [], hit = 0, n = 0;
+      rows.forEach(function (r) { if (r['모델'] !== m.key) return; var y = fcNum(r['실측']); if (y == null) return;
+        n++; e.push(Math.abs(y - fcNum(r['예측값']))); if (y >= fcNum(r['하한']) && y <= fcNum(r['상한'])) hit++; });
+      return { key: m.key, n: n, mae: e.length ? e.reduce(function (a, b) { return a + b; }, 0) / e.length : null, cov: n ? hit / n : null };
+    });
+    var live = rows.filter(function (r) { return r['구분'] === '실운영'; }), liveDone = live.filter(function (r) { return fcNum(r['실측']) != null; });
+    var statHtml = '<div class="fc-stats">' + stats.filter(function (s) { return s.n > 0; }).map(function (s) {
+      return '<span>' + esc(s.key === '단순기준' ? '단순 기준' : s.key) + ' · MAE <b>' + fmt(s.mae, 2) + '</b> · 80% 적중 <b>' + (s.cov == null ? '–' : fmt(s.cov * 100, 0) + '%') + '</b> (n=' + s.n + ')</span>';
+    }).join('') + '<span>실운영 예측 ' + Math.round(live.length / FC_MODELS.length) + '개 시점 · 실측 확인 ' + Math.round(liveDone.length / FC_MODELS.length) + '개</span></div>' +
+      '<p class="fine">백테스트 = 롤링 검증에서 각 시점까지의 자료만으로 다시 만든 과거 예측(이 h에서 ' + (function () { var o = {}; rows.forEach(function (r) { if (r['구분'] !== '실운영') o[r['예측기준일']] = 1; }); return Object.keys(o).length; })() + '개 시점), 실운영 = 스크립트가 실제로 낸 예측(▲ 테두리 굵게). 실측이 들어오면 다음 실행 때 채워집니다.</p>';
+    if (fc.htable) {
+      box.innerHTML = '<div class="table-box" style="max-height:420px"><table><thead><tr><th scope="col">대상주</th><th scope="col">구분</th><th scope="col">모델</th><th scope="col">예측기준일</th><th scope="col">예측값</th><th scope="col">80% 구간</th><th scope="col">실측</th><th scope="col">오차</th></tr></thead><tbody>' +
+        rows.slice().sort(function (a, b) { return String(b['대상주시작일']).localeCompare(String(a['대상주시작일'])); }).map(function (r) {
+          var y = fcNum(r['실측']), p = fcNum(r['예측값']);
+          return '<tr><td>' + esc(r['대상주시작일']) + '</td><td>' + esc(r['구분']) + '</td><td style="text-align:left">' + esc(r['모델']) + '</td><td>' + esc(r['예측기준일']) + '</td><td>' + fmt(p, 1) + '</td><td>' + fmt(fcNum(r['하한']), 1) + '–' + fmt(fcNum(r['상한']), 1) + '</td><td>' + fmt(y, 1) + '</td><td>' + (y == null ? '–' : fmt(p - y, 1)) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' + statHtml;
+      return;
+    }
+    box.innerHTML = '<div class="chart-box" style="height:300px"><canvas id="fcHistC" role="img" aria-label="' + h + '주 뒤 예측과 실제 ILI 비교"></canvas></div>' + statHtml;
+    var text2 = cssVar('--text-secondary'), grid = cssVar('--grid'), surface = cssVar('--surface-1'), c1 = cssVar('--series-1');
+    var ens = pick('앙상블'), ensCol = cssVar('--series-5');
+    var sets = [
+      { label: '실측 ILI', data: dates.map(function (d) { return act[d] == null ? null : act[d]; }), borderColor: c1, backgroundColor: c1, borderWidth: 2.4, tension: .25, pointRadius: 0, pointHoverRadius: 5, spanGaps: true, fill: false, _legendStyle: 'line' }
+    ];
+    if (fc.on['앙상블']) {
+      sets.push({ label: '_앙상블 하한', data: dates.map(function (d) { return ens[d] ? fcNum(ens[d]['하한']) : null; }), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, fill: false, _band: 1 });
+      sets.push({ label: '_앙상블 상한', data: dates.map(function (d) { return ens[d] ? fcNum(ens[d]['상한']) : null; }), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, fill: '-1', backgroundColor: ensCol + '22', _band: 1 });
+    }
+    FC_MODELS.forEach(function (m) {
+      if (!fc.on[m.key]) return;
+      var map = pick(m.key), col = cssVar(m.color);
+      sets.push({ label: m.key + ' ' + h + '주 뒤 예측', data: dates.map(function (d) { return map[d] ? fcNum(map[d]['예측값']) : null; }),
+        borderColor: col, backgroundColor: col, borderWidth: 1.8, borderDash: m.dash, tension: .2, spanGaps: false, fill: false,
+        pointStyle: m.point, pointRadius: dates.map(function (d) { return map[d] && map[d]['구분'] === '실운영' ? 5 : 2.5; }),
+        pointBorderWidth: dates.map(function (d) { return map[d] && map[d]['구분'] === '실운영' ? 2.5 : 1; }), pointBorderColor: surface,
+        pointHoverRadius: 6, _legendStyle: m.point, _model: m.key });
+    });
+    if (fc.on['앙상블']) sets.splice(3, 0, { label: '앙상블 80% 구간', data: dates.map(function () { return null; }), backgroundColor: ensCol + '33', borderColor: ensCol + '33', borderWidth: 0, pointRadius: 0, _legendStyle: 'rect', _band: 2 });
+    fc.charts.hist = new Chart($('#fcHistC'), {
+      type: 'line', data: { labels: dates, datasets: sets },
+      options: { responsive: true, maintainAspectRatio: false, animation: { duration: 300 }, interaction: { mode: 'index', intersect: false }, layout: { padding: { right: 8 } },
+        scales: { x: { grid: { display: false }, border: { color: grid }, ticks: { color: text2, maxRotation: 0, autoSkip: true, maxTicksLimit: 10, callback: function (v) { return String(this.getLabelForValue(v)).slice(2, 7).replace('-', '.'); } } },
+          y: { beginAtZero: true, grid: { color: grid, drawTicks: false }, border: { display: false }, ticks: { color: text2, padding: 6 } } },
+        plugins: { legend: fcLegend(text2),
+          tooltip: Object.assign({ filter: function (c) { return c.raw != null && !c.dataset._band; },
+            callbacks: { title: function (items) { return '대상주 ' + dates[items[0].dataIndex] + ' · ' + h + '주 전에 낸 예측'; },
+              label: function (c) {
+                if (c.dataset._model) { var r = pick(c.dataset._model)[dates[c.dataIndex]]; return ' ' + c.dataset._model + ': ' + fmt(c.raw, 1) + (r ? ' (80% ' + fmt(fcNum(r['하한']), 1) + '–' + fmt(fcNum(r['상한']), 1) + ', ' + r['구분'] + ')' : ''); }
+                return ' ' + c.dataset.label + ': ' + fmt(c.raw, 1);
+              } } }, fcTip()) } }
+    });
+  }
+
+  function fcCharts() {
+    fcDestroy();
+    var D = fc.D; if (!D || !$('#fcast')) return;
+    var t = $('#fcTools'); if (t) t.innerHTML = fcToolsHtml();
+    fcMain(D); fcValidation(D); fcHistory(D);
+  }
+  function fcPaint() { fcCharts(); }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fcm],[data-fcp],[data-fch],#fcTable,#fcVTable,#fcHTable'); if (!b) return;
+    if (b.hasAttribute('data-fcm')) {
+      var k = b.getAttribute('data-fcm'), n = FC_MODELS.filter(function (m) { return fc.on[m.key]; }).length;
+      if (fc.on[k] && n === 1) { toast('모델을 하나 이상 켜 두세요'); return; }
+      fc.on[k] = !fc.on[k];
+    } else if (b.hasAttribute('data-fcp')) fc.period = Number(b.getAttribute('data-fcp'));
+    else if (b.hasAttribute('data-fch')) fc.hh = Number(b.getAttribute('data-fch'));
+    else if (b.id === 'fcTable') fc.table = !fc.table;
+    else if (b.id === 'fcVTable') fc.vtable = !fc.vtable;
+    else if (b.id === 'fcHTable') fc.htable = !fc.htable;
+    fcCharts();
+  });
+
   /* ── render ── */
   function groups() {
     var g = {}, order = [];
@@ -458,7 +2205,17 @@ textarea { resize: vertical; min-height: 78px; }
       if (!g[d.category]) { g[d.category] = []; order.push(d.category); }
       g[d.category].push(d);
     });
+    var fi = order.indexOf(FOCUS_CATEGORY);
+    if (fi > 0) { order.splice(fi, 1); order.unshift(FOCUS_CATEGORY); }   // Day17을 맨 앞으로
     return order.map(function (k) { return { name: k, items: g[k] }; });
+  }
+  function kpiHtml(list, cls) {
+    return '<div class="kpis' + (cls ? ' ' + cls : '') + '">' + list.map(function (k) {
+      return '<button class="kpi" data-goto="' + esc(k.id) + '"><span class="kpi-top">' + (k.icon ? '<span class="kpi-ico">' + ico(k.icon) + '</span>' : '') +
+        '<span class="kpi-label">' + esc(k.label) + '</span></span>' +
+        '<span class="kpi-row"><span class="kpi-value">' + k.value + '<small>' + esc(k.unit) + '</small></span>' + (k.spark ? sparkSvg(k.spark) : '') + '</span>' +
+        '<span class="kpi-note">' + k.note + '</span></button>';
+    }).join('') + '</div>';
   }
 
   function render() {
@@ -470,24 +2227,41 @@ textarea { resize: vertical; min-height: 78px; }
     $('#sheetLink').href = d.spreadsheetUrl;
 
     var gs = groups();
-    var nav = '<div class="nav-label">데이터 영역</div><a href="#top" data-target="top">개요 <span class="count">' + d.datasets.length + '</span></a>';
+    var nav = '<div class="nav-label">데이터 영역</div><a href="#top" data-target="top">' + ico('i-grid') + '<span class="nav-name">개요</span><span class="count">' + d.datasets.length + '</span></a>' +
+      '<div class="nav-label" style="margin-top:12px">감시</div>' +
+      (byId('D17_ILI시계열') ? '<a href="#surv" data-target="surv">' + ico('i-pulse') + '<span class="nav-name">ILI 이상탐지</span><span class="count">5</span></a>' : '') +
+      (d.forecast !== undefined ? '<a href="#fcast" data-target="fcast">' + ico('i-trend') + '<span class="nav-name">유행 예측</span><span class="count">' + (d.forecast && !d.forecast.error ? '1~4주' : '없음') + '</span></a>' : '') +
+      (byId('D16_법정감염병월별') ? '<a href="#dsurv" data-target="dsurv">' + ico('i-alert') + '<span class="nav-name">법정감염병 감시</span><span class="count">' + (byId('D16_법정감염병월별').rows.length) + '</span></a>' : '') +
+      '<a href="#map" data-target="map">' + ico('i-grid') + '<span class="nav-name">시도별 지도</span><span class="count">17</span></a>' +
+      '<div class="nav-label" style="margin-top:12px">실습 데이터</div>';
     gs.forEach(function (g, i) {
-      nav += '<a href="#sec-' + i + '" data-target="sec-' + i + '">' + esc(g.name) + ' <span class="count">' + g.items.length + '</span></a>';
+      nav += '<a href="#sec-' + i + '" data-target="sec-' + i + '">' + ico(CAT_ICON[g.name] || 'i-chart') + '<span class="nav-name">' + esc(g.name) + '</span><span class="count">' + g.items.length + '</span></a>';
     });
     $('#nav').innerHTML = nav;
 
-    var html = '<section class="hero" id="top"><div class="eyebrow">SeSAC HEALTHCARE · ' + d.datasets.length + '개 공개 데이터셋</div>' +
-      '<h1>실습 데이터를 한눈에, 인사이트는 Claude로</h1>' +
-      '<p>질병관리청·건보공단·심평원·서울시·FDA 공개 자료를 정리한 결과입니다. 카드마다 AI 인사이트를 만들 수 있습니다.</p>' +
-      '<div class="kpis">' + kpiList().map(function (k) {
-        return '<button class="kpi" data-goto="' + esc(k.id) + '"><span class="kpi-label">' + esc(k.label) + '</span>' +
-          '<span class="kpi-value">' + k.value + '<small>' + esc(k.unit) + '</small></span><span class="kpi-note">' + k.note + '</span></button>';
-      }).join('') + '</div></section>';
+    var checks = alertChecks(), met = checks.filter(function (c) { return c.ok; }).length;
+    var art = '<svg class="hero-art" viewBox="0 0 300 300" aria-hidden="true"><g class="spin" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">' +
+      '<circle cx="150" cy="150" r="70"/><circle cx="150" cy="150" r="30" stroke-width="4"/>' +
+      [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(function (d) {
+        var r = d * Math.PI / 180, x1 = 150 + 70 * Math.cos(r), y1 = 150 + 70 * Math.sin(r), x2 = 150 + 105 * Math.cos(r), y2 = 150 + 105 * Math.sin(r);
+        return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/><circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="9" fill="currentColor"/>';
+      }).join('') + '</g></svg>';
+    var html = '<section class="hero" id="top"><div class="hero-card">' + art + '<div class="eyebrow">DAY 17 · 호흡기 감염병 표본감시 · K-SenS 2026년 37주 + 감염병포털 ILI</div>' +
+      '<h1>인플루엔자 유행, 어디까지 왔나</h1>' +
+      '<p>질병관리청 표본감시의 ILI·검출률·입원(ARI)·중증(SARI)을 한 화면에 모았습니다. 카드를 누르면 원자료로, AI 버튼으로 해석을 만들 수 있습니다.</p>' +
+      (checks.length ? '<div class="checks">' + checks.map(function (c) {
+        return '<span class="check ' + (c.ok ? 'over' : 'under') + '"><span class="mark">' + (c.ok ? '▲ 충족' : '✓ 미충족') + '</span>' + esc(c.text) + '</span>';
+      }).join('') + '<span class="check"><b>유행주의보 조건 ' + met + '/' + checks.length + '</b></span><span id="heroTier"></span></div>' : '<div class="checks"><span id="heroTier"></span></div>') +
+      '</div></section>' + svSectionHtml() + fcSectionHtml() + dsSectionHtml() + mapSectionHtml() + '<section class="section" id="kpis"><div class="section-head"><span class="sec-ico">' + ico('i-virus') + '</span><h2>Day17 핵심 지표</h2><span>K-SenS · 감염병포털 최신 주</span></div>' + kpiHtml(focusKpis(), 'focus') +
+      '<div class="panels">' + meterPanel() + heatPanel() + '</div>' +
+      '<div class="sub-head">그 밖의 실습 데이터 (' + d.datasets.filter(function (x) { return x.category !== FOCUS_CATEGORY; }).length + '개)</div>' +
+      kpiHtml(kpiList(), 'sub') + '</section>';
 
     gs.forEach(function (g, i) {
-      html += '<section class="section" id="sec-' + i + '"><div class="section-head"><h2>' + esc(g.name) + '</h2><span>' + g.items.length + '개</span></div><div class="grid">';
+      html += '<section class="section" id="sec-' + i + '"><div class="section-head"><span class="sec-ico">' + ico(CAT_ICON[g.name] || 'i-chart') + '</span><h2>' + esc(g.name) + '</h2><span>' + g.items.length + '개</span></div><div class="grid">';
       g.items.forEach(function (ds) {
-        var wide = ds.chart === 'line' && ds.rows.length > 30;
+        var wide = (ds.chart === 'line' && ds.rows.length > 30) || ds.chart === 'table';
+        if (ds.chart === 'table' && state.tableMode[ds.id] === undefined) state.tableMode[ds.id] = true;
         html += '<article class="card' + (wide ? ' wide' : '') + '" id="' + slug(ds.id) + '" data-search="' + esc((ds.title + ' ' + ds.category + ' ' + ds.desc + ' ' + ds.columns.join(' ')).toLowerCase()) + '">' +
           '<div class="card-top"><span class="tag day">' + esc(ds.day) + '</span><span class="tag">' + esc(ds.unit) + '</span></div>' +
           '<h3>' + esc(ds.title) + '</h3><p class="desc">' + esc(ds.desc) + '</p>' +
@@ -498,8 +2272,14 @@ textarea { resize: vertical; min-height: 78px; }
       });
       html += '</div></section>';
     });
+    svDestroy();
+    fcDestroy();
     $('#content').innerHTML = html;
     renderAllCharts();
+    svPaint();
+    fcPaint();
+    dsPaint();
+    mapPaint();
     fillScope();
     applySearch();
   }
@@ -539,7 +2319,7 @@ textarea { resize: vertical; min-height: 78px; }
       var base = { label: y, data: col(ds, y).map(function (v) { return typeof v === 'number' ? v : null; }) };
       if (isLine) {
         return Object.assign(base, {
-          borderColor: c, backgroundColor: c, borderWidth: 2, tension: .3, spanGaps: false,
+          borderColor: c, backgroundColor: c, borderWidth: 2, tension: .3, spanGaps: true,
           pointRadius: 0, pointHoverRadius: 5, pointHoverBorderWidth: 2, pointHoverBorderColor: surface,
           fill: ys.length === 1 ? { target: 'origin', above: c + '1f' } : false
         });
@@ -557,6 +2337,7 @@ textarea { resize: vertical; min-height: 78px; }
     state.charts[ds.id] = new Chart(el.querySelector('canvas'), {
       type: isLine ? 'line' : 'bar',
       data: { labels: labels, datasets: datasets },
+      plugins: [thresholdPlugin],
       options: {
         indexAxis: isH ? 'y' : 'x',
         responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
@@ -564,6 +2345,7 @@ textarea { resize: vertical; min-height: 78px; }
         layout: { padding: { top: 4, right: 8 } },
         scales: isH ? { x: valueAxis, y: catAxis } : { x: catAxis, y: valueAxis },
         plugins: {
+          thresh: { lines: isH ? [] : (THRESH[ds.id] || []), line: cssVar('--critical'), text: text2, bg: surface },
           legend: { display: ys.length > 1, position: 'top', align: 'start',
             labels: { color: text2, usePointStyle: true, pointStyle: isLine ? 'line' : 'rectRounded', boxWidth: 10, padding: 14, font: { size: 12 } } },
           tooltip: {
@@ -581,7 +2363,8 @@ textarea { resize: vertical; min-height: 78px; }
     var q = ($('#q').value || '').trim().toLowerCase();
     $$('.card').forEach(function (c) { c.style.display = !q || c.getAttribute('data-search').indexOf(q) >= 0 ? '' : 'none'; });
     $$('.section').forEach(function (s) {
-      var any = $$('.card', s).some(function (c) { return c.style.display !== 'none'; });
+      var cards = $$('.card', s);
+      var any = !cards.length ? !q : cards.some(function (c) { return c.style.display !== 'none'; });
       s.style.display = any ? '' : 'none';
     });
   }
@@ -625,7 +2408,8 @@ textarea { resize: vertical; min-height: 78px; }
 
   /* ── AI studio ── */
   var SUGGEST = {
-    ALL: ['여러 데이터를 연결하면 보건소가 올겨울 무엇을 준비해야 하나요?', '지역 간 의료 접근성 격차가 가장 두드러진 지표는?', '데이터 해석 시 주의해야 할 한계는?'],
+    ALL: ['이상탐지 엔진 결과로 보면 지금 유행은 어느 단계이고 무엇을 해야 하나요?', 'ILI·검출률·입원 지표로 보면 지금 유행은 어느 단계인가요?', '연령별 ILI와 중증 입원을 보면 어디부터 대응해야 하나요?', '여러 데이터를 연결하면 보건소가 올겨울 무엇을 준비해야 하나요?', '지역 간 의료 접근성 격차가 가장 두드러진 지표는?', '데이터 해석 시 주의해야 할 한계는?'],
+    forecast: ['다음 주 ILI 예측값과 80% 구간, 그 불확실성은?', '어떤 모델이 단순 기준보다 나은가요? 나쁜 h나 구간이 있나요?', '유행기에 예측 오차가 커지는 정도와 해석 시 주의점은?'],
     'D16_ILI주별': ['올겨울 유행이 예년과 어떻게 다른가요?', '정점은 언제쯤으로 예상할 수 있나요?'],
     'D16_감염병Top12': ['전년 대비 증가가 빠른 감염병은?', '백일해 감소의 의미는?'],
     'D16_감염병월별Top5': ['계절성이 뚜렷한 감염병은?', 'CRE 증가 추세를 어떻게 봐야 하나요?'],
@@ -633,11 +2417,24 @@ textarea { resize: vertical; min-height: 78px; }
     'D02_서울구별고혈압이용률': ['강북권과 강남권 차이를 어떻게 해석할까요?'],
     'D12_시도별의료자원': ['의료기관 대비 약국 수의 지역 차이는?'],
     'D13_구별의료서비스': ['야간응급실이 부족한 구는 어디인가요?'],
-    'D11_서울대기질': ['대기질이 나쁜 권역이 있나요?']
+    'D11_서울대기질': ['대기질이 나쁜 권역이 있나요?'],
+    'D17_ILI10절기': ['올해 유행 시작이 과거 10개 절기와 비교해 얼마나 이른가요?', '코로나19 시기(2020-22) 비유행이 시사하는 점은?'],
+    'D17_ILI시계열': ['CUSUM·EARS·MEM 중 올해 유행을 가장 먼저 잡은 방법은?', 'STL 잔차로 본 비정상 유행 시기는 언제인가요?'],
+    'D16_법정감염병월별': ['이번 달 경보·주의 판정을 받은 감염병과 그 근거는?', '전년보다 빠르게 늘고 있는 감염병은?'],
+    'D16_시도별감염병': ['쯔쯔가무시증 발생률이 높은 시도의 공통점은?', '수두·성홍열의 지역 차이를 어떻게 해석할까요?'],
+    'D17_ILI절기최고치': ['최고치가 높았던 절기의 공통점은?'],
+    'D17_ILI연령별': ['어느 연령층에서 먼저, 가장 크게 늘었나요?', '학교 대상 대응이 필요한 근거는?'],
+    'D17_검출률추이': ['검출률 5% 기준으로 보면 유행주의보 조건은 언제 충족됐나요?', '의원급과 검사기관 검출률 차이를 어떻게 해석하나요?'],
+    'D17_바이러스검출률': ['전년 같은 주와 비교해 주된 바이러스가 어떻게 바뀌었나요?'],
+    'D17_ARI입원': ['입원 증가가 ILI 증가를 얼마나 따라가나요?'],
+    'D17_ARI입원_병원체': ['코로나19와 인플루엔자 입원 비중이 전년과 어떻게 달라졌나요?'],
+    'D17_SARI입원': ['중증 입원과 인플루엔자 양성률의 관계는?', '의료기관 병상 대비가 필요한 시점은?'],
+    'D17_SARI_병원체': ['중증 환자에서 인플루엔자 비중이 커진 의미는?']
   };
 
   function fillScope() {
-    var opts = '<option value="ALL">전체 데이터 브리핑 (' + state.data.datasets.length + '개 표)</option>';
+    var opts = '<option value="ALL">전체 데이터 브리핑 (' + state.data.datasets.length + '개 표)</option>' +
+      (state.data.forecast && !state.data.forecast.error ? '<option value="forecast">유행 예측 · ILI 1~4주 (SARIMAX·LightGBM·앙상블)</option>' : '');
     groups().forEach(function (g) {
       opts += '<optgroup label="' + esc(g.name) + '">' + g.items.map(function (d) {
         return '<option value="' + esc(d.id) + '">' + esc(d.day + ' · ' + d.title) + '</option>';
@@ -692,7 +2489,8 @@ textarea { resize: vertical; min-height: 78px; }
       '<div class="skeleton"><div class="sk tall"></div><div class="sk"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:65%"></div></div>';
     var timer = setInterval(function () { stage = Math.min(stage + 1, STAGES.length - 1); var s = $('#stage'); if (s) s.textContent = STAGES[stage]; }, 6000);
 
-    run('generateInsight', [{ scope: $('#scopeSel').value, lens: state.lens, question: $('#question').value, deep: $('#deep').checked }])
+    var scope = $('#scopeSel').value;
+    run('generateInsight', [{ scope: scope, lens: state.lens, question: $('#question').value, deep: $('#deep').checked, context: scope === 'forecast' ? '' : [svContext(), disContext()].filter(String).join('\n\n') }])
       .then(function (r) { renderInsight(r); loadHistory(); })
       .catch(function (e) { $('#result').innerHTML = '<div class="error">' + esc(e.message || e) + '</div>'; })
       .then(function () { clearInterval(timer); state.busy = false; btn.disabled = false; });

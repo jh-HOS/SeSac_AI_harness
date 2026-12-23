@@ -3,7 +3,7 @@
  *
  * 데이터: 스프레드시트 "appsscripts_test"
  *   - _catalog            : 데이터셋 목록(시트명, 실습일, 분류, 제목, 차트종류, x열, y열, 단위, 설명, 출처)
- *   - D01_… ~ D16_…       : 실습별 집계 표 (첫 행 = 머리글)
+ *   - D01_… ~ D17_…       : 실습별 집계 표 (첫 행 = 머리글)
  *   - AI_인사이트_로그      : Claude가 만든 인사이트 기록
  *
  * AI: Anthropic Messages API (UrlFetchApp 직접 호출, Apps Script에는 공식 SDK가 없음)
@@ -18,8 +18,12 @@ const CONFIG = {
   API_VERSION: '2026-10-21',
   MODEL: 'claude-haiku-5-5',   // 인사이트는 Claude Haiku 5.5로만 답한다 (다른 모델로 넘기는 fallbacks 없음)
   MAX_TOKENS: 16000,
-  DATA_CACHE_KEY: 'dashboard_data_v2',
-  DATA_CACHE_SEC: 600,       // 대시보드 데이터 10분 캐시
+  DATA_CACHE_KEY: 'dashboard_data_v5',
+  // ILI 1~4주 예측: Python(scripts/forecast_ili.py)이 이 스프레드시트에 쓴 결과를 읽기만 한다
+  FORECAST_SPREADSHEET_ID: '1BdDc54Kplm3M3XCytWwzTxFxjdwbRhToXf9gBHpWqoo',
+  FORECAST_SHEETS: { forecast: 'D17_예측', validation: 'D17_예측검증', history: 'D17_예측이력', meta: 'D17_예측메타', observed: 'D16_독감감시' },
+  FORECAST_OBS_WEEKS: 60,
+  DATA_CACHE_SEC: 600,       // 대시보드 데이터 10분 캐시 (라이브 확인이 바뀐 내용을 먼저 반영)
   INSIGHT_CACHE_SEC: 21600,  // 같은 질문의 인사이트 6시간 캐시
   KEY_PROPERTY_NAMES: ['ANTHROPIC_API_KEY', 'CLAUDE_API_KEY', 'ANTHROPIC_KEY', 'API_KEY', 'anthropic_api_key']
 };
@@ -91,27 +95,92 @@ function buildDashboardData_() {
     };
   }).filter(Boolean);
 
+  const forecast = buildForecast_();
   return {
+    version: hash_(JSON.stringify([datasets, forecast])).slice(0, 16),   // 시트 내용 지문: 라이브 갱신 때 바뀜 확인용
     spreadsheetName: ss.getName(),
     spreadsheetUrl: ss.getUrl(),
     updatedAt: Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm'),
     model: CONFIG.MODEL,
     apiReady: !!findApiKey_(),
-    datasets: datasets
+    datasets: datasets,
+    forecast: forecast
   };
+}
+
+/**
+ * 예측 시트 묶음. D17_예측이 없으면 null(화면은 안내 문구), 읽기 오류는 {error}로 돌려준다.
+ * 계산은 하지 않고 Python이 쓴 값을 그대로 넘긴다.
+ */
+function buildForecast_() {
+  try {
+    const ss = SpreadsheetApp.openById(CONFIG.FORECAST_SPREADSHEET_ID);
+    const S = CONFIG.FORECAST_SHEETS;
+    const read = function (name) { const sh = ss.getSheetByName(name); return sh ? readTable_(sh) : null; };
+    const fc = read(S.forecast);
+    if (!fc || !fc.rows.length) return null;
+    const obs = read(S.observed);
+    let observed = null;
+    if (obs) {
+      const keep = ['절기', '주', '시작일', '유행기준', 'ILI'];
+      const ix = keep.map(function (c) { return obs.columns.indexOf(c); });
+      observed = {
+        columns: keep,
+        rows: obs.rows.slice(-CONFIG.FORECAST_OBS_WEEKS).map(function (r) { return ix.map(function (i) { return i < 0 ? null : r[i]; }); })
+      };
+    }
+    return {
+      forecast: fc,
+      validation: read(S.validation),
+      history: read(S.history),
+      meta: read(S.meta),
+      observed: observed,
+      sheetUrl: ss.getUrl()
+    };
+  } catch (e) {
+    return { error: String(e && e.message || e) };
+  }
+}
+
+/** 캐시 한 칸은 100KB까지라 큰 JSON은 90,000자씩 나눠 저장한다. */
+function cachePutChunked_(key, json, sec) {
+  const cache = CacheService.getScriptCache(), parts = {}, size = 90000;
+  const n = Math.ceil(json.length / size);
+  for (let i = 0; i < n; i++) parts[key + '_' + i] = json.slice(i * size, (i + 1) * size);
+  parts[key] = String(n);
+  cache.putAll(parts, sec);
+}
+function cacheGetChunked_(key) {
+  const cache = CacheService.getScriptCache(), n = Number(cache.get(key));
+  if (!n) return null;
+  const keys = []; for (let i = 0; i < n; i++) keys.push(key + '_' + i);
+  const got = cache.getAll(keys);
+  let out = '';
+  for (let i = 0; i < n; i++) { if (got[keys[i]] == null) return null; out += got[keys[i]]; }
+  return out;
 }
 
 /** 프런트엔드에서 호출: 전체 대시보드 데이터 */
 function getDashboardData(forceRefresh) {
-  const cache = CacheService.getScriptCache();
   if (!forceRefresh) {
-    const hit = cache.get(CONFIG.DATA_CACHE_KEY);
+    const hit = cacheGetChunked_(CONFIG.DATA_CACHE_KEY);
     if (hit) return JSON.parse(hit);
   }
   const data = buildDashboardData_();
-  const json = JSON.stringify(data);
-  if (json.length < 95000) cache.put(CONFIG.DATA_CACHE_KEY, json, CONFIG.DATA_CACHE_SEC);
+  cachePutChunked_(CONFIG.DATA_CACHE_KEY, JSON.stringify(data), CONFIG.DATA_CACHE_SEC);
   return data;
+}
+
+/**
+ * 프런트엔드에서 주기적으로 호출: 시트를 다시 읽어 지문이 바뀌었으면 새 데이터를, 같으면 지문만 돌려준다.
+ * 시트(데이터베이스)를 누가 고치거나 노트북이 새 행을 넣으면 열려 있는 대시보드가 1분 안에 따라온다.
+ */
+function liveCheck(clientVersion) {
+  const data = buildDashboardData_();
+  const checkedAt = Utilities.formatDate(new Date(), 'Asia/Seoul', 'HH:mm:ss');
+  if (data.version === clientVersion) return { changed: false, version: data.version, checkedAt: checkedAt };
+  cachePutChunked_(CONFIG.DATA_CACHE_KEY, JSON.stringify(data), CONFIG.DATA_CACHE_SEC);
+  return { changed: true, version: data.version, checkedAt: checkedAt, data: data };
 }
 
 /* ───────────────────────── Claude 인사이트 ───────────────────────── */
@@ -155,8 +224,37 @@ const SYSTEM_PROMPT = [
   '- 계산한 값(증감률, 배수 등)은 어떤 두 값으로 계산했는지 알 수 있게 씁니다.',
   '- 표마다 기준 시점·범위가 다르므로(예: 2026년 누적은 11월까지, 대기질은 한 시점 측정) 비교의 한계를 data_caveats에 밝힙니다.',
   '- 인과관계를 단정하지 말고, 상관·가능성 수준으로 표현합니다.',
+  '- 호흡기 표본감시(D17_) 해석 기준: 2026-2027 절기 인플루엔자 유행기준은 ILI 12.9명(외래 1,000명당)이며, 2026-2027 지침은 유행주의보 조건에 의원급 검출률 5% 이상을 추가했습니다. K-SenS 주간 표는 2026년 37주(9.6~9.12) 기준 잠정통계입니다.',
+  '- 이상탐지 해석 기준: 대시보드는 D17_ILI시계열(2017-09~2026-12, 484주)에 유행기준선(비유행기 평균+2SD, 현 절기는 공식값), MEM(이동유행법: 유행 기준과 강도 4단계), CUSUM(k=0.5, h=4), EARS C1·C2·C3, STL 잔차(사후 분석)를 적용합니다. 사용자 메시지에 [이상탐지 엔진 결과]가 있으면 그 수치를 근거로 쓰되, 성능 평가는 같은 자료로 조정한 표본 내 결과이고 STL은 미래 자료를 쓰는 사후 분해라는 점을 밝힙니다.',
+  '- 법정감염병(D16_법정감염병월별, 67종 2025-01~2026-11)은 대시보드가 사건 기반(1급·희귀 질병 발생)·역사적 한계(전년 같은 달 ±1개월 평균+2SD)·준포아송 상한(과산포 보정)·CUSUM·연간 누적 속도로 월별 이상을 판정합니다. 비교 기준이 1년치뿐이라 신호는 확인이 필요한 후보로 다룹니다.',
+  '- ILI 1~4주 예측(D17_예측·D17_예측검증)을 다룰 때: 예측값은 반드시 80% 예측구간과 함께 쓰고, 같은 h의 롤링 검증 성능(MAE·WIS·구간적중률)을 나란히 밝힙니다.',
+  '- 예측 모델이 기준 모델(이번 주 값 유지·52주 전 값)보다 MAE가 나쁜 h나 기간(유행기·비유행기)이 있으면 숨기지 말고 그대로 적습니다. 앙상블이 단일 모델보다 나쁜 경우도 마찬가지입니다.',
+  '- 예측을 확정된 사실처럼 쓰지 않습니다("~할 것이다" 대신 "모델은 ~로 예측하며 80% 구간은 ~"). 공식 판단은 질병관리청 발표를 따른다는 점을 data_caveats에 넣습니다.',
   '- 개인을 식별하거나 진단·처방을 하지 않습니다.'
 ].join('\n');
+
+/**
+ * 주제별 분석 자료 텍스트. 'forecast'는 예측값·구간·검증 지표·기준 모델 비교만 넣는다.
+ * 그 밖의 주제는 데이터셋 표(CSV)를 그대로 넣는다.
+ */
+function buildContext_(topic, data, targets) {
+  if (topic !== 'forecast') {
+    return '# 분석 대상 데이터 (' + targets.length + '개 표)\n\n' + targets.map(datasetBlock_).join('\n\n');
+  }
+  const F = data.forecast;
+  if (!F || F.error || !F.forecast) throw new Error('예측 시트(D17_예측)가 없어 예측 인사이트를 만들 수 없습니다. scripts/forecast_ili.py 를 먼저 실행하세요.');
+  const csv = function (t) { return t ? toCsv_(t) : '(시트 없음)'; };
+  let base = '';
+  if (F.observed && F.observed.rows.length) {
+    const last = F.observed.rows[F.observed.rows.length - 1], c = F.observed.columns;
+    base = '- 예측 기준주 실측: ' + last[c.indexOf('시작일')] + ' (' + last[c.indexOf('절기')] + ' ' + last[c.indexOf('주')] + '주) ILI ' +
+      last[c.indexOf('ILI')] + '명/외래 1,000명, 해당 절기 유행기준 ' + last[c.indexOf('유행기준')] + ' (최신 주는 잠정치일 수 있음)\n';
+  }
+  return '# ILI 1~4주 예측 (D17_예측) — SARIMAX · LightGBM · 앙상블, 80% 예측구간\n' + base +
+    '```csv\n' + csv(F.forecast) + '\n```\n\n' +
+    '# 롤링 검증 (D17_예측검증) — 2022-23 절기부터 매주 예측 시점 이동, 기준모델MAE=이번 주 값 유지, 계절기준MAE=52주 전 값\n' +
+    '```csv\n' + csv(F.validation) + '\n```';
+}
 
 const INSIGHT_SCHEMA = {
   type: 'object',
@@ -205,8 +303,8 @@ function hash_(s) {
 
 /**
  * 프런트엔드에서 호출: 인사이트 생성
- * @param {{scope:string, lens:string, question:string, deep:boolean, noCache:boolean}} req
- *   scope = 'ALL' 또는 데이터셋 id
+ * @param {{scope:string, lens:string, question:string, deep:boolean, noCache:boolean, context:string}} req
+ *   scope = 'ALL' 또는 데이터셋 id, context = 브라우저 이상탐지 엔진이 계산한 요약(선택, 7000자까지)
  */
 function generateInsight(req) {
   req = req || {};
@@ -217,25 +315,29 @@ function generateInsight(req) {
 
   const data = getDashboardData(false);
   const scope = req.scope || 'ALL';
-  const targets = scope === 'ALL' ? data.datasets : data.datasets.filter(function (d) { return d.id === scope; });
-  if (!targets.length) throw new Error('데이터셋을 찾을 수 없습니다: ' + scope);
+  const isForecast = scope === 'forecast';
+  const targets = isForecast ? [] : scope === 'ALL' ? data.datasets : data.datasets.filter(function (d) { return d.id === scope; });
+  if (!isForecast && !targets.length) throw new Error('데이터셋을 찾을 수 없습니다: ' + scope);
 
   const lensKey = LENSES[req.lens] ? req.lens : 'summary';
   const question = String(req.question || '').slice(0, 1500).trim();
   const effort = req.deep ? 'high' : 'medium';
+  const context = isForecast ? '' : String(req.context || '').slice(0, 7000).trim();
 
-  const cacheKey = 'ins_' + hash_([CONFIG.MODEL, scope, lensKey, question, effort, data.updatedAt.slice(0, 10)].join('|'));
+  const cacheKey = 'ins_' + hash_([CONFIG.MODEL, scope, lensKey, question, effort, context, data.updatedAt.slice(0, 10)].join('|'));
   const cache = CacheService.getScriptCache();
   if (!req.noCache) {
     const hit = cache.get(cacheKey);
     if (hit) { const o = JSON.parse(hit); o.cached = true; return o; }
   }
 
-  const dataText = '# 분석 대상 데이터 (' + targets.length + '개 표)\n\n' + targets.map(datasetBlock_).join('\n\n');
+  const dataText = buildContext_(isForecast ? 'forecast' : 'datasets', data, targets);
   const userText = [
     '분석 관점: ' + LENSES[lensKey],
     question ? '사용자 질문: ' + question : '사용자 질문: (없음) 분석 관점에 맞춰 가장 가치 있는 인사이트를 정리하세요.',
-    scope === 'ALL' ? '여러 실습 데이터를 가로질러 연결되는 시사점이 있으면 함께 제시하세요.' : ''
+    scope === 'ALL' ? '여러 실습 데이터를 가로질러 연결되는 시사점이 있으면 함께 제시하세요.' :
+      isForecast ? '예측값은 80% 구간과 함께, 같은 h의 검증 성능과 기준 모델 비교를 함께 설명하세요. key_findings의 dataset에는 D17_예측 또는 D17_예측검증을 쓰세요.' : '',
+    context ? '\n[이상탐지 엔진 결과 · 대시보드가 실제 ILI 자료로 계산]\n' + context : ''
   ].join('\n');
 
   const body = {
@@ -281,7 +383,7 @@ function generateInsight(req) {
   const result = {
     insight: insight,
     scope: scope,
-    scopeTitle: scope === 'ALL' ? '전체 데이터 브리핑' : targets[0].title,
+    scopeTitle: scope === 'ALL' ? '전체 데이터 브리핑' : isForecast ? 'ILI 1~4주 예측' : targets[0].title,
     lens: lensKey,
     question: question,
     model: json.model,

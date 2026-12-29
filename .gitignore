@@ -29,3 +29,5 @@ data/raw/
 credentials.json
 authorized_user.json
 *client_secret*.json
+data/synthetic/knhanes/hn25_synth.csv
+days/day21/original/plan_check_last.tmp

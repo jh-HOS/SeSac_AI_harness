@@ -25,6 +25,10 @@ const CONFIG = {
   FORECAST_OBS_WEEKS: 60,
   DATA_CACHE_SEC: 600,       // 대시보드 데이터 10분 캐시 (라이브 확인이 바뀐 내용을 먼저 반영)
   INSIGHT_CACHE_SEC: 21600,  // 같은 질문의 인사이트 6시간 캐시
+  // 2025 지역사회건강조사(Day19): scripts/build_chs_sheet.py 가 쓴 탭. _catalog 에 넣지 않고 CHS 섹션이 따로 읽는다
+  CHS_SHEETS: { meta: 'D19_CHS_지표', sido: 'D19_CHS_시도', sgg: 'D19_CHS_시군구' },
+  CHS_CACHE_KEY: 'chs_v1',
+  CHS_CACHE_SEC: 21600,      // 연 1회 공개 자료라 6시간 캐시
   KEY_PROPERTY_NAMES: ['ANTHROPIC_API_KEY', 'CLAUDE_API_KEY', 'ANTHROPIC_KEY', 'API_KEY', 'anthropic_api_key']
 };
 
@@ -142,9 +146,9 @@ function buildForecast_() {
   }
 }
 
-/** 캐시 한 칸은 100KB까지라 큰 JSON은 90,000자씩 나눠 저장한다. */
+/** 캐시 한 칸은 100KB까지라 큰 JSON은 나눠 저장한다. 한글은 UTF-8로 한 글자 3바이트라 30,000자(≤90KB)씩 자른다. */
 function cachePutChunked_(key, json, sec) {
-  const cache = CacheService.getScriptCache(), parts = {}, size = 90000;
+  const cache = CacheService.getScriptCache(), parts = {}, size = 30000;
   const n = Math.ceil(json.length / size);
   for (let i = 0; i < n; i++) parts[key + '_' + i] = json.slice(i * size, (i + 1) * size);
   parts[key] = String(n);
@@ -181,6 +185,126 @@ function liveCheck(clientVersion) {
   if (data.version === clientVersion) return { changed: false, version: data.version, checkedAt: checkedAt };
   cachePutChunked_(CONFIG.DATA_CACHE_KEY, JSON.stringify(data), CONFIG.DATA_CACHE_SEC);
   return { changed: true, version: data.version, checkedAt: checkedAt, data: data };
+}
+
+/* ───────────────────────── 지역사회건강조사 2025 (Day19) ───────────────────────── */
+
+/** 숫자만 남긴다 (빈 칸·글자는 null). */
+function chsNum_(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
+
+/** 변화 비교의 기준 해: 2019(코로나19 이전)를 쓰고, 그 해 값이 없으면 2018 → 2020 순. 위치(years 기준 인덱스)를 돌려준다. */
+const CHS_BASE_IDX = [11, 10, 12];
+function chsBaseIdx_(arr) {
+  for (let i = 0; i < CHS_BASE_IDX.length; i++) if (arr[CHS_BASE_IDX[i]] != null) return CHS_BASE_IDX[i];
+  return -1;
+}
+
+/**
+ * D19_CHS_* 세 탭을 읽어
+ *   index  : 지표 정보 + 2025(·2019) 단면 — 프로필·순위·지도·산점도·히트맵용 (처음 한 번)
+ *   trends : 지표별 2008~2025 추이 — 지표를 고를 때 하나씩
+ * 으로 나눠 캐시한다. 값은 시트(=원본 부록표)에 있는 그대로이며 여기서 계산하지 않는다.
+ */
+function buildChs_() {
+  const ss = getSpreadsheet_();
+  const read = function (name) {
+    const sh = ss.getSheetByName(name);
+    if (!sh) throw new Error(name + ' 탭이 없습니다. scripts/build_chs_sheet.py --upload 를 먼저 실행하세요.');
+    const v = sh.getDataRange().getValues();
+    return { head: v[0].map(String), rows: v.slice(1) };
+  };
+  const M = read(CONFIG.CHS_SHEETS.meta), S = read(CONFIG.CHS_SHEETS.sido), G = read(CONFIG.CHS_SHEETS.sgg);
+  const ix = function (T) { const o = {}; T.head.forEach(function (h, i) { o[h] = i; }); return o; };
+  const m = ix(M), s = ix(S), g = ix(G);
+  const years = []; for (let y = 2008; y <= 2025; y++) years.push(y);
+
+  const meta = M.rows.filter(function (r) { return r[m['번호']] !== ''; }).map(function (r) {
+    return { no: Number(r[m['번호']]), domain: r[m['영역']], name: r[m['지표']], def: r[m['정의']], num: r[m['분자']], den: r[m['분모']],
+      unit: r[m['단위']], note: r[m['비고']], dir: Number(r[m['방향']]) || 0, sgg: r[m['시군구자료']] === 'Y' };
+  });
+
+  const sidoIdx = [], sggIdx = [], trends = {};
+  const tr = function (no) { return trends[no] || (trends[no] = { sido: [], sgg: [] }); };
+  S.rows.forEach(function (r) {
+    const no = Number(r[s['지표번호']]); if (!no) return;
+    const v = years.map(function (y) { return chsNum_(r[s['값' + y]]); });
+    const se = years.map(function (y) { return chsNum_(r[s['SE' + y]]); });
+    // [번호, 시도, 집단, 2025값, 2025SE, CI하한, CI상한, 기준해값, 기준해SE, 기준해]
+    const b = chsBaseIdx_(v);
+    sidoIdx.push([no, r[s['시도']], r[s['집단']], v[17], se[17], chsNum_(r[s['CI하한2025']]), chsNum_(r[s['CI상한2025']]),
+      b < 0 ? null : v[b], b < 0 ? null : se[b], b < 0 ? null : years[b]]);
+    tr(no).sido.push([r[s['시도']], r[s['집단']], v, se]);
+  });
+  G.rows.forEach(function (r) {
+    const no = Number(r[g['지표번호']]); if (!no) return;
+    const c = years.map(function (y) { return chsNum_(r[g['조율' + y]]); });
+    const st = years.map(function (y) { return chsNum_(r[g['표준화' + y]]); });
+    // [번호, 키, 시도, 시군구, 구분, 조율, 조율SE, 표준화, 표준화SE, N, 변동계수, 기준해조율, 기준해표준화, 기준해]
+    const b = chsBaseIdx_(st), bc = chsBaseIdx_(c);
+    sggIdx.push([no, r[g['키']], r[g['시도']], r[g['시군구']], r[g['구분']], c[17], chsNum_(r[g['조율SE2025']]), st[17], chsNum_(r[g['표준화SE2025']]),
+      chsNum_(r[g['N2025']]), String(r[g['변동계수2025']] || ''), bc < 0 ? null : c[bc], b < 0 ? null : st[b], b < 0 ? null : years[b], bc < 0 ? null : years[bc]]);
+    tr(no).sgg.push([r[g['키']], r[g['구분']], c, st]);
+  });
+  const index = { years: years, meta: meta, sido: sidoIdx, sgg: sggIdx,
+    source: '질병관리청 「2025 지역건강통계 한눈에 보기」 부록표 (2026-02-25 공개, 공공누리 출처표시)',
+    builtAt: Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm') };
+  return { index: index, trends: trends };
+}
+
+/** 시트를 읽어 index·trends 를 만들고 캐시에 넣는다. 캐시 쓰기가 실패해도 만든 값은 그대로 돌려준다. */
+function chsRebuild_() {
+  const b = buildChs_();
+  try {
+    cachePutChunked_(CONFIG.CHS_CACHE_KEY + '_idx', JSON.stringify(b.index), CONFIG.CHS_CACHE_SEC);
+    Object.keys(b.trends).forEach(function (no) {
+      cachePutChunked_(CONFIG.CHS_CACHE_KEY + '_t' + no, JSON.stringify(b.trends[no]), CONFIG.CHS_CACHE_SEC);
+    });
+  } catch (e) { console.warn('CHS 캐시 저장 실패: ' + e); }
+  return b;
+}
+
+/** 프런트엔드에서 호출: CHS 지표 정보와 2025 단면 */
+function getChsIndex(force) {
+  if (!force) {
+    const hit = cacheGetChunked_(CONFIG.CHS_CACHE_KEY + '_idx');
+    if (hit) return JSON.parse(hit);
+  }
+  return chsRebuild_().index;
+}
+
+/** 프런트엔드에서 호출: 지표 하나의 2008~2025 추이 (시도·시군구) */
+function getChsTrend(no) {
+  no = Number(no);
+  const hit = cacheGetChunked_(CONFIG.CHS_CACHE_KEY + '_t' + no);
+  if (hit) return JSON.parse(hit);
+  const b = chsRebuild_();
+  return b.trends[no] || { sido: [], sgg: [] };
+}
+
+/** AI 인사이트용: 지표별 17개 시도 2025 표준화율 표 + 시군구 분포 요약 (CSV) */
+function buildChsContext_() {
+  const I = getChsIndex(false);
+  const sidoNames = [];
+  I.sido.forEach(function (r) { if (sidoNames.indexOf(r[1]) < 0) sidoNames.push(r[1]); });
+  const med = function (a) { const b = a.slice().sort(function (x, y) { return x - y; }); const n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : null; };
+  const r1 = function (x) { return x == null ? '' : Math.round(x * 10) / 10; };
+  const lines = ['번호,영역,지표,방향(+1좋음/-1나쁨/0중립),분모,' + sidoNames.join(',') + ',시도중앙값2025,시도중앙값_기준해,기준해,시군구수,시군구중앙값,시군구최저(이름),시군구최고(이름)'];
+  I.meta.forEach(function (mt) {
+    const std = {}, std19 = {}, bys = {};
+    I.sido.forEach(function (r) { if (r[0] === mt.no && r[2] === '표준화') { std[r[1]] = r[3]; std19[r[1]] = r[7]; if (r[9]) bys[r[9]] = 1; } });
+    const by = Object.keys(bys).join('/');   // 시도마다 기준해가 다르면 모두 적는다
+    const vals = sidoNames.map(function (n) { return std[n]; });
+    const leaf = I.sgg.filter(function (r) { return r[0] === mt.no && r[4] === '시군구' && r[7] != null; });
+    leaf.sort(function (a, b) { return a[7] - b[7]; });
+    const lo = leaf[0], hi = leaf[leaf.length - 1];
+    lines.push([mt.no, mt.domain, '"' + mt.name + '"', mt.dir, '"' + mt.den + '"'].concat(vals.map(r1))
+      .concat([r1(med(vals.filter(function (x) { return x != null; }))), r1(med(sidoNames.map(function (n) { return std19[n]; }).filter(function (x) { return x != null; }))), by,
+        leaf.length, r1(med(leaf.map(function (r) { return r[7]; }))),
+        lo ? r1(lo[7]) + '(' + lo[1] + ')' : '', hi ? r1(hi[7]) + '(' + hi[1] + ')' : '']).join(','));
+  });
+  return '# 2025 지역사회건강조사 (D19_CHS_시도 · D19_CHS_시군구) — ' + I.source + '\n' +
+    '- 값은 표준화율(%, 성·연령 구조 차이를 보정한 값; 기준 인구는 이 자료에 적혀 있지 않음). 부록표에 전국 추정치가 없어 시도·시군구 중앙값과 비교한다.\n' +
+    '- 시군구 값은 보건소 관할 단위(258곳). 합계·통합 전 줄은 제외한 분포.\n- 기준해: 변화 비교용으로 2019년(코로나19 이전), 그 해 값이 없으면 2018 → 2020년.\n```csv\n' + lines.join('\n') + '\n```';
 }
 
 /* ───────────────────────── Claude 인사이트 ───────────────────────── */
@@ -230,6 +354,10 @@ const SYSTEM_PROMPT = [
   '- ILI 1~4주 예측(D17_예측·D17_예측검증)을 다룰 때: 예측값은 반드시 80% 예측구간과 함께 쓰고, 같은 h의 롤링 검증 성능(MAE·WIS·구간적중률)을 나란히 밝힙니다.',
   '- 예측 모델이 기준 모델(이번 주 값 유지·52주 전 값)보다 MAE가 나쁜 h나 기간(유행기·비유행기)이 있으면 숨기지 말고 그대로 적습니다. 앙상블이 단일 모델보다 나쁜 경우도 마찬가지입니다.',
   '- 예측을 확정된 사실처럼 쓰지 않습니다("~할 것이다" 대신 "모델은 ~로 예측하며 80% 구간은 ~"). 공식 판단은 질병관리청 발표를 따른다는 점을 data_caveats에 넣습니다.',
+  '- 지역사회건강조사(D19_CHS_) 해석 기준: 표본조사 추정치이므로 지역 간 차이는 95% 신뢰구간(값±1.96×표준오차)이 겹치지 않을 때만 "차이가 있다"고 씁니다. 순위만으로 우열을 말하지 않습니다.',
+  '- 조율(그대로의 비율)과 표준화율(성·연령 구조 보정)을 구분해 밝히고, 지역 비교는 표준화율을 우선합니다. 고령 지역은 조율이 높게 나올 수 있습니다.',
+  '- 지역 단위 지표 사이의 상관을 개인 수준의 인과로 해석하지 않습니다(생태학적 오류). 변동계수 표시(*, **)가 있는 시군구 값은 불안정하다고 적습니다.',
+  '- 2020~2021년은 코로나19 유행기 조사여서 행태 지표(음주·신체활동 등) 추이 해석에 주의가 필요하다고 밝힙니다.',
   '- 개인을 식별하거나 진단·처방을 하지 않습니다.'
 ].join('\n');
 
@@ -316,8 +444,9 @@ function generateInsight(req) {
   const data = getDashboardData(false);
   const scope = req.scope || 'ALL';
   const isForecast = scope === 'forecast';
-  const targets = isForecast ? [] : scope === 'ALL' ? data.datasets : data.datasets.filter(function (d) { return d.id === scope; });
-  if (!isForecast && !targets.length) throw new Error('데이터셋을 찾을 수 없습니다: ' + scope);
+  const isChs = scope === 'chs';
+  const targets = isForecast || isChs ? [] : scope === 'ALL' ? data.datasets : data.datasets.filter(function (d) { return d.id === scope; });
+  if (!isForecast && !isChs && !targets.length) throw new Error('데이터셋을 찾을 수 없습니다: ' + scope);
 
   const lensKey = LENSES[req.lens] ? req.lens : 'summary';
   const question = String(req.question || '').slice(0, 1500).trim();
@@ -331,13 +460,14 @@ function generateInsight(req) {
     if (hit) { const o = JSON.parse(hit); o.cached = true; return o; }
   }
 
-  const dataText = buildContext_(isForecast ? 'forecast' : 'datasets', data, targets);
+  const dataText = isChs ? buildChsContext_() : buildContext_(isForecast ? 'forecast' : 'datasets', data, targets);
   const userText = [
     '분석 관점: ' + LENSES[lensKey],
     question ? '사용자 질문: ' + question : '사용자 질문: (없음) 분석 관점에 맞춰 가장 가치 있는 인사이트를 정리하세요.',
     scope === 'ALL' ? '여러 실습 데이터를 가로질러 연결되는 시사점이 있으면 함께 제시하세요.' :
-      isForecast ? '예측값은 80% 구간과 함께, 같은 h의 검증 성능과 기준 모델 비교를 함께 설명하세요. key_findings의 dataset에는 D17_예측 또는 D17_예측검증을 쓰세요.' : '',
-    context ? '\n[이상탐지 엔진 결과 · 대시보드가 실제 ILI 자료로 계산]\n' + context : ''
+      isForecast ? '예측값은 80% 구간과 함께, 같은 h의 검증 성능과 기준 모델 비교를 함께 설명하세요. key_findings의 dataset에는 D17_예측 또는 D17_예측검증을 쓰세요.' :
+      isChs ? '지역 차이는 신뢰구간 근거와 함께, 조율·표준화율 중 어느 값인지 밝혀 설명하세요. key_findings의 dataset에는 D19_CHS_시도 또는 D19_CHS_시군구를 쓰세요.' : '',
+    context ? (isChs ? '\n[대시보드 화면 요약 · 사용자가 고른 지역·지표를 실제 자료로 계산]\n' : '\n[이상탐지 엔진 결과 · 대시보드가 실제 ILI 자료로 계산]\n') + context : ''
   ].join('\n');
 
   const body = {
@@ -383,7 +513,7 @@ function generateInsight(req) {
   const result = {
     insight: insight,
     scope: scope,
-    scopeTitle: scope === 'ALL' ? '전체 데이터 브리핑' : isForecast ? 'ILI 1~4주 예측' : targets[0].title,
+    scopeTitle: scope === 'ALL' ? '전체 데이터 브리핑' : isForecast ? 'ILI 1~4주 예측' : isChs ? '2025 지역사회건강조사' : targets[0].title,
     lens: lensKey,
     question: question,
     model: json.model,

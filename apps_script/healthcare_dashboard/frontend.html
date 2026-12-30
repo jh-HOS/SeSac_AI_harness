@@ -555,6 +555,92 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
 .fc-ai { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .fc-ai p { margin: 0; flex: 1 1 260px; font-size: 13px; color: var(--text-secondary); }
 @media (max-width: 640px) { .fc-meta { grid-template-columns: 1fr; } .fc-meta dt { margin-top: 6px; } }
+/* ── 지역사회건강조사 2025 (Day19) ── */
+.chs-bar { position: sticky; top: 64px; z-index: 6; padding: 12px 16px; margin-bottom: 14px; }
+.chs-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.chs-ctl select { width: auto; padding: 6px 10px; border-radius: 10px; font-size: 12.5px; max-width: 100%; }
+.chs-ctl select.wide { min-width: 260px; }
+.chs-ctl .lbl { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+.chs-bar .fine { margin-top: 6px; }
+.chs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.chs-grid > .wide { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .chs-grid { grid-template-columns: minmax(0, 1fr); } }
+.chs-grid .panel-head { flex-wrap: wrap; }
+.chs-sum { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.chs-sum b { color: var(--text-primary); }
+.pill.neutral { color: var(--series-4); background: color-mix(in srgb, var(--series-4) 13%, transparent); }
+.pill.plain { color: var(--text-muted); background: var(--surface-2); }
+.pf { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 8px; }
+.pf-dom { grid-column: 1 / -1; font-size: 12px; font-weight: 800; color: var(--text-secondary); margin: 8px 0 0; letter-spacing: .02em; }
+.pf-tile { text-align: left; display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-1); cursor: pointer; font: inherit; color: inherit; border-left: 4px solid var(--border); }
+.pf-tile:hover { border-color: var(--accent); }
+.pf-tile.sel { box-shadow: 0 0 0 2px var(--accent); }
+.pf-tile.vd-good { border-left-color: var(--good); }
+.pf-tile.vd-bad { border-left-color: var(--critical); }
+.pf-tile.vd-high, .pf-tile.vd-low { border-left-color: var(--series-4); }
+.pf-tile.vd-na { opacity: .6; }
+.pf-name { font-size: 12px; font-weight: 700; color: var(--text-secondary); line-height: 1.35; min-height: 32px; }
+.pf-val { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.pf-val small { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-left: 2px; }
+.pf-bar { position: relative; height: 10px; border-radius: 999px; background: var(--surface-2); }
+.pf-bar .ci { position: absolute; top: 3px; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.pf-bar .med { position: absolute; top: -2px; width: 2px; height: 14px; background: var(--text-muted); }
+.pf-bar .dot { position: absolute; top: 1px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--accent); border: 1px solid var(--surface-1); }
+.pf-foot { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-muted); }
+.chs-pri { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.chs-pri button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-primary); cursor: pointer; }
+.chs-pri button.bad { border-color: color-mix(in srgb, var(--critical) 45%, transparent); }
+.chs-pri button.good { border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.chs-two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+@media (max-width: 1000px) { .chs-two { grid-template-columns: minmax(0, 1fr); } }
+.chs-cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .chs-cols2 { grid-template-columns: minmax(0, 1fr); } }
+.chs-list { display: grid; gap: 4px; font-size: 12.5px; }
+.chs-li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+.chs-li:hover { background: var(--surface-2); }
+.chs-li .d { font-weight: 800; }
+.chs-li .d.good { color: var(--good); }
+.chs-li .d.bad { color: var(--critical); }
+.chs-li small { color: var(--text-muted); }
+.chs-h4 { font-size: 12.5px; font-weight: 800; color: var(--text-secondary); margin: 10px 0 6px; }
+.cat-box { max-height: 560px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 4px 0; }
+.cat { width: 100%; display: block; }
+.cat text { font-size: 11px; fill: var(--text-primary); }
+.cat text.muted { fill: var(--text-muted); }
+.cat .row { cursor: pointer; }
+.cat .row:hover rect.bg { fill: var(--surface-2); }
+.cat .row.sel rect.bg { fill: color-mix(in srgb, var(--accent) 14%, transparent); }
+.cat line.w { stroke-width: 1.6; }
+.cat .vd-good line.w, .cat .vd-good circle { stroke: var(--good); fill: var(--good); }
+.cat .vd-bad line.w, .cat .vd-bad circle { stroke: var(--critical); fill: var(--critical); }
+.cat .vd-high line.w, .cat .vd-high circle, .cat .vd-low line.w, .cat .vd-low circle { stroke: var(--series-4); fill: var(--series-4); }
+.cat .vd-same line.w, .cat .vd-same circle { stroke: var(--text-muted); fill: var(--text-muted); }
+.cat circle.hollow { fill: var(--surface-1) !important; }
+.cat line.med { stroke: var(--text-primary); stroke-dasharray: 3 3; }
+.chs-heat { border-collapse: separate; border-spacing: 2px; font-size: 11.5px; width: 100%; }
+.chs-heat th { text-align: center; font-weight: 700; color: var(--text-secondary); padding: 4px 6px; white-space: nowrap; background: none; position: static; }
+.chs-heat th[scope=row] { text-align: left; max-width: 240px; white-space: normal; line-height: 1.3; cursor: pointer; }
+.chs-heat td { text-align: center; padding: 5px 4px; border-radius: 5px; font-weight: 700; color: var(--text-primary); min-width: 44px; }
+.chs-heat td.flip { color: #fff; }
+:root[data-theme="dark"] .chs-heat td.flip { color: #0d1a2b; }
+.chs-heat td.gap { background: none; color: var(--text-secondary); }
+.chs-heat tr.sel th { color: var(--accent-ink); }
+.chs-map .rg { cursor: pointer; }
+.chs-map .rg.sel { stroke: var(--text-primary); stroke-width: 2.2; }
+.chs-map .rg.agg { stroke-dasharray: 2 2; }
+.chs-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.chs-tbl th, .chs-tbl td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.chs-tbl th:first-child, .chs-tbl td:first-child { text-align: left; }
+.chs-tbl tbody tr { cursor: pointer; }
+.chs-tbl tbody tr:hover { background: var(--surface-2); }
+.up { color: var(--critical); font-weight: 800; } .down { color: var(--good); font-weight: 800; }
+.chs-stat { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.chs-stat span { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-secondary); }
+.chs-stat b { color: var(--text-primary); }
+.chs-q { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .chs-q { grid-template-columns: minmax(0, 1fr); } }
+.chs-q ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.7; color: var(--text-secondary); }
+.chs-q ul b { color: var(--text-primary); }
 </style>
 </head>
 <body>
@@ -692,7 +778,7 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('hc-theme', t); } catch (e) {}
-    if (state.data) { renderAllCharts(); if (sv.rows) svCharts(); fcCharts(); dsDetailChart(); mapPaint(); }
+    if (state.data) { renderAllCharts(); if (sv.rows) svCharts(); fcCharts(); dsDetailChart(); mapPaint(); if (chs.I) chsPaint(); }
   }
   applyTheme(getSavedTheme() || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   $('#themeBtn').addEventListener('click', function () {
@@ -1717,10 +1803,10 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
     s.onload = function () {
       fetch(TOPO_URL).then(function (r) { return r.json(); }).then(function (t) {
         var key = Object.keys(t.objects)[0], fc = topojson.feature(t, t.objects[key]);
-        mapv.geo = buildPaths(fc); mapv.loading = false; mapPaint();
-      }).catch(function () { mapv.failed = true; mapv.loading = false; mapPaint(); });
+        mapv.geo = buildPaths(fc); mapv.loading = false; mapPaint(); chsMapPaint();
+      }).catch(function () { mapv.failed = true; mapv.loading = false; mapPaint(); chsMapPaint(); });
     };
-    s.onerror = function () { mapv.failed = true; mapv.loading = false; mapPaint(); };
+    s.onerror = function () { mapv.failed = true; mapv.loading = false; mapPaint(); chsMapPaint(); };
     document.head.appendChild(s);
   }
   function buildPaths(fc) {
@@ -1744,7 +1830,7 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
           }
         });
       });
-      return { key: sidoKey(f.properties.name), full: f.properties.name, d: d, c: big, area: bigA / 2 };
+      return { key: sidoKey(f.properties.name), full: f.properties.name, p: f.properties, d: d, c: big, area: bigA / 2 };
     });
     return { W: W, H: H, regions: out };
   }
@@ -1799,6 +1885,670 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
     if (k === mapv.hover) return; mapv.hover = k;
     $$('[data-sido]').forEach(function (el) { el.classList.toggle('hot', !!k && el.getAttribute('data-sido') === k); });
   });
+
+  /* ── 지역사회건강조사 2025 (Day19) ──
+     자료: D19_CHS_지표·시도·시군구 탭(scripts/build_chs_sheet.py). 값은 원본 부록표 그대로이며,
+     여기서는 중앙값·순위·신뢰구간 비교·상관 같은 파생값만 계산한다. */
+  var CHS_GROUPS = ['남', '여', '19-29', '30-39', '40-49', '50-59', '60-69', '70이상'];
+  var CHS_CASCADE = [
+    { name: '고혈압', icon: 'i-heart', steps: [[28, '혈압수치 인지'], [29, '고혈압 진단 경험 (30세+)'], [30, '진단자의 치료']] },
+    { name: '당뇨병', icon: 'i-flask', steps: [[34, '혈당수치 인지'], [35, '당뇨병 진단 경험 (30세+)'], [36, '진단자의 치료'], [37, '진단자의 안질환 검사'], [38, '진단자의 신장질환 검사']] }
+  ];
+  var CHS_PAIRS = [[11, 13, '걷기 × 비만'], [8, 29, '고위험음주 × 고혈압 진단'], [17, 18, '스트레스 × 우울감'], [44, 22, '미충족의료 × 주관적 건강'], [1, 3, '흡연 × 담배제품']];
+  // Day19 수업에서 원본 표 한 장(D19-20~22)을 점검한 결과 — reports/tables/day19_traps.csv
+  var CHS_TRAPS = [['① 숫자가 글자 · 값과 표준오차가 한 칸', 9701, '값·SE로 나눔'], ['② 응답자 수에 쉼표', 4851, '쉼표 제거'], ['③ 빈 칸(병합·없던 지역·각주)', 675, '빈 값'],
+    ['④ 변동계수 표시 * · **', 1, '불안정 표시로 남김'], ['⑤ 합계 줄(시 = 구들의 합)', 18, '“합계”로 분리'], ['⑥ 같은 이름 두 줄(통합 전·후)', 2, '“통합 전” 분리'], ['⑦ 칸 내용이 수식(건강행태 파일)', 13746, '계산된 값만 읽음']];
+  var TOPO_MUNI_URL = 'https://cdn.jsdelivr.net/gh/southkorea/southkorea-maps@master/kostat/2018/json/skorea-municipalities-2018-topo-simple.json';
+  var MUNI_SIDO = { '11': '서울', '21': '부산', '22': '대구', '23': '인천', '24': '광주', '25': '대전', '26': '울산', '29': '세종', '31': '경기', '32': '강원',
+    '33': '충북', '34': '충남', '35': '전북', '36': '전남', '37': '경북', '38': '경남', '39': '제주' };
+  // 2018 경계 이름 → 2025 조사 단위 (인천 남구는 2018년 미추홀구로 이름이 바뀜, 창원은 구가 아닌 창원·마산·진해 보건소 단위로 조사)
+  var MUNI_ALIAS = { '인천|남구': '인천|미추홀구', '경남|창원시의창구': '경남|창원시 창원', '경남|창원시성산구': '경남|창원시 창원',
+    '경남|창원시마산합포구': '경남|창원시 마산', '경남|창원시마산회원구': '경남|창원시 마산', '경남|창원시진해구': '경남|창원시 진해' };
+  var CHS_VD = { good: ['좋음', 'ok'], bad: ['나쁨', 'crit'], same: ['중앙값과 비슷', 'plain'], high: ['높음', 'neutral'], low: ['낮음', 'neutral'], na: ['자료 없음', 'plain'] };
+  var chs = { I: null, loading: false, err: null, rate: 'std', level: 'sido', sido: '서울', sgg: null, no: 13, sx: 11, sy: 13, heat: 'ind', rankIn: 'all',
+    trend: {}, trendBusy: {}, charts: {}, dist: {}, muni: null, muniLoading: false, muniFailed: false };
+
+  function chsMedian(a) { var b = a.slice().sort(function (x, y) { return x - y; }), n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : null; }
+  function chsLoad() {
+    chs.loading = true;
+    run('getChsIndex', [false]).then(function (I) {
+      chs.I = I; chsPrep(I); chs.loading = false; chsPaint(); fillScope();
+    }).catch(function (e) { chs.loading = false; chs.err = e.message || String(e); chsPaint(); });
+  }
+  function chsPrep(I) {
+    var M = {}, S = {}, G = {}, sidos = [], units = {};
+    I.meta.forEach(function (m) { M[m.no] = m; });
+    I.sido.forEach(function (r) {
+      var o = S[r[0]] || (S[r[0]] = {}), s = o[r[1]] || (o[r[1]] = {});
+      s[r[2]] = { v: r[3], se: r[4], lo: r[5], hi: r[6], v19: r[7], se19: r[8], y19: r[9] };
+      if (sidos.indexOf(r[1]) < 0) sidos.push(r[1]);
+    });
+    I.sgg.forEach(function (r) {
+      var o = G[r[0]] || (G[r[0]] = {});
+      o[r[1]] = { c: r[5], cse: r[6], s: r[7], sse: r[8], n: r[9], cv: r[10], c19: r[11], s19: r[12], y19: r[13], yc19: r[14] };
+      var u = units[r[1]] || (units[r[1]] = { key: r[1], sido: r[2], name: r[3], level: r[4], has25: false });
+      if (r[5] != null || r[7] != null) u.has25 = true;
+    });
+    chs.M = M; chs.S = S; chs.G = G; chs.sidos = sidos; chs.units = units; chs.dist = {};
+  }
+  function chsCur() { return chs.level === 'sgg' && chs.sgg ? { level: 'sgg', id: chs.sgg } : { level: 'sido', id: chs.sido }; }
+  function chsName(level, id) { if (level === 'sido') return id; var u = chs.units[id]; return u ? u.sido + ' ' + u.name + (u.level === '합계' ? '(시 전체)' : '') : id; }
+  function chsShort(level, id) { if (level === 'sido') return id; var u = chs.units[id]; return u ? u.name : id; }
+  function chsRateName(r) { return (r || chs.rate) === 'std' ? '표준화율' : '조율'; }
+  /** 한 지역의 값: {v, se, lo, hi, v19, se19, cv, n} (없으면 null) */
+  function chsVal(no, level, id, rate) {
+    rate = rate || chs.rate;
+    var ci = function (v, se) { return se == null ? [null, null] : [v - 1.96 * se, v + 1.96 * se]; };
+    if (level === 'sido') {
+      var s = chs.S[no] && chs.S[no][id]; if (!s) return null;
+      var g = s[rate === 'std' ? '표준화' : '전체']; if (!g || g.v == null) return null;
+      var c = ci(g.v, g.se);
+      return { v: g.v, se: g.se, lo: g.lo != null ? g.lo : c[0], hi: g.hi != null ? g.hi : c[1], v19: g.v19, se19: g.se19, y19: g.y19, cv: '', n: s.N ? s.N.v : null };
+    }
+    var u = chs.G[no] && chs.G[no][id]; if (!u) return null;
+    var v = rate === 'std' ? u.s : u.c, se = rate === 'std' ? u.sse : u.cse; if (v == null) return null;
+    var c2 = ci(v, se);
+    return { v: v, se: se, lo: c2[0], hi: c2[1], v19: rate === 'std' ? u.s19 : u.c19, se19: null, y19: rate === 'std' ? u.y19 : u.yc19, cv: u.cv, n: u.n };
+  }
+  /** 비교 단위 목록: 시도 17곳, 시군구는 '시군구' 단계(합계·통합 전 제외) */
+  function chsUnits(level, inSido) {
+    if (level === 'sido') return chs.sidos.slice();
+    return Object.keys(chs.units).filter(function (k) { var u = chs.units[k]; return u.level === '시군구' && u.has25 && (!inSido || u.sido === inSido); });
+  }
+  function chsDist(no, level, rate) {
+    rate = rate || chs.rate;
+    var key = no + '|' + level + '|' + rate;
+    if (chs.dist[key]) return chs.dist[key];
+    var list = [];
+    chsUnits(level).forEach(function (id) { var x = chsVal(no, level, id, rate); if (x) list.push({ id: id, x: x }); });
+    var vs = list.map(function (o) { return o.x.v; }).sort(function (a, b) { return a - b; });
+    return (chs.dist[key] = { list: list, med: chsMedian(vs), min: vs[0], max: vs[vs.length - 1], n: vs.length });
+  }
+  /** 95% 신뢰구간이 중앙값을 벗어나는지 + 지표 방향 → good/bad/same/high/low/na */
+  function chsVerdict(no, x, med) {
+    if (!x || x.v == null || med == null) return 'na';
+    var side = x.lo != null && x.lo > med ? 1 : x.hi != null && x.hi < med ? -1 : 0;
+    if (!side) return 'same';
+    var dir = chs.M[no].dir;
+    if (!dir) return side > 0 ? 'high' : 'low';
+    return side * dir > 0 ? 'good' : 'bad';
+  }
+  function chsPill(vd) { return '<span class="pill ' + CHS_VD[vd][1] + '">' + CHS_VD[vd][0] + '</span>'; }
+  function chsAvail(no, level) { return level === 'sido' || (chs.M[no] && chs.M[no].sgg && chsDist(no, 'sgg').n > 0); }
+  function chsUnit(no) { var u = chs.M[no] && chs.M[no].unit; return u === '%' ? '%' : (u || ''); }
+  function chsSeg(id, items, cur) {
+    return '<div class="seg-inline" id="' + id + '">' + items.map(function (it) {
+      return '<button type="button" data-v="' + esc(it[0]) + '" aria-pressed="' + (String(it[0]) === String(cur)) + '">' + esc(it[1]) + '</button>';
+    }).join('') + '</div>';
+  }
+  function chsDirText(no) { var d = chs.M[no].dir; return d > 0 ? '높을수록 좋은 지표' : d < 0 ? '높을수록 나쁜 지표' : '좋고 나쁨을 정하지 않는 지표'; }
+  function chsBase(level) { return level === 'sido' ? '17개 시도 중앙값' : '시군구 ' + chsUnits('sgg').length + '곳 중앙값'; }
+
+  function chsSectionHtml() {
+    return '<section class="section" id="chs"><div class="section-head"><span class="sec-ico">' + ico('i-heart') + '</span><h2>지역사회건강조사 2025</h2>' +
+      '<span>건강행태·만성질환 46개 지표 · 17개 시도 · 258개 시군구 · 2008–2025</span>' +
+      '<button class="btn sm ai" data-ai="chs" style="margin-left:auto">' + ico('i-spark') + 'AI 인사이트</button></div>' +
+      '<div class="panel chs-bar" id="chsBar"></div><div id="chsBody"><div class="loading-page" style="height:240px"><div class="spinner"></div><div>지역사회건강조사 자료를 불러오는 중…</div></div></div></section>';
+  }
+  function chsBodyHtml() {
+    var p = function (id, cls) { return '<div class="panel' + (cls ? ' ' + cls : '') + '" id="' + id + '"></div>'; };
+    return '<div class="chs-grid">' + p('chsProfile', 'wide') + p('chsCascade', 'wide') + p('chsTrend', 'wide') + p('chsRank') + p('chsMap') +
+      p('chsHeat', 'wide') + p('chsStd') + p('chsScatter') + p('chsQuality', 'wide') + '</div>';
+  }
+  function chsDestroy(k) {
+    Object.keys(chs.charts).forEach(function (n) { if (!k || n === k) { chs.charts[n].destroy(); delete chs.charts[n]; } });
+  }
+  function chsPaint() {
+    if (!$('#chs')) return;
+    if (!chs.I) {
+      if (chs.err) { $('#chsBody').innerHTML = '<div class="error">지역사회건강조사 자료를 불러오지 못했습니다: ' + esc(chs.err) + '</div>'; $('#chsBar').style.display = 'none'; }
+      else if (!chs.loading) chsLoad();
+      return;
+    }
+    $('#chsBar').style.display = '';
+    chsBarPaint();
+    if (!$('#chsProfile')) $('#chsBody').innerHTML = chsBodyHtml();
+    chsDestroy();
+    [chsProfilePaint, chsCascadePaint, chsTrendPaint, chsRankPaint, chsMapPaint, chsHeatPaint, chsStdPaint, chsScatterPaint, chsQualityPaint].forEach(function (f) {
+      try { f(); } catch (e) { console.error(e); }
+    });
+  }
+
+  /* 상단 조작 막대: 지역 단위 · 시도 · 시군구 · 지표 · 조율/표준화율 */
+  function chsSggOptions(sido) {
+    return Object.keys(chs.units).filter(function (k) { var u = chs.units[k]; return u.sido === sido && u.level !== '통합 전' && u.has25; })
+      .sort(function (a, b) { var ua = chs.units[a], ub = chs.units[b]; return ua.name.localeCompare(ub.name, 'ko'); });
+  }
+  function chsBarPaint() {
+    var opts = '', dom = null;
+    chs.I.meta.forEach(function (x) {
+      if (x.domain !== dom) { opts += (dom ? '</optgroup>' : '') + '<optgroup label="' + esc(x.domain) + '">'; dom = x.domain; }
+      opts += '<option value="' + x.no + '"' + (x.no === chs.no ? ' selected' : '') + '>' + x.no + '. ' + esc(x.name) + (x.sgg ? '' : ' · 시도만') + '</option>';
+    });
+    opts += '</optgroup>';
+    var sggSel = '';
+    if (chs.level === 'sgg') {
+      sggSel = '<select id="chsSgg" aria-label="시군구 선택">' + chsSggOptions(chs.sido).map(function (k) {
+        var u = chs.units[k]; return '<option value="' + esc(k) + '"' + (k === chs.sgg ? ' selected' : '') + '>' + esc(u.name + (u.level === '합계' ? ' (시 전체)' : '')) + '</option>';
+      }).join('') + '</select>';
+    }
+    $('#chsBar').innerHTML = '<div class="chs-ctl"><span class="lbl">지역</span>' + chsSeg('chsLevel', [['sido', '시도'], ['sgg', '시군구']], chs.level) +
+      '<select id="chsSido" aria-label="시도 선택">' + chs.sidos.map(function (s) { return '<option' + (s === chs.sido ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' + sggSel +
+      '<span class="lbl" style="margin-left:6px">지표</span><select id="chsNo" class="wide" aria-label="지표 선택">' + opts + '</select>' +
+      '<span class="lbl" style="margin-left:6px">비율</span>' + chsSeg('chsRate', [['std', '표준화율'], ['crude', '조율']], chs.rate) + '</div>' +
+      '<p class="fine">비교 기준은 <b>' + chsBase(chs.level) + '</b>입니다(부록표에 전국 추정치가 없음). 95% 신뢰구간이 중앙값을 벗어날 때만 “좋음·나쁨”으로 판정합니다. ' +
+      '표준화율은 성·연령 구조 차이를 보정한 값으로 지역 비교에, 조율은 실제 주민 중 비율을 볼 때 씁니다.</p>';
+  }
+
+  /* ① 우리 지역 건강 프로필 */
+  function chsProfilePaint() {
+    var cur = chsCur(), cnt = { good: 0, bad: 0, same: 0, high: 0, low: 0, na: 0 }, dom = null, tiles = '', pri = [];
+    chs.I.meta.forEach(function (m) {
+      var ok = chsAvail(m.no, cur.level), d = ok ? chsDist(m.no, cur.level) : null, x = ok ? chsVal(m.no, cur.level, cur.id) : null;
+      var vd = chsVerdict(m.no, x, d && d.med); cnt[vd]++;
+      if (m.domain !== dom) { tiles += '<div class="pf-dom">' + esc(m.domain) + '</div>'; dom = m.domain; }
+      var bar = '';
+      if (x && d && d.max > d.min) {
+        var lo = Math.min(d.min, x.lo != null ? x.lo : x.v), hi = Math.max(d.max, x.hi != null ? x.hi : x.v), sp = hi - lo || 1;
+        var P = function (v) { return ((v - lo) / sp * 100).toFixed(1); };
+        bar = '<span class="pf-bar" title="막대: ' + esc(chsBase(cur.level).replace(' 중앙값', '')) + ' 최저~최고 · 세로선: 중앙값 · 점: 이 지역(가로선은 95% 신뢰구간)">' +
+          (x.lo != null ? '<i class="ci" style="left:' + P(x.lo) + '%;width:' + Math.max(1, P(x.hi) - P(x.lo)).toFixed(1) + '%"></i>' : '') +
+          '<b class="med" style="left:' + P(d.med) + '%"></b><b class="dot" style="left:' + P(x.v) + '%"></b></span>';
+      }
+      if (vd === 'good' || vd === 'bad') pri.push({ no: m.no, vd: vd, z: Math.abs((x.v - d.med) / (x.se || 1)), name: m.name, v: x.v });
+      tiles += '<button class="pf-tile vd-' + vd + (m.no === chs.no ? ' sel' : '') + '" data-chsno="' + m.no + '" title="' + esc(m.def || '') + '">' +
+        '<span class="pf-name">' + esc(m.no + '. ' + m.name) + '</span>' +
+        (x ? '<span class="pf-val">' + fmt(x.v, 1) + '<small>' + esc(chsUnit(m.no)) + (x.cv ? ' ' + esc(x.cv) : '') + '</small></span>' + bar +
+          '<span class="pf-foot">' + chsPill(vd) + '<span>중앙값 ' + fmt(d.med, 1) + '</span></span>'
+          : '<span class="pf-foot">' + (cur.level === 'sgg' && !m.sgg ? '시도 단위로만 공개된 지표' : '2025년 값 없음') + '</span>') + '</button>';
+    });
+    pri.sort(function (a, b) { return b.z - a.z; });
+    var bad = pri.filter(function (p) { return p.vd === 'bad'; }).slice(0, 5), good = pri.filter(function (p) { return p.vd === 'good'; }).slice(0, 5);
+    var chip = function (p) { return '<button class="' + p.vd + '" data-chsno="' + p.no + '">' + esc(p.name) + ' ' + fmt(p.v, 1) + '</button>'; };
+    $('#chsProfile').innerHTML = '<div class="panel-head"><span class="kpi-ico">' + ico('i-users') + '</span><h3>① 우리 지역 건강 프로필 · ' + esc(chsName(cur.level, cur.id)) + '</h3>' +
+      '<span class="ph-sub">' + chsRateName() + ' · 2025년 · 지표를 누르면 아래 차트가 그 지표로 바뀝니다</span></div>' +
+      '<div class="chs-sum">' + chsPill('bad') + '<b>' + cnt.bad + '</b>' + chsPill('good') + '<b>' + cnt.good + '</b>' + chsPill('same') + '<b>' + cnt.same + '</b>' +
+      (cnt.high + cnt.low ? chsPill('high') + '<b>' + cnt.high + '</b>' + chsPill('low') + '<b>' + cnt.low + '</b>' : '') +
+      (cnt.na ? chsPill('na') + '<b>' + cnt.na + '</b>' : '') + '<span>· 비교: ' + chsBase(cur.level) + '</span></div>' +
+      (bad.length ? '<div class="chs-h4">먼저 살펴볼 지표 (중앙값과 차이가 큰 순 · 차이÷표준오차)</div><div class="chs-pri">' + bad.map(chip).join('') + '</div>' : '') +
+      (good.length ? '<div class="chs-h4">강점 지표</div><div class="chs-pri">' + good.map(chip).join('') + '</div>' : '') +
+      '<div class="pf">' + tiles + '</div>' +
+      '<p class="fine">“높음·낮음”은 좋고 나쁨을 정하지 않는 지표(월간음주율·체중조절 시도율·보건기관 이용률)입니다. 시군구 값의 * 는 변동계수 25~50%, ** 는 50% 이상(불안정)입니다.</p>';
+  }
+
+  /* ② 만성질환 관리 단계 */
+  var chsCiPlugin = {
+    id: 'chsCi',
+    afterDatasetsDraw: function (c) {
+      var ctx = c.ctx, horiz = c.options.indexAxis === 'y', sc = horiz ? c.scales.x : c.scales.y;
+      c.data.datasets.forEach(function (ds, di) {
+        if (!ds.ci) return;
+        var meta = c.getDatasetMeta(di); if (meta.hidden) return;
+        ctx.save(); ctx.strokeStyle = cssVar('--text-primary'); ctx.lineWidth = 1.3;
+        meta.data.forEach(function (el, i) {
+          var r = ds.ci[i]; if (!r || r[0] == null) return;
+          var a = sc.getPixelForValue(r[0]), b = sc.getPixelForValue(r[1]);
+          ctx.beginPath();
+          if (horiz) { ctx.moveTo(a, el.y); ctx.lineTo(b, el.y); ctx.moveTo(a, el.y - 4); ctx.lineTo(a, el.y + 4); ctx.moveTo(b, el.y - 4); ctx.lineTo(b, el.y + 4); }
+          else { ctx.moveTo(el.x, a); ctx.lineTo(el.x, b); ctx.moveTo(el.x - 4, a); ctx.lineTo(el.x + 4, a); ctx.moveTo(el.x - 4, b); ctx.lineTo(el.x + 4, b); }
+          ctx.stroke();
+        });
+        ctx.restore();
+      });
+    }
+  };
+  function chsTip() {
+    var surface = cssVar('--surface-1');
+    return { backgroundColor: cssVar('--text-primary'), titleColor: surface, bodyColor: surface, padding: 10, cornerRadius: 10, boxPadding: 4, usePointStyle: true };
+  }
+  function chsCascadePaint() {
+    var cur = chsCur(), html = '<div class="panel-head"><span class="kpi-ico">' + ico('i-heart') + '</span><h3>② 만성질환 관리 단계 · ' + esc(chsName(cur.level, cur.id)) + '</h3>' +
+      '<span class="ph-sub">인지 → 진단 → 치료 → 합병증 검사 · ' + chsRateName() + '</span></div><div class="chs-cols2">';
+    CHS_CASCADE.forEach(function (cs, ci) {
+      var tx = [];
+      cs.steps.forEach(function (st) {
+        var no = st[0], x = chsAvail(no, cur.level) ? chsVal(no, cur.level, cur.id) : null, d = chsAvail(no, cur.level) ? chsDist(no, cur.level) : null;
+        tx.push({ no: no, label: st[1], x: x, d: d, vd: chsVerdict(no, x, d && d.med) });
+      });
+      chs['cas' + ci] = tx;
+      var treat = tx.filter(function (t) { return t.no === 30 || t.no === 36; })[0], eye = tx.filter(function (t) { return t.no === 37; })[0];
+      var notes = [];
+      if (treat && treat.x) notes.push('진단받은 사람 100명 중 약 <b>' + fmt(100 - treat.x.v, 0) + '명</b>은 ' + (treat.no === 30 ? '혈압약을 꾸준히(한 달 20일 이상) 먹지 않습니다' : '약물·인슐린 치료를 하지 않습니다') + '(치료율 ' + fmt(treat.x.v, 1) + '%, 중앙값 ' + fmt(treat.d.med, 1) + '%) ' + chsPill(treat.vd));
+      if (eye && eye.x) notes.push('당뇨병 진단자 100명 중 약 <b>' + fmt(100 - eye.x.v, 0) + '명</b>은 최근 1년 동안 눈 검사(안저검사)를 받지 않았습니다 ' + chsPill(eye.vd));
+      // 이 단계가 낮은 지역 다섯 곳 (치료율·안질환 검사)
+      var weakNo = cs.name === '고혈압' ? 30 : 37, low = [];
+      if (chsAvail(weakNo, cur.level)) {
+        var dd = chsDist(weakNo, cur.level);
+        low = dd.list.slice().sort(function (a, b) { return a.x.v - b.x.v; }).slice(0, 5);
+      }
+      html += '<div><div class="chs-h4">' + ico(cs.icon) + ' ' + cs.name + '</div><div class="chart-box" style="height:' + (cs.steps.length * 46 + 50) + 'px"><canvas id="chsCas' + ci + '" role="img" aria-label="' + cs.name + ' 관리 단계 막대"></canvas></div>' +
+        '<ul class="list" style="font-size:12.5px;margin:8px 0 0;padding-left:18px;line-height:1.7">' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>' +
+        (low.length ? '<div class="chs-h4">' + esc(chs.M[weakNo].name) + ' 낮은 ' + (cur.level === 'sido' ? '시도' : '시군구') + ' 5곳</div><div class="chs-list">' + low.map(function (o) {
+          return '<div class="chs-li" data-chsr="' + esc(o.id) + '" data-lv="' + cur.level + '"><span>' + esc(chsName(cur.level, o.id)) + '</span><span class="d">' + fmt(o.x.v, 1) + '%' + (o.x.cv ? ' ' + esc(o.x.cv) : '') + '</span>' + chsPill(chsVerdict(weakNo, o.x, chsDist(weakNo, cur.level).med)) + '</div>';
+        }).join('') + '</div>' : '') + '</div>';
+    });
+    html += '</div><p class="fine">단계마다 분모가 다릅니다: 인지율은 조사대상 전체, 진단 경험률은 30세 이상, 치료율·합병증 검사 수진율은 30세 이상 진단자. 그래서 깔때기처럼 곱해 “전체 중 치료받는 비율”로 읽지 않습니다. 막대의 가로선은 95% 신뢰구간, 회색 막대는 ' + chsBase(cur.level) + '입니다.</p>';
+    $('#chsCascade').innerHTML = html;
+    var text2 = cssVar('--text-secondary'), grid = cssVar('--grid'), acc = cssVar('--series-1'), med = cssVar('--text-muted');
+    CHS_CASCADE.forEach(function (cs, ci) {
+      var tx = chs['cas' + ci], cv = $('#chsCas' + ci); if (!cv) return;
+      chs.charts['cas' + ci] = new Chart(cv, {
+        type: 'bar', plugins: [chsCiPlugin],
+        data: {
+          labels: tx.map(function (t) { return t.label; }),
+          datasets: [
+            { label: chsShort(cur.level, cur.id), data: tx.map(function (t) { return t.x ? t.x.v : null; }), ci: tx.map(function (t) { return t.x ? [t.x.lo, t.x.hi] : null; }),
+              backgroundColor: tx.map(function (t) { return t.vd === 'bad' ? cssVar('--critical') : t.vd === 'good' ? cssVar('--good') : acc; }), borderRadius: 4, maxBarThickness: 18 },
+            { label: '중앙값', data: tx.map(function (t) { return t.d ? t.d.med : null; }), backgroundColor: med + '66', borderRadius: 4, maxBarThickness: 18 }
+          ]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+          scales: { x: { min: 0, max: 100, grid: { color: grid }, ticks: { color: text2, callback: function (v) { return v + '%'; } } }, y: { grid: { display: false }, ticks: { color: text2, font: { size: 11.5 } } } },
+          plugins: { legend: { position: 'top', align: 'start', labels: { color: text2, boxWidth: 10, usePointStyle: true, pointStyle: 'rectRounded' } },
+            tooltip: Object.assign(chsTip(), { callbacks: { label: function (c) { var t = tx[c.dataIndex]; return ' ' + c.dataset.label + ': ' + fmt(c.raw, 1) + '%' + (c.datasetIndex === 0 && t.x && t.x.lo != null ? ' (95% CI ' + fmt(t.x.lo, 1) + '–' + fmt(t.x.hi, 1) + ')' : ''); },
+              afterBody: function (items) { var t = tx[items[0].dataIndex]; return t ? ['분모: ' + (chs.M[t.no].den || '')] : []; } } }) }
+        }
+      });
+    });
+  }
+
+  /* ③ 18년 추이 + 2019→2025 변화 Top */
+  var chsShadePlugin = {
+    id: 'chsShade',
+    beforeDatasetsDraw: function (c) {
+      var x = c.scales.x, a = x.getPixelForValue(x.getLabels().indexOf('2020')), b = x.getPixelForValue(x.getLabels().indexOf('2021'));
+      if (!(a >= 0 && b >= 0)) return;
+      var w = (b - a) / 2, ctx = c.ctx, top = c.chartArea.top;
+      ctx.save(); ctx.fillStyle = cssVar('--text-muted') + '1f'; ctx.fillRect(a - w, top, b - a + 2 * w, c.chartArea.bottom - top);
+      ctx.fillStyle = cssVar('--text-muted'); ctx.font = '600 10.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('코로나19 유행기', (a + b) / 2, top + 11); ctx.restore();
+    }
+  };
+  function chsChanges(level, id) {
+    var out = [];
+    chs.I.meta.forEach(function (m) {
+      if (!m.dir || !chsAvail(m.no, level)) return;
+      var x = chsVal(m.no, level, id); if (!x || x.v == null || x.v19 == null) return;
+      var diff = x.v - x.v19, sig = x.se != null && x.se19 != null ? (Math.abs(diff) > 1.96 * Math.sqrt(x.se * x.se + x.se19 * x.se19) ? 'y' : 'n') : '?';
+      out.push({ no: m.no, name: m.name, v19: x.v19, y19: x.y19, v: x.v, diff: diff, adj: diff * m.dir, sig: sig });
+    });
+    return out;
+  }
+  function chsTrendPaint() {
+    var el = $('#chsTrend'); if (!el) return;
+    var no = chs.no, m = chs.M[no], cur = chsCur(), lvl = cur.level === 'sgg' && !m.sgg ? 'sido' : cur.level;
+    var regionId = lvl === cur.level ? cur.id : (chs.units[cur.id] ? chs.units[cur.id].sido : chs.sido);
+    var ch = chsChanges(cur.level, cur.id), up = ch.filter(function (c) { return c.adj > 0; }).sort(function (a, b) { return b.adj - a.adj; }).slice(0, 5),
+      dn = ch.filter(function (c) { return c.adj < 0; }).sort(function (a, b) { return a.adj - b.adj; }).slice(0, 5);
+    var li = function (c) {
+      return '<div class="chs-li" data-chsno="' + c.no + '"><span>' + esc(c.name) + ' <small>' + (c.y19 !== 2019 ? c.y19 + '년 ' : '') + fmt(c.v19, 1) + ' → ' + fmt(c.v, 1) + '</small></span><span class="d ' + (c.adj > 0 ? 'good' : 'bad') + '">' + (c.diff > 0 ? '+' : '') + fmt(c.diff, 1) + '%p</span>' +
+        '<small>' + (c.sig === 'y' ? '유의' : c.sig === 'n' ? '구간 겹침' : '검정 불가') + '</small></div>';
+    };
+    el.innerHTML = '<div class="panel-head"><span class="kpi-ico">' + ico('i-trend') + '</span><h3>③ 추이 2008–2025 · ' + esc(m.name) + '</h3>' +
+      '<span class="ph-sub">' + esc(chsName(lvl, regionId)) + ' · ' + chsRateName() + ' · ' + chsDirText(no) + '</span></div>' +
+      '<div class="chs-two"><div><div class="chart-box" style="height:320px"><canvas id="chsTrendCv" role="img" aria-label="' + esc(m.name) + ' 추이"></canvas></div>' +
+      '<p class="fine" id="chsTrendNote"></p></div>' +
+      '<div><div class="chs-h4">2019 → 2025 가장 나빠진 지표 · ' + esc(chsShort(cur.level, cur.id)) + '</div><div class="chs-list">' + (dn.map(li).join('') || '<div class="muted">없음</div>') + '</div>' +
+      '<div class="chs-h4">가장 좋아진 지표</div><div class="chs-list">' + (up.map(li).join('') || '<div class="muted">없음</div>') + '</div>' +
+      '<p class="fine">기준 해는 코로나19 이전인 2019년이며, 그 해 값이 없는 지표는 2018년(없으면 2020년) 값을 썼고 앞에 연도를 적었습니다. 방향을 반영해 정렬했습니다(나쁜 지표가 줄면 “좋아짐”). “유의”는 두 해의 차이가 1.96×√(SE₁²+SE₂²)보다 큰 경우입니다. ' +
+      (cur.level === 'sgg' ? '시군구는 2019년 표준오차가 대시보드 자료에 없어 검정하지 않았습니다.' : '') + '</p></div></div>';
+    var T = chs.trend[no];
+    if (!T) {
+      $('#chsTrendNote').textContent = '추이 자료를 불러오는 중…';
+      if (!chs.trendBusy[no]) {
+        chs.trendBusy[no] = true;
+        run('getChsTrend', [no]).then(function (t) { chs.trend[no] = t; chs.trendBusy[no] = false; if (chs.no === no) { chsDestroy('trend'); chsTrendPaint(); } })
+          .catch(function (e) { chs.trendBusy[no] = false; var n = $('#chsTrendNote'); if (n) n.textContent = '추이를 불러오지 못했습니다: ' + (e.message || e); });
+      }
+      return;
+    }
+    var years = chs.I.years.map(String), rate = chs.rate, grp = rate === 'std' ? '표준화' : '전체';
+    var unitSeries = [], sel = null, selSe = null, parent = null;
+    if (lvl === 'sido') {
+      T.sido.forEach(function (r) { if (r[1] !== grp) return; unitSeries.push(r[2]); if (r[0] === regionId) { sel = r[2]; selSe = r[3]; } });
+    } else {
+      var leaf = {}; chsUnits('sgg').forEach(function (k) { leaf[k] = 1; });
+      T.sgg.forEach(function (r) { var v = rate === 'std' ? r[3] : r[2]; if (leaf[r[0]]) unitSeries.push(v); if (r[0] === regionId) sel = v; });
+      var ps = chs.units[regionId] ? chs.units[regionId].sido : null;
+      T.sido.forEach(function (r) { if (r[1] === grp && r[0] === ps) parent = r[2]; });
+    }
+    var yr = function (fn) { return years.map(function (_, i) { var vs = unitSeries.map(function (s) { return s[i]; }).filter(function (v) { return v != null; }); return vs.length >= 3 ? fn(vs) : null; }); };
+    var mn = yr(function (v) { return Math.min.apply(null, v); }), mx = yr(function (v) { return Math.max.apply(null, v); }), md = yr(chsMedian);
+    var acc = cssVar('--series-1'), muted = cssVar('--text-muted'), text2 = cssVar('--text-secondary'), grid = cssVar('--grid');
+    var ds = [
+      { label: '_최고', data: mx, borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: muted + '22', spanGaps: false },
+      { label: (lvl === 'sido' ? '시도' : '시군구') + ' 최저~최고', data: mn, borderWidth: 0, pointRadius: 0, fill: false, backgroundColor: muted + '22' },
+      { label: '중앙값', data: md, borderColor: muted, borderDash: [5, 4], borderWidth: 1.6, pointRadius: 0, fill: false }
+    ];
+    if (selSe) {
+      ds.push({ label: '_hi', data: sel.map(function (v, i) { return v != null && selSe[i] != null ? v + 1.96 * selSe[i] : null; }), borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: acc + '33' });
+      ds.push({ label: '95% 신뢰구간', data: sel.map(function (v, i) { return v != null && selSe[i] != null ? v - 1.96 * selSe[i] : null; }), borderWidth: 0, pointRadius: 0, fill: false, backgroundColor: acc + '33' });
+    }
+    if (parent) ds.push({ label: chs.units[regionId].sido + '(시도)', data: parent, borderColor: cssVar('--series-2'), borderDash: [2, 3], borderWidth: 1.6, pointRadius: 0, fill: false });
+    if (sel) ds.push({ label: chsShort(lvl, regionId), data: sel, borderColor: acc, backgroundColor: acc, borderWidth: 2.4, pointRadius: 2.5, fill: false });
+    chs.charts.trend = new Chart($('#chsTrendCv'), {
+      type: 'line', plugins: [chsShadePlugin], data: { labels: years, datasets: ds },
+      options: { responsive: true, maintainAspectRatio: false, animation: { duration: 300 }, spanGaps: true, interaction: { mode: 'index', intersect: false },
+        scales: { x: { grid: { display: false }, ticks: { color: text2 } }, y: { grid: { color: grid }, ticks: { color: text2, callback: function (v) { return fmt(v, 0); } } } },
+        plugins: { legend: { position: 'top', align: 'start', labels: { color: text2, boxWidth: 10, usePointStyle: true, filter: function (i) { return i.text.charAt(0) !== '_'; } } },
+          tooltip: Object.assign(chsTip(), { filter: function (i) { return i.dataset.label.charAt(0) !== '_' && i.raw != null; }, callbacks: { label: function (c) { return ' ' + c.dataset.label + ': ' + fmt(c.raw, 1); } } }) } }
+    });
+    var first = sel ? sel.findIndex(function (v) { return v != null; }) : -1;
+    $('#chsTrendNote').textContent = (sel ? '' : '선택 지역의 이 지표 값이 없습니다. ') + (first > 0 ? years[first] + '년부터 조사된 지표입니다. ' : '') +
+      (lvl !== cur.level ? '이 지표는 시군구 자료가 없어 시도 단위로 보여 줍니다. ' : '') + '음영은 코로나19 유행기(2020–2021)로, 생활 변화와 조사 여건 때문에 행태 지표 해석에 주의가 필요합니다.' +
+      (m.note ? ' 비고: ' + String(m.note).replace(/\s+/g, ' ') : '');
+  }
+
+  /* ④ 신뢰구간 순위 (캐터필러 플롯) */
+  function chsRankPaint() {
+    var el = $('#chsRank'); if (!el) return;
+    var no = chs.no, m = chs.M[no], cur = chsCur(), level = cur.level;
+    var head = '<div class="panel-head"><span class="kpi-ico">' + ico('i-chart') + '</span><h3>④ 신뢰구간 순위 · ' + esc(m.name) + '</h3><div class="ph-tools">' +
+      (level === 'sgg' ? chsSeg('chsRankIn', [['all', '전국 시군구'], ['sido', chs.sido + ' 안']], chs.rankIn) : '') + '</div></div>';
+    if (!chsAvail(no, level)) { el.innerHTML = head + '<div class="empty">이 지표는 시군구 자료가 없습니다(시도 단위로만 공개). 지역을 “시도”로 바꾸세요.</div>'; return; }
+    var d = chsDist(no, level), list = d.list.slice();
+    if (level === 'sgg' && chs.rankIn === 'sido') list = list.filter(function (o) { return chs.units[o.id].sido === chs.sido; });
+    list.sort(function (a, b) { return b.x.v - a.x.v; });
+    var lo = Math.min.apply(null, list.map(function (o) { return o.x.lo != null ? o.x.lo : o.x.v; }).concat([d.med])),
+      hi = Math.max.apply(null, list.map(function (o) { return o.x.hi != null ? o.x.hi : o.x.v; }).concat([d.med]));
+    var W = 560, L = level === 'sido' ? 52 : 128, R = 46, rh = level === 'sido' ? 20 : 15, top = 20, H = top + list.length * rh + 8;
+    var X = function (v) { return (L + (v - lo) / ((hi - lo) || 1) * (W - L - R)).toFixed(1); };
+    var cnt = { good: 0, bad: 0, same: 0, high: 0, low: 0 };
+    var rows = list.map(function (o, i) {
+      var vd = chsVerdict(no, o.x, d.med); cnt[vd] = (cnt[vd] || 0) + 1;
+      var y = top + i * rh + rh / 2, isSel = o.id === cur.id;
+      return '<g class="row vd-' + vd + (isSel ? ' sel' : '') + '" data-chsr="' + esc(o.id) + '" data-lv="' + level + '"><rect class="bg" x="0" y="' + (y - rh / 2) + '" width="' + W + '" height="' + rh + '" fill="transparent"/>' +
+        '<text x="' + (L - 6) + '" y="' + (y + 3.5) + '" text-anchor="end"' + (isSel ? ' font-weight="800"' : '') + '>' + esc((level === 'sgg' && chs.rankIn === 'all' ? chs.units[o.id].sido + ' ' : '') + chsShort(level, o.id)) + '</text>' +
+        (o.x.lo != null ? '<line class="w" x1="' + X(o.x.lo) + '" x2="' + X(o.x.hi) + '" y1="' + y + '" y2="' + y + '"/>' : '') +
+        '<circle cx="' + X(o.x.v) + '" cy="' + y + '" r="' + (isSel ? 4.5 : 3.2) + '"' + (o.x.cv ? ' class="hollow"' : '') + '/>' +
+        '<text x="' + (W - 4) + '" y="' + (y + 3.5) + '" text-anchor="end" class="muted">' + fmt(o.x.v, 1) + (o.x.cv ? o.x.cv : '') + '</text>' +
+        '<title>' + esc(chsName(level, o.id) + ' ' + fmt(o.x.v, 1) + (o.x.lo != null ? ' (95% CI ' + fmt(o.x.lo, 1) + '–' + fmt(o.x.hi, 1) + ')' : '') + (o.x.cv ? ' · 변동계수 ' + (o.x.cv === '*' ? '25~50%' : '50% 이상') : '') + ' · ' + CHS_VD[vd][0]) + '</title></g>';
+    }).join('');
+    var mx = X(d.med);
+    var svg = '<svg class="cat" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(m.name) + ' 신뢰구간 순위">' +
+      '<line class="med" x1="' + mx + '" x2="' + mx + '" y1="12" y2="' + (H - 4) + '"/><text x="' + mx + '" y="10" text-anchor="middle" class="muted">중앙값 ' + fmt(d.med, 1) + '</text>' + rows + '</svg>';
+    var n = list.length, same = cnt.same || 0;
+    var selPos = list.map(function (o) { return o.id; }).indexOf(cur.id);
+    el.innerHTML = head + '<div class="chs-stat"><span>대상 <b>' + n + '</b>곳</span><span>중앙값보다 유의하게 ' + (m.dir < 0 ? '나쁨' : m.dir > 0 ? '좋음' : '높음') + ' <b>' + (m.dir ? (m.dir < 0 ? cnt.bad : cnt.good) : cnt.high) + '</b></span>' +
+      '<span>유의하게 ' + (m.dir < 0 ? '좋음' : m.dir > 0 ? '나쁨' : '낮음') + ' <b>' + (m.dir ? (m.dir < 0 ? cnt.good : cnt.bad) : cnt.low) + '</b></span><span>구분 어려움 <b>' + same + '</b> (' + fmt(same / (n || 1) * 100, 0) + '%)</span>' +
+      (selPos >= 0 ? '<span>' + esc(chsShort(level, cur.id)) + ' <b>' + (selPos + 1) + '위</b>/' + n + '</span>' : '') + '</div>' +
+      '<div class="cat-box" style="margin-top:10px">' + svg + '</div>' +
+      '<p class="fine">높은 값부터 정렬. 점은 ' + chsRateName() + ', 가로선은 95% 신뢰구간(±1.96×표준오차)입니다. 신뢰구간이 중앙값 선을 넘나드는 곳은 순위가 달라도 차이가 있다고 말하기 어렵습니다. 속이 빈 점은 변동계수 표시(*, **)가 있는 불안정한 값입니다.</p>';
+  }
+
+  /* ⑧ 지도 (시도 · 시군구) */
+  function chsEnsureTopo(cb) {
+    if (window.topojson) { cb(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js';
+    s.onload = cb; s.onerror = function () { chs.muniFailed = true; chsMapPaint(); };
+    document.head.appendChild(s);
+  }
+  function chsLoadMuni() {
+    if (chs.muni || chs.muniLoading) return;
+    chs.muniLoading = true;
+    chsEnsureTopo(function () {
+      fetch(TOPO_MUNI_URL).then(function (r) { return r.json(); }).then(function (t) {
+        var key = Object.keys(t.objects)[0]; chs.muni = buildPaths(topojson.feature(t, t.objects[key])); chs.muniLoading = false; chsMapPaint();
+      }).catch(function () { chs.muniFailed = true; chs.muniLoading = false; chsMapPaint(); });
+    });
+  }
+  /** 2018 시군구 경계 하나 → 2025 조사 단위 키 */
+  function chsMuniKey(p) {
+    var sd = MUNI_SIDO[String(p.code).slice(0, 2)], n = String(p.name), k = sd + '|' + n, ok = function (x) { return chs.units[x] && chs.units[x].has25 && chs.units[x].level !== '통합 전'; };
+    if (MUNI_ALIAS[k]) return MUNI_ALIAS[k];
+    if (ok(k)) return k;
+    var k2 = sd + '|' + n.replace(/^(.+?시)(.+구)$/, '$1 $2'); if (ok(k2)) return k2;
+    var same = Object.keys(chs.units).filter(function (x) { return chs.units[x].name === n && ok(x); });
+    if (same.length === 1) return same[0];   // 군위군: 2023년 경북 → 대구 편입
+    var city = n.match(/^(.+?시)/); if (city && ok(sd + '|' + city[1])) return sd + '|' + city[1];
+    return null;
+  }
+  function chsMapPaint() {
+    var el = $('#chsMap'); if (!el || !chs.I) return;
+    var no = chs.no, m = chs.M[no], cur = chsCur(), level = cur.level === 'sgg' && m.sgg ? 'sgg' : 'sido';
+    var head = '<div class="panel-head"><span class="kpi-ico">' + ico('i-grid') + '</span><h3>⑧ 지도 · ' + esc(m.name) + '</h3><span class="ph-sub">' + (level === 'sido' ? '시도' : '시군구') + ' · ' + chsRateName() + ' · 지역을 누르면 선택</span></div>';
+    var geo = level === 'sido' ? mapv.geo : chs.muni, failed = level === 'sido' ? mapv.failed : chs.muniFailed;
+    if (failed) { el.innerHTML = head + '<div class="empty">지도 경계를 불러오지 못했습니다. ④ 순위 차트로 값을 확인하세요.</div>'; return; }
+    if (!geo) { el.innerHTML = head + '<div class="loading-page" style="height:300px"><div class="spinner"></div><div>지도 경계를 불러오는 중…</div></div>'; if (level === 'sido') loadGeo(); else chsLoadMuni(); return; }
+    var d = chsDist(no, level), lo = d.min, hi = d.max, span = (hi - lo) || 1, aggN = 0, miss = 0;
+    var paths = geo.regions.map(function (r) {
+      var id = level === 'sido' ? r.key : chsMuniKey(r.p || {}), x = id ? chsVal(no, level, id) : null, agg = level === 'sgg' && id && chs.units[id] && chs.units[id].level === '합계';
+      if (agg) aggN++; if (!x) miss++;
+      var sel = id && (id === cur.id || (level === 'sido' && cur.level === 'sgg' && chs.units[cur.id] && chs.units[cur.id].sido === id));
+      var fill = x ? seqColor((x.v - lo) / span) : 'var(--surface-2)';
+      return '<path d="' + r.d + '" fill="' + fill + '" class="rg' + (sel ? ' sel' : '') + (agg ? ' agg' : '') + '"' + (id ? ' data-chsr="' + esc(id) + '" data-lv="' + level + '"' : '') + '><title>' +
+        esc((id ? chsName(level, id) : r.full) + ' · ' + (x ? fmt(x.v, 1) + chsUnit(no) + (x.lo != null ? ' (95% CI ' + fmt(x.lo, 1) + '–' + fmt(x.hi, 1) + ')' : '') + ' · ' + CHS_VD[chsVerdict(no, x, d.med)][0] : '자료 없음') + (agg ? ' · 시 전체 값으로 칠함' : '')) + '</title></path>';
+    }).join('');
+    var labels = level === 'sido' ? geo.regions.filter(function (r) { return r.c; }).map(function (r) {
+      var x = chsVal(no, 'sido', r.key), n2 = LABEL_NUDGE[r.key] || [0, 0], t = x ? (x.v - lo) / span : 0;
+      return '<g class="lbl' + (t > 0.55 ? ' flip' : '') + '" transform="translate(' + (r.c[0] + n2[0]).toFixed(1) + ',' + (r.c[1] + n2[1]).toFixed(1) + ')"><text y="-2">' + esc(r.key) + '</text>' + (x && r.area > 300 ? '<text y="10" class="v">' + fmt(x.v, 1) + '</text>' : '') + '</g>';
+    }).join('') : '';
+    el.innerHTML = head + '<div class="map-box chs-map"><svg viewBox="0 0 ' + geo.W + ' ' + geo.H + '" class="kmap" role="img" aria-label="' + esc(m.name) + ' 지도">' + paths + labels + '</svg>' +
+      '<div class="map-legend"><span>' + fmt(lo, 1) + '</span><span class="bar"></span><span>' + fmt(hi, 1) + '</span><span class="muted">' + esc(chsUnit(no)) + ' · ' + chsDirText(no) + '</span></div></div>' +
+      '<p class="fine">색이 ' + (document.documentElement.getAttribute('data-theme') === 'dark' ? '밝을' : '진할') + '수록 값이 큽니다. 경계: 통계청 2018(southkorea-maps). ' +
+      (level === 'sgg' ? '조사가 보건소 권역 단위인 시(남양주·화성·평택·부천·구미·제주·서귀포 등) ' + aggN + '곳은 점선 경계로, 시 전체(합계) 값을 칠했습니다. 군위군은 2023년 대구 편입 후 값으로 칠했습니다. ' : '') +
+      (miss ? '값이 없는 ' + miss + '곳은 회색입니다.' : '') + '</p>';
+  }
+
+  /* ⑤ 성·연령 히트맵 (시도 부록표의 성·연령별 조율) */
+  function chsHeatPaint() {
+    var el = $('#chsHeat'); if (!el) return;
+    var cur = chsCur(), sido = cur.level === 'sgg' && chs.units[cur.id] ? chs.units[cur.id].sido : chs.sido, rows = [], cols = CHS_GROUPS;
+    if (chs.heat === 'ind') {
+      chs.I.meta.forEach(function (m) { var s = chs.S[m.no] && chs.S[m.no][sido]; if (s) rows.push({ key: m.no, label: m.no + '. ' + m.name, g: s, sel: m.no === chs.no }); });
+    } else {
+      chs.sidos.forEach(function (sd) { var s = chs.S[chs.no] && chs.S[chs.no][sd]; if (s) rows.push({ key: sd, label: sd, g: s, sel: sd === sido }); });
+    }
+    var all = []; rows.forEach(function (r) { cols.forEach(function (c) { if (r.g[c] && r.g[c].v != null) all.push(r.g[c].v); }); });
+    var gmin = Math.min.apply(null, all), gmax = Math.max.apply(null, all);
+    var body = rows.map(function (r) {
+      var vs = cols.map(function (c) { return r.g[c] ? r.g[c].v : null; }), nums = vs.filter(function (v) { return v != null; });
+      var mn = chs.heat === 'ind' ? Math.min.apply(null, nums) : gmin, mx = chs.heat === 'ind' ? Math.max.apply(null, nums) : gmax, sp = (mx - mn) || 1;
+      var gap = r.g['남'] && r.g['여'] && r.g['남'].v != null && r.g['여'].v != null ? r.g['남'].v - r.g['여'].v : null;
+      return '<tr class="' + (r.sel ? 'sel' : '') + '"><th scope="row" ' + (chs.heat === 'ind' ? 'data-chsno="' + r.key + '"' : 'data-chsr="' + esc(r.key) + '" data-lv="sido"') + '>' + esc(r.label) + '</th>' +
+        vs.map(function (v, i) {
+          if (v == null) return '<td class="gap" title="이 집단 값 없음">–</td>';
+          var t = (v - mn) / sp, se = r.g[cols[i]].se;
+          return '<td class="' + (t > 0.6 ? 'flip' : '') + '" style="background:' + seqColor(t) + '" title="' + esc(r.label + ' · ' + cols[i] + ' ' + fmt(v, 1) + (se != null ? ' (SE ' + fmt(se, 1) + ')' : '')) + '">' + fmt(v, 1) + '</td>';
+        }).join('') + '<td class="gap">' + (gap == null ? '–' : (gap > 0 ? '+' : '') + fmt(gap, 1)) + '</td></tr>';
+    }).join('');
+    // 가장 높은 연령대가 어디인지 한 줄 요약 (지표×성·연령 모드)
+    var peak = '';
+    if (chs.heat === 'ind') {
+      var r0 = rows.filter(function (r) { return r.sel; })[0];
+      if (r0) {
+        var best = null; CHS_GROUPS.slice(2).forEach(function (c) { if (r0.g[c] && r0.g[c].v != null && (!best || r0.g[c].v > r0.g[best].v)) best = c; });
+        if (best) peak = '<b>' + esc(sido) + '</b>의 ' + esc(chs.M[chs.no].name) + '은(는) <b>' + best + '세</b>에서 가장 높고(' + fmt(r0.g[best].v, 1) + '%), 남녀 차이는 ' + (r0.g['남'] && r0.g['여'] ? fmt(r0.g['남'].v - r0.g['여'].v, 1) + '%p' : '–') + '입니다. ';
+      }
+    }
+    el.innerHTML = '<div class="panel-head"><span class="kpi-ico">' + ico('i-users') + '</span><h3>⑤ 성·연령 히트맵 · ' + (chs.heat === 'ind' ? esc(sido) + ' 46개 지표' : esc(chs.M[chs.no].name) + ' × 17개 시도') + '</h3>' +
+      '<div class="ph-tools">' + chsSeg('chsHeatMode', [['ind', '지표 × 성·연령'], ['sido', '시도 × 성·연령']], chs.heat) + '</div></div>' +
+      '<div class="table-box" style="max-height:560px;border:0"><table class="chs-heat"><thead><tr><th></th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '<th>남−여</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="fine">' + peak + '성·연령별 값은 조율(그 집단 안의 비율)입니다. 색은 ' + (chs.heat === 'ind' ? '지표(행)마다 따로 매긴 상대 크기' : '표 전체에서의 크기') + '이며, 진할수록 값이 큽니다. ' +
+      (cur.level === 'sgg' ? '시군구는 성·연령별 값이 공개되지 않아 소속 시도(' + esc(sido) + ')를 보여 줍니다. ' : '') + '저작불편호소율(20번)은 65세 이상만 조사해 연령 칸이 비어 있습니다. 행 이름을 누르면 선택됩니다.</p>';
+  }
+
+  /* ⑥ 조율 ↔ 표준화율: 순위가 크게 바뀌는 지역 */
+  function chsStdPaint() {
+    var el = $('#chsStd'); if (!el) return;
+    var no = chs.no, m = chs.M[no], cur = chsCur(), level = cur.level === 'sgg' && m.sgg ? 'sgg' : 'sido';
+    var rk = function (rate) {
+      var l = chsDist(no, level, rate).list.slice().sort(function (a, b) { return b.x.v - a.x.v; }), o = {};
+      l.forEach(function (x, i) { o[x.id] = { r: i + 1, v: x.x.v }; }); return o;
+    };
+    var C = rk('crude'), S = rk('std'), rows = [];
+    Object.keys(S).forEach(function (id) { if (C[id]) rows.push({ id: id, c: C[id], s: S[id], shift: C[id].r - S[id].r, gap: C[id].v - S[id].v }); });
+    rows.sort(function (a, b) { return Math.abs(b.shift) - Math.abs(a.shift) || Math.abs(b.gap) - Math.abs(a.gap); });
+    var top = rows.slice(0, level === 'sido' ? 17 : 12), selRow = rows.filter(function (r) { return r.id === cur.id; })[0];
+    if (selRow && top.indexOf(selRow) < 0) top.push(selRow);
+    var meanAbsGap = rows.length ? rows.reduce(function (s, r) { return s + Math.abs(r.gap); }, 0) / rows.length : 0;
+    el.innerHTML = '<div class="panel-head"><span class="kpi-ico">' + ico('i-table') + '</span><h3>⑥ 조율 ↔ 표준화율 · ' + esc(m.name) + '</h3><span class="ph-sub">' + (level === 'sido' ? '시도' : '시군구') + ' · 순위 변화가 큰 순</span></div>' +
+      '<div class="chs-stat"><span>대상 <b>' + rows.length + '</b>곳</span><span>조율−표준화율 평균 크기 <b>' + fmt(meanAbsGap, 1) + '%p</b></span>' +
+      '<span>순위가 5계단 이상 바뀐 곳 <b>' + rows.filter(function (r) { return Math.abs(r.shift) >= 5; }).length + '</b></span></div>' +
+      '<div class="table-box" style="max-height:420px;margin-top:10px"><table class="chs-tbl"><thead><tr><th>지역</th><th>조율(순위)</th><th>표준화율(순위)</th><th>조율−표준화</th><th>순위 변화</th></tr></thead><tbody>' +
+      top.map(function (r) {
+        return '<tr data-chsr="' + esc(r.id) + '" data-lv="' + level + '"' + (r.id === cur.id ? ' style="font-weight:800"' : '') + '><td>' + esc(chsName(level, r.id)) + '</td><td>' + fmt(r.c.v, 1) + ' (' + r.c.r + ')</td><td>' + fmt(r.s.v, 1) + ' (' + r.s.r + ')</td>' +
+          '<td>' + (r.gap > 0 ? '+' : '') + fmt(r.gap, 1) + '</td><td>' + (r.shift === 0 ? '–' : r.shift > 0 ? '<span class="up">▲' + r.shift + '</span>' : '<span class="down">▼' + (-r.shift) + '</span>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="fine">순위는 높은 값이 1위입니다. ▲는 표준화하면 순위가 올라가는 곳(실제 비율보다 “같은 성·연령 구조라면” 더 높은 곳), ▼는 내려가는 곳입니다. ' +
+      '조율이 표준화율보다 크게 높으면 그 지역 인구 구성이 이 지표가 높게 나오는 성·연령 쪽으로 치우쳐 있다는 뜻이라, 보건사업 규모(대상자 수)는 조율로, 지역 간 비교는 표준화율로 봅니다.</p>';
+  }
+
+  /* ⑦ 지표 간 관계 산점도 */
+  function chsScatterPaint() {
+    var el = $('#chsScatter'); if (!el) return;
+    var cur = chsCur(), level = cur.level;
+    if (level === 'sgg' && (!chs.M[chs.sx].sgg || !chs.M[chs.sy].sgg)) level = 'sido';
+    var opt = function (sel) {
+      return chs.I.meta.map(function (m) { return (level === 'sgg' && !m.sgg && m.no !== sel) ? '' : '<option value="' + m.no + '"' + (m.no === sel ? ' selected' : '') + '>' + m.no + '. ' + esc(m.name) + '</option>'; }).join('');
+    };
+    var pts = [];
+    chsUnits(level).forEach(function (id) { var a = chsVal(chs.sx, level, id), b = chsVal(chs.sy, level, id); if (a && b) pts.push({ id: id, x: a.v, y: b.v }); });
+    var n = pts.length, mx = 0, my = 0; pts.forEach(function (p) { mx += p.x; my += p.y; }); mx /= n || 1; my /= n || 1;
+    var sxx = 0, syy = 0, sxy = 0; pts.forEach(function (p) { sxx += (p.x - mx) * (p.x - mx); syy += (p.y - my) * (p.y - my); sxy += (p.x - mx) * (p.y - my); });
+    var r = sxx && syy ? sxy / Math.sqrt(sxx * syy) : null, slope = sxx ? sxy / sxx : 0, icpt = my - slope * mx;
+    // Spearman ρ: 같은 값에는 평균 순위를 주고(값이 0.1 단위라 동점이 많음) 순위끼리 Pearson r
+    var rank = function (arr) {
+      var s = arr.map(function (v, i) { return [v, i]; }).sort(function (a, b) { return a[0] - b[0]; }), out = [];
+      for (var i = 0; i < s.length;) { var j = i; while (j + 1 < s.length && s[j + 1][0] === s[i][0]) j++; for (var k = i; k <= j; k++) out[s[k][1]] = (i + j) / 2; i = j + 1; }
+      return out;
+    };
+    var pear = function (a, b) {
+      var ma = 0, mb = 0, m = a.length; for (var i = 0; i < m; i++) { ma += a[i]; mb += b[i]; } ma /= m; mb /= m;
+      var aa = 0, bb = 0, ab = 0; for (i = 0; i < m; i++) { aa += (a[i] - ma) * (a[i] - ma); bb += (b[i] - mb) * (b[i] - mb); ab += (a[i] - ma) * (b[i] - mb); }
+      return aa && bb ? ab / Math.sqrt(aa * bb) : null;
+    };
+    var rho = n > 2 ? pear(rank(pts.map(function (p) { return p.x; })), rank(pts.map(function (p) { return p.y; }))) : null;
+    var word = r == null ? '' : Math.abs(r) < 0.1 ? '거의 없음' : Math.abs(r) < 0.3 ? '약함' : Math.abs(r) < 0.5 ? '중간' : '강함';
+    var inSido = function (p) { return level === 'sgg' ? chs.units[p.id].sido === chs.sido : p.id === chs.sido; };
+    el.innerHTML = '<div class="panel-head"><span class="kpi-ico">' + ico('i-pulse') + '</span><h3>⑦ 지표 간 관계 · ' + (level === 'sido' ? '17개 시도' : '시군구 ' + n + '곳') + '</h3></div>' +
+      '<div class="chs-ctl"><span class="lbl">X</span><select id="chsX">' + opt(chs.sx) + '</select><span class="lbl">Y</span><select id="chsY">' + opt(chs.sy) + '</select></div>' +
+      '<div class="chs-pri" style="margin-top:8px">' + CHS_PAIRS.map(function (p) { return '<button type="button" data-chspair="' + p[0] + ',' + p[1] + '">' + esc(p[2]) + '</button>'; }).join('') + '</div>' +
+      '<div class="chs-stat"><span>Pearson r <b>' + (r == null ? '–' : fmt(r, 2)) + '</b> (' + word + ')</span><span>Spearman ρ <b>' + (rho == null ? '–' : fmt(rho, 2)) + '</b></span><span>n <b>' + n + '</b></span><span>기울기 <b>' + fmt(slope, 2) + '</b></span></div>' +
+      '<div class="chart-box" style="height:320px;margin-top:8px"><canvas id="chsScCv" role="img" aria-label="산점도"></canvas></div>' +
+      '<p class="fine">점 하나는 지역 하나(' + chsRateName() + ')입니다. ' + esc(level === 'sgg' ? chs.sido : '선택 시도') + '는 색으로 표시했습니다. 지역 단위 상관은 개인에게 그대로 적용되지 않습니다(생태학적 오류). 인과가 아니라 “함께 높은·낮은 지역이 있는지” 보는 탐색용입니다.</p>';
+    var acc = cssVar('--series-1'), mut = cssVar('--text-muted'), text2 = cssVar('--text-secondary'), grid = cssVar('--grid');
+    var xs = pts.map(function (p) { return p.x; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    chs.charts.scatter = new Chart($('#chsScCv'), {
+      type: 'scatter',
+      data: { datasets: [
+        { label: '다른 지역', data: pts.filter(function (p) { return !inSido(p); }), backgroundColor: mut + '88', pointRadius: level === 'sido' ? 5 : 3 },
+        { label: level === 'sgg' ? chs.sido : chs.sido, data: pts.filter(function (p) { return inSido(p) && p.id !== cur.id; }), backgroundColor: acc, pointRadius: level === 'sido' ? 6 : 4 },
+        { label: chsShort(cur.level, cur.id), data: pts.filter(function (p) { return p.id === cur.id; }), backgroundColor: cssVar('--series-2'), pointRadius: 7, pointStyle: 'rectRot' },
+        { label: '추세선', type: 'line', data: n > 2 ? [{ x: x0, y: icpt + slope * x0 }, { x: x1, y: icpt + slope * x1 }] : [], borderColor: cssVar('--text-primary'), borderDash: [5, 4], borderWidth: 1.4, pointRadius: 0 }
+      ] },
+      options: { responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+        scales: { x: { title: { display: true, text: chs.M[chs.sx].name, color: text2 }, grid: { color: grid }, ticks: { color: text2 } },
+          y: { title: { display: true, text: chs.M[chs.sy].name, color: text2 }, grid: { color: grid }, ticks: { color: text2 } } },
+        plugins: { legend: { position: 'top', align: 'start', labels: { color: text2, boxWidth: 10, usePointStyle: true } },
+          tooltip: Object.assign(chsTip(), { callbacks: { label: function (c) { var p = c.raw; return p.id ? ' ' + chsName(level, p.id) + ': X ' + fmt(p.x, 1) + ' · Y ' + fmt(p.y, 1) : ''; } } }) },
+        onClick: function (e, els) { var p = els.length && els[0].element && chs.charts.scatter.data.datasets[els[0].datasetIndex].data[els[0].index]; if (p && p.id) chsSelect(level, p.id); } }
+    });
+    chs.scR = r == null ? null : { r: r, rho: rho, n: n, level: level };
+  }
+
+  /* ⑩ 데이터 품질 */
+  function chsQualityPaint() {
+    var el = $('#chsQuality'); if (!el) return;
+    var star = 0, star2 = 0, cells = 0, worst = {}, missing = [], aggs = [], pre = [];
+    Object.keys(chs.units).forEach(function (k) { var u = chs.units[k]; if (u.level === '합계') aggs.push(u.name); if (u.level === '통합 전') pre.push(u.name); });
+    chs.I.meta.forEach(function (m) {
+      if (!m.sgg) return;
+      var leaf = chsUnits('sgg'), miss = 0;
+      leaf.forEach(function (k) {
+        var u = chs.G[m.no] && chs.G[m.no][k]; if (!u || u.s == null) { miss++; return; }
+        cells++; if (u.cv === '*') star++; if (u.cv === '**') star2++; if (u.cv) worst[m.no] = (worst[m.no] || 0) + 1;
+      });
+      if (miss) missing.push({ no: m.no, text: m.no + '. ' + m.name + ' ' + miss + '곳' });
+    });
+    var allKeys = Object.keys(chs.units).filter(function (k) { return chs.units[k].level === '시군구'; }), noVal = allKeys.filter(function (k) { return !chs.units[k].has25; });
+    noVal = noVal.map(function (k) { return chs.units[k].sido + ' ' + chs.units[k].name; });
+    // 지표 46번은 시군구 2025 값이 하나도 없다
+    var noneNos = chs.I.meta.filter(function (m) { return m.sgg && chsDist(m.no, 'sgg').n === 0; }).map(function (m) { return m.no; });
+    var sggNone = noneNos.map(function (no) { return no + '. ' + chs.M[no].name; });
+    var worstList = Object.keys(worst).sort(function (a, b) { return worst[b] - worst[a]; }).slice(0, 4).map(function (no) { return chs.M[no].name + ' ' + worst[no] + '곳'; });
+    el.innerHTML = '<div class="panel-head"><span class="kpi-ico">' + ico('i-alert') + '</span><h3>⑩ 데이터 품질 · 해석 전에 확인할 것</h3><span class="ph-sub">불러온 자료로 자동 점검 · 자료 정리 ' + esc(chs.I.builtAt || '') + '</span></div>' +
+      '<div class="chs-q"><div><div class="chs-h4">자동 점검 (2025 시군구 값)</div><ul>' +
+      '<li>변동계수 표시 <b>*</b>(25~50%) <b>' + star + '</b>칸 · <b>**</b>(50% 이상) <b>' + star2 + '</b>칸 / ' + fmt(cells, 0) + '칸 — 많은 지표: ' + esc(worstList.join(', ') || '없음') + '</li>' +
+      '<li>2025 값이 빈 지표: ' + esc(missing.filter(function (o) { return noneNos.indexOf(o.no) < 0; }).map(function (o) { return o.text; }).join(', ') || '없음') + (sggNone.length ? ' · 시군구 값이 아예 없는 지표: <b>' + esc(sggNone.join(', ')) + '</b>' : '') + '</li>' +
+      '<li>시 전체 <b>합계</b> 줄 ' + aggs.length + '개(' + esc(aggs.join('·')) + ')는 순위·중앙값에서 뺐습니다(구·권역과 이중 집계 방지).</li>' +
+      '<li>청주시 <b>통합 전</b> 줄 ' + pre.length + '개(' + esc(pre.join('·')) + ', 2013년까지)는 따로 두었습니다.</li>' +
+      (noVal.length ? '<li>2025 값이 없는 옛 단위: ' + esc(noVal.join(', ')) + ' (군위군은 2023년 대구로 편입)</li>' : '') +
+      '<li>시도만 공개된 지표: ' + esc(chs.I.meta.filter(function (m) { return !m.sgg; }).map(function (m) { return m.no; }).join(', ')) + '번 (고혈압·당뇨병 진단자의 흡연·음주·걷기)</li>' +
+      '<li>부록표에 <b>전국 추정치가 없어</b> 시도·시군구 <b>중앙값</b>과 비교합니다. 표준화 기준 인구는 이 자료에 적혀 있지 않습니다.</li></ul></div>' +
+      '<div><div class="chs-h4">Day19 원본 정리 기록 (표 한 장 점검, reports/tables/day19_traps.csv)</div><table class="chs-tbl"><thead><tr><th>함정</th><th>칸·줄 수</th><th>처리</th></tr></thead><tbody>' +
+      CHS_TRAPS.map(function (t) { return '<tr style="cursor:default"><td>' + esc(t[0]) + '</td><td>' + fmt(t[1], 0) + '</td><td>' + esc(t[2]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="fine">출처: ' + esc(chs.I.source) + '. 원본 값은 바꾸지 않았고 칸 나누기·쉼표 제거만 했습니다(src/hc/chs.py).</p></div></div>';
+  }
+
+  /* 선택 · 이벤트 */
+  function chsSelect(level, id) {
+    if (level === 'sido') { chs.level = 'sido'; chs.sido = id; }
+    else { var u = chs.units[id]; if (!u) return; chs.level = 'sgg'; chs.sido = u.sido; chs.sgg = id; }
+    chsPaint();
+  }
+  function chsSetNo(no) {
+    no = Number(no); if (!chs.M[no]) return;
+    chs.no = no; chs.sy = no; chsPaint();
+  }
+  document.addEventListener('change', function (e) {
+    var id = e.target.id; if (!chs.I || ['chsSido', 'chsSgg', 'chsNo', 'chsX', 'chsY'].indexOf(id) < 0) return;
+    if (id === 'chsSido') { chs.sido = e.target.value; if (chs.level === 'sgg') chs.sgg = chsSggOptions(chs.sido).filter(function (k) { return chs.units[k].level === '시군구'; })[0] || chsSggOptions(chs.sido)[0]; }
+    else if (id === 'chsSgg') chs.sgg = e.target.value;
+    else if (id === 'chsNo') { chsSetNo(e.target.value); return; }
+    else if (id === 'chsX') chs.sx = Number(e.target.value);
+    else if (id === 'chsY') chs.sy = Number(e.target.value);
+    chsPaint();
+  });
+  document.addEventListener('click', function (e) {
+    if (!chs.I) return;
+    var t = e.target.closest('[data-chsno],[data-chsr],[data-chspair],#chsLevel button,#chsRate button,#chsHeatMode button,#chsRankIn button');
+    if (!t || !t.closest('#chs')) return;
+    if (t.hasAttribute('data-chsno')) { chsSetNo(t.getAttribute('data-chsno')); return; }
+    if (t.hasAttribute('data-chsr')) { chsSelect(t.getAttribute('data-lv') || chs.level, t.getAttribute('data-chsr')); return; }
+    if (t.hasAttribute('data-chspair')) { var p = t.getAttribute('data-chspair').split(','); chs.sx = Number(p[0]); chs.sy = Number(p[1]); chsPaint(); return; }
+    var v = t.getAttribute('data-v'), box = t.parentNode.id;
+    if (box === 'chsLevel') { chs.level = v; if (v === 'sgg' && (!chs.sgg || chs.units[chs.sgg].sido !== chs.sido)) chs.sgg = chsSggOptions(chs.sido).filter(function (k) { return chs.units[k].level === '시군구'; })[0]; }
+    else if (box === 'chsRate') chs.rate = v;
+    else if (box === 'chsHeatMode') chs.heat = v;
+    else if (box === 'chsRankIn') chs.rankIn = v;
+    chsPaint();
+  });
+
+  /* ⑨ AI 인사이트에 넘길 화면 요약 (실제 값으로 계산, 7,000자 이내) */
+  function chsContext() {
+    if (!chs.I) return '';
+    var cur = chsCur(), L = [], f = function (x) { return fmt(x, 1); };
+    L.push('선택 지역: ' + chsName(cur.level, cur.id) + ' (' + (cur.level === 'sido' ? '시도' : '시군구') + ') · 비율: ' + chsRateName() + ' · 비교 기준: ' + chsBase(cur.level));
+    var good = [], bad = [];
+    chs.I.meta.forEach(function (m) {
+      if (!chsAvail(m.no, cur.level)) return;
+      var d = chsDist(m.no, cur.level), x = chsVal(m.no, cur.level, cur.id), vd = chsVerdict(m.no, x, d.med);
+      var s = m.name + ' ' + f(x && x.v) + (x && x.lo != null ? ' (95% CI ' + f(x.lo) + '–' + f(x.hi) + ')' : '') + ', 중앙값 ' + f(d.med) + (x && x.cv ? ' [변동계수 ' + x.cv + ']' : '');
+      if (vd === 'bad') bad.push(s); if (vd === 'good') good.push(s);
+    });
+    L.push('중앙값보다 유의하게 나쁜 지표(' + bad.length + '): ' + (bad.join('; ') || '없음'));
+    L.push('중앙값보다 유의하게 좋은 지표(' + good.length + '): ' + (good.join('; ') || '없음'));
+    CHS_CASCADE.forEach(function (cs) {
+      L.push(cs.name + ' 관리 단계: ' + cs.steps.map(function (st) { var x = chsAvail(st[0], cur.level) ? chsVal(st[0], cur.level, cur.id) : null, d = chsAvail(st[0], cur.level) ? chsDist(st[0], cur.level) : null;
+        return st[1] + ' ' + f(x && x.v) + ' (중앙값 ' + f(d && d.med) + ')'; }).join(' → '));
+    });
+    var ch = chsChanges(cur.level, cur.id).sort(function (a, b) { return a.adj - b.adj; });
+    var cs2 = function (c) { return c.name + ' ' + c.y19 + '년 ' + f(c.v19) + '→2025년 ' + f(c.v) + ' (' + (c.diff > 0 ? '+' : '') + f(c.diff) + '%p, ' + (c.sig === 'y' ? '유의' : c.sig === 'n' ? '구간 겹침' : '검정 불가') + ')'; };
+    L.push('2019→2025 가장 나빠진 지표: ' + ch.slice(0, 4).filter(function (c) { return c.adj < 0; }).map(cs2).join('; '));
+    L.push('2019→2025 가장 좋아진 지표: ' + ch.slice(-4).reverse().filter(function (c) { return c.adj > 0; }).map(cs2).join('; '));
+    var m = chs.M[chs.no];
+    if (chsAvail(chs.no, cur.level)) {
+      var d = chsDist(chs.no, cur.level), l = d.list.slice().sort(function (a, b) { return b.x.v - a.x.v; }), up = 0, dn = 0;
+      l.forEach(function (o) { if (o.x.lo != null && o.x.lo > d.med) up++; else if (o.x.hi != null && o.x.hi < d.med) dn++; });
+      var nm = function (o) { return chsName(cur.level, o.id) + ' ' + f(o.x.v) + (o.x.cv ? o.x.cv : ''); };
+      L.push('선택 지표: ' + m.name + ' (' + chsDirText(chs.no) + ', 분모: ' + m.den + ') — 상위 5: ' + l.slice(0, 5).map(nm).join(', ') + ' / 하위 5: ' + l.slice(-5).map(nm).join(', ') +
+        ' / 중앙값 ' + f(d.med) + ', 중앙값보다 유의하게 높은 곳 ' + up + ', 낮은 곳 ' + dn + ', 구분 어려움 ' + (l.length - up - dn) + ' / 전체 ' + l.length);
+    }
+    if (chs.scR) L.push('산점도: ' + chs.M[chs.sx].name + ' × ' + chs.M[chs.sy].name + ' (' + (chs.scR.level === 'sido' ? '시도' : '시군구') + ' ' + chs.scR.n + '곳) Pearson r=' + fmt(chs.scR.r, 2) + ', Spearman ρ=' + fmt(chs.scR.rho, 2));
+    return L.join('\n').slice(0, 6900);
+  }
 
   /* ── 라이브 갱신: 1분마다 시트 지문 확인 ── */
   var live = { on: true, timer: null, last: null, busy: false };
@@ -2233,6 +2983,8 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
       (d.forecast !== undefined ? '<a href="#fcast" data-target="fcast">' + ico('i-trend') + '<span class="nav-name">유행 예측</span><span class="count">' + (d.forecast && !d.forecast.error ? '1~4주' : '없음') + '</span></a>' : '') +
       (byId('D16_법정감염병월별') ? '<a href="#dsurv" data-target="dsurv">' + ico('i-alert') + '<span class="nav-name">법정감염병 감시</span><span class="count">' + (byId('D16_법정감염병월별').rows.length) + '</span></a>' : '') +
       '<a href="#map" data-target="map">' + ico('i-grid') + '<span class="nav-name">시도별 지도</span><span class="count">17</span></a>' +
+      '<div class="nav-label" style="margin-top:12px">만성질환 · 지역건강</div>' +
+      '<a href="#chs" data-target="chs">' + ico('i-heart') + '<span class="nav-name">지역사회건강조사 2025</span><span class="count">46</span></a>' +
       '<div class="nav-label" style="margin-top:12px">실습 데이터</div>';
     gs.forEach(function (g, i) {
       nav += '<a href="#sec-' + i + '" data-target="sec-' + i + '">' + ico(CAT_ICON[g.name] || 'i-chart') + '<span class="nav-name">' + esc(g.name) + '</span><span class="count">' + g.items.length + '</span></a>';
@@ -2252,7 +3004,7 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
       (checks.length ? '<div class="checks">' + checks.map(function (c) {
         return '<span class="check ' + (c.ok ? 'over' : 'under') + '"><span class="mark">' + (c.ok ? '▲ 충족' : '✓ 미충족') + '</span>' + esc(c.text) + '</span>';
       }).join('') + '<span class="check"><b>유행주의보 조건 ' + met + '/' + checks.length + '</b></span><span id="heroTier"></span></div>' : '<div class="checks"><span id="heroTier"></span></div>') +
-      '</div></section>' + svSectionHtml() + fcSectionHtml() + dsSectionHtml() + mapSectionHtml() + '<section class="section" id="kpis"><div class="section-head"><span class="sec-ico">' + ico('i-virus') + '</span><h2>Day17 핵심 지표</h2><span>K-SenS · 감염병포털 최신 주</span></div>' + kpiHtml(focusKpis(), 'focus') +
+      '</div></section>' + svSectionHtml() + fcSectionHtml() + dsSectionHtml() + mapSectionHtml() + chsSectionHtml() + '<section class="section" id="kpis"><div class="section-head"><span class="sec-ico">' + ico('i-virus') + '</span><h2>Day17 핵심 지표</h2><span>K-SenS · 감염병포털 최신 주</span></div>' + kpiHtml(focusKpis(), 'focus') +
       '<div class="panels">' + meterPanel() + heatPanel() + '</div>' +
       '<div class="sub-head">그 밖의 실습 데이터 (' + d.datasets.filter(function (x) { return x.category !== FOCUS_CATEGORY; }).length + '개)</div>' +
       kpiHtml(kpiList(), 'sub') + '</section>';
@@ -2280,6 +3032,8 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
     fcPaint();
     dsPaint();
     mapPaint();
+    chsDestroy();
+    chsPaint();
     fillScope();
     applySearch();
   }
@@ -2409,6 +3163,7 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
   /* ── AI studio ── */
   var SUGGEST = {
     ALL: ['이상탐지 엔진 결과로 보면 지금 유행은 어느 단계이고 무엇을 해야 하나요?', 'ILI·검출률·입원 지표로 보면 지금 유행은 어느 단계인가요?', '연령별 ILI와 중증 입원을 보면 어디부터 대응해야 하나요?', '여러 데이터를 연결하면 보건소가 올겨울 무엇을 준비해야 하나요?', '지역 간 의료 접근성 격차가 가장 두드러진 지표는?', '데이터 해석 시 주의해야 할 한계는?'],
+    chs: ['선택한 지역의 건강 강점과 약점, 우선 사업은 무엇인가요?', '고혈압·당뇨병 관리 단계에서 가장 큰 빈틈은 어디인가요?', '2019년 이후 가장 나빠진 건강행태와 그 지역 차이는?', '표준화율로 보면 순위가 크게 바뀌는 지역과 그 의미는?', '시군구 간 격차가 가장 큰 지표와 해석 시 주의점은?'],
     forecast: ['다음 주 ILI 예측값과 80% 구간, 그 불확실성은?', '어떤 모델이 단순 기준보다 나은가요? 나쁜 h나 구간이 있나요?', '유행기에 예측 오차가 커지는 정도와 해석 시 주의점은?'],
     'D16_ILI주별': ['올겨울 유행이 예년과 어떻게 다른가요?', '정점은 언제쯤으로 예상할 수 있나요?'],
     'D16_감염병Top12': ['전년 대비 증가가 빠른 감염병은?', '백일해 감소의 의미는?'],
@@ -2433,14 +3188,17 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
   };
 
   function fillScope() {
+    var keep = $('#scopeSel').value;
     var opts = '<option value="ALL">전체 데이터 브리핑 (' + state.data.datasets.length + '개 표)</option>' +
-      (state.data.forecast && !state.data.forecast.error ? '<option value="forecast">유행 예측 · ILI 1~4주 (SARIMAX·LightGBM·앙상블)</option>' : '');
+      (state.data.forecast && !state.data.forecast.error ? '<option value="forecast">유행 예측 · ILI 1~4주 (SARIMAX·LightGBM·앙상블)</option>' : '') +
+      '<option value="chs">지역사회건강조사 2025 · 건강행태·만성질환 46개 지표 (선택한 지역·지표 화면 포함)</option>';
     groups().forEach(function (g) {
       opts += '<optgroup label="' + esc(g.name) + '">' + g.items.map(function (d) {
         return '<option value="' + esc(d.id) + '">' + esc(d.day + ' · ' + d.title) + '</option>';
       }).join('') + '</optgroup>';
     });
     $('#scopeSel').innerHTML = opts;
+    if (keep && $('#scopeSel').querySelector('option[value="' + keep.replace(/"/g, '\\"') + '"]')) $('#scopeSel').value = keep;
   }
   function fillSuggest() {
     var s = SUGGEST[$('#scopeSel').value] || SUGGEST.ALL;
@@ -2490,7 +3248,7 @@ tbody tr:hover td, tbody tr:hover th { background: var(--surface-2); }
     var timer = setInterval(function () { stage = Math.min(stage + 1, STAGES.length - 1); var s = $('#stage'); if (s) s.textContent = STAGES[stage]; }, 6000);
 
     var scope = $('#scopeSel').value;
-    run('generateInsight', [{ scope: scope, lens: state.lens, question: $('#question').value, deep: $('#deep').checked, context: scope === 'forecast' ? '' : [svContext(), disContext()].filter(String).join('\n\n') }])
+    run('generateInsight', [{ scope: scope, lens: state.lens, question: $('#question').value, deep: $('#deep').checked, context: scope === 'forecast' ? '' : scope === 'chs' ? chsContext() : [svContext(), disContext()].filter(String).join('\n\n') }])
       .then(function (r) { renderInsight(r); loadHistory(); })
       .catch(function (e) { $('#result').innerHTML = '<div class="error">' + esc(e.message || e) + '</div>'; })
       .then(function () { clearInterval(timer); state.busy = false; btn.disabled = false; });

@@ -33,3 +33,9 @@ data/synthetic/knhanes/hn25_synth.csv
 days/day21/original/plan_check_last.tmp
 data/synthetic/knhanes/hn2*_syn.*
 data/processed/knhanes_adult.parquet
+
+# 스크립트로 다시 만들 수 있는 Day19·Day20 가공 데이터
+data/interim/day19_htn_dx_long.csv
+data/processed/chs_2025_*.csv
+data/processed/chs_indicators.parquet
+data/processed/day20_seoul_long*.csv
